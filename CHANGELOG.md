@@ -2,12 +2,13 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versionamento semântico.
 
-## [3.1.4] — 2026-11-29
+## [3.1.5] — 2026-11-29
 
 ### Adicionado
-- Aviso de **versão desatualizada**: quando a licença exige versão mínima e o
-  aplicativo está abaixo dela, a validação é recusada com o link de download da
-  versão atual.
+- Aviso de **versão desatualizada** em **janela modal bilíngue**, com a versão
+  instalada, a versão mínima exigida e botão que abre a página de download.
+- Clientes anteriores a esta versão recebem a mesma mensagem como texto na
+  validação, então o aviso aparece legível mesmo sem o modal.
 - **Menu de idioma** (`PT-BR` / `EN-US`) na tela principal. A escolha é gravada no
   perfil da rede ativa e vale para BTC WATCH, BTC EXTRACT e BTC CRACK, que passam
   a abrir já traduzidos.

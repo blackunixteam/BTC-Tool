@@ -2,12 +2,14 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Versioning.
 
-## [3.1.4] — 2026-11-29
+## [3.1.5] — 2026-11-29
 
 ### Added
-- **Outdated version** warning: when the license requires a minimum version and
-  the application is below it, validation is refused with the download link of
-  the current version.
+- **Outdated version** warning in a **bilingual modal window**, showing the
+  installed version, the required minimum and a button that opens the download
+  page.
+- Clients older than this version receive the same message as text during
+  validation, so the warning is readable even without the modal.
 - **Language menu** (`PT-BR` / `EN-US`) on the main screen. The choice is stored in
   the active network profile and applies to BTC WATCH, BTC EXTRACT and BTC CRACK,
   which now open already translated.
