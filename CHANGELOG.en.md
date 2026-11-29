@@ -1,0 +1,70 @@
+# CHANGELOG
+
+Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Versioning.
+
+## [3.1.2] — 2026-11-29
+
+### Added
+- **Language menu** (`PT-BR` / `EN-US`) on the main screen. The choice is stored in
+  the active network profile and applies to BTC WATCH, BTC EXTRACT and BTC CRACK,
+  which now open already translated.
+- **Network selector** `NETWORK: MAINNET` / `NETWORK: TESTNET`. Each network has its
+  own configuration file (`config_mainnet.json`, `config_testnet.json`) and separate
+  key files; switching networks neither mixes them nor loses the configured
+  destination.
+- **Destination address change inside the app**, validated against the active
+  network: a malformed address or one from another network is refused before saving.
+- **Key network check on import**: a testnet WIF is refused on mainnet and a mainnet
+  WIF is refused on testnet, with the reason in the report.
+- **Admission test "no filter — clean key"**: accepts a valid key without querying
+  history or balance.
+- **Wallet diagnostics** in BTC CRACK (DIAGNOSE button) and BTC EXTRACT: classifies a
+  `wallet.dat` as real, suspicious or fake by comparing pubkey and privkey record by
+  record and counting valid and invalid entries.
+- **Consistent connection status**: with no key loaded the indicator stays neutral
+  instead of showing an error.
+
+### Fixed
+- Counters, admission legends, extractor and crack columns and buttons remained in
+  Portuguese in English mode; escaped accents bypassed translation.
+- Extractor and crack could not find the configuration when running as an executable
+  and stayed in Portuguese.
+- Close window and ABOUT window were not translated.
+- Phase label stayed stuck at "zero keys" after loading keys.
+- Accepted keys were written to the wrong network file when the active network was
+  testnet, leaving the counter at zero.
+- Mainnet server discovery was triggered in testnet mode.
+
+### Changed
+- All admission labels lowercased in both languages.
+- Activity counter font unified; export selector width increased so "with history"
+  is not truncated.
+
+## [2.4.3] — 2026-11-29
+
+### Added
+- **ABOUT tab** with version, license status and donation address (copy button).
+- **Close prompt**: `MINIMIZE` (monitoring continues in the tray) or `CLOSE`
+  (monitoring stops). The red warning appears only when a key is loaded.
+- **Immediate key reload** when adding keys, without waiting for a check cycle.
+- **Live phase counter**, refreshed every second.
+- **License panel** with machine identification per license and editing of the
+  released tools.
+
+### Fixed
+- **+ LOAD KEYS** window opened with a light title bar.
+- **with history** checkbox in the extractor was truncated on the selector line.
+- Added keys did not show up immediately in the monitored address list.
+
+### Changed
+- Version removed from window titles; the information moved to the ABOUT tab.
+
+## [2.0.0] — 2026-11-29
+
+### Changed
+- **One executable, three modes**: BTC WATCH (default), BTC EXTRACT and BTC CRACK,
+  through the main screen buttons or the `--extract` and `--crack` parameters.
+- **Independent licensing per tool**: each mode validates its own release on the
+  server.
+- License validation at startup, on actions and periodically; revocation closes the
+  open application.

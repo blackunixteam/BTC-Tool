@@ -2,17 +2,57 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versionamento semântico.
 
+## [3.1.2] — 2026-11-29
+
+### Adicionado
+- **Menu de idioma** (`PT-BR` / `EN-US`) na tela principal. A escolha é gravada no
+  perfil da rede ativa e vale para BTC WATCH, BTC EXTRACT e BTC CRACK, que passam
+  a abrir já traduzidos.
+- **Seletor de rede** `REDE: MAINNET` / `REDE: TESTNET`. Cada rede tem arquivo de
+  configuração próprio (`config_mainnet.json`, `config_testnet.json`) e arquivos de
+  chaves separados; trocar de rede não mistura nem perde destino configurado.
+- **Troca do endereço de destino pelo app**, com validação da rede ativa: endereço
+  malformado ou de outra rede é recusado antes de salvar.
+- **Verificação de rede da chave na importação**: WIF de testnet é recusado em
+  mainnet e WIF de mainnet é recusado em testnet, com o motivo no relatório.
+- **Teste de admissão "sem filtro — chave limpa"**: aceita chave válida sem
+  consultar histórico nem saldo.
+- **Diagnóstico de carteira** no BTC CRACK (botão DIAGNOSTICAR) e no BTC EXTRACT:
+  classifica `wallet.dat` em real, suspeita ou falsa, comparando pubkey e privkey
+  registro por registro e contando válidos e inválidos.
+- **Status de conexão coerente**: sem chave carregada o indicador fica neutro, em
+  vez de exibir erro.
+
+### Corrigido
+- Contadores, legendas de admissão, colunas e botões do extrator e do crack
+  permaneciam em português no modo inglês; acentos escapados escapavam da tradução.
+- Extrator e crack não encontravam a configuração ao rodar como executável e
+  ficavam sempre em português.
+- Janela de fechar e janela SOBRE não eram traduzidas.
+- Rótulo de fase ficava preso em "zero chaves" depois de carregar chaves.
+- Chaves aceitas eram gravadas no arquivo da rede errada quando a rede ativa era
+  testnet, deixando o contador em zero.
+- Busca de servidores mainnet era disparada em modo testnet.
+
+### Mudado
+- Todos os rótulos de admissão passaram a minúsculas nos dois idiomas.
+- Fonte do contador de atividade unificada; largura do seletor de exportação
+  aumentada para não truncar "com histórico".
+
 ## [2.4.3] — 2026-11-29
 
 ### Adicionado
 - **Aba SOBRE** com versão, situação da licença e endereço de doação (botão copiar).
-- **Pergunta ao fechar**: a janela oferece `MINIMIZAR` (o monitoramento continua na bandeja) ou `FECHAR` (o monitoramento para). O aviso em vermelho aparece apenas quando há chave carregada.
-- **Recarga imediata de chaves**: ao adicionar chaves, o monitor incorpora os novos endereços na hora, sem esperar ciclo de verificação.
-- **Contador de fase vivo**: o rótulo de estado reflete o número real de endereços carregados, atualizado a cada segundo.
-- **Painel de licenças** com identificação da máquina por licença e edição das ferramentas liberadas.
+- **Pergunta ao fechar**: a janela oferece `MINIMIZAR` (o monitoramento continua na
+  bandeja) ou `FECHAR` (o monitoramento para). O aviso em vermelho aparece apenas
+  quando há chave carregada.
+- **Recarga imediata de chaves** ao adicionar, sem esperar ciclo de verificação.
+- **Contador de fase vivo**, atualizado a cada segundo.
+- **Painel de licenças** com identificação da máquina por licença e edição das
+  ferramentas liberadas.
 
 ### Corrigido
-- Janela **+ CARREGAR CHAVES** abria com barra de título clara, destoando do tema escuro.
+- Janela **+ CARREGAR CHAVES** abria com barra de título clara.
 - Checkbox **com histórico** do extrator ficava truncado na linha do seletor.
 - Chaves adicionadas não apareciam imediatamente na lista de endereços monitorados.
 
@@ -22,6 +62,9 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versiona
 ## [2.0.0] — 2026-11-29
 
 ### Mudado
-- **Um executável, três modos**: BTC WATCH (padrão), BTC EXTRACT e BTC CRACK, acessíveis pelos botões da tela principal ou pelos parâmetros `--extract` e `--crack`.
-- Licenciamento **independente por ferramenta**: cada modo valida sua própria liberação no servidor.
-- Validação de licença no início, nas ações e por verificação periódica; revogação encerra o aplicativo aberto.
+- **Um executável, três modos**: BTC WATCH (padrão), BTC EXTRACT e BTC CRACK,
+  pelos botões da tela principal ou pelos parâmetros `--extract` e `--crack`.
+- Licenciamento **independente por ferramenta**: cada modo valida sua própria
+  liberação no servidor.
+- Validação de licença no início, nas ações e por verificação periódica;
+  revogação encerra o aplicativo aberto.
