@@ -2,7 +2,7 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Versioning.
 
-## [3.1.2] — 2026-11-29
+## [3.1.3] — 2026-11-29
 
 ### Added
 - **Language menu** (`PT-BR` / `EN-US`) on the main screen. The choice is stored in

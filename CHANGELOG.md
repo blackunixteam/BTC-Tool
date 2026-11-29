@@ -2,7 +2,7 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versionamento semântico.
 
-## [3.1.2] — 2026-11-29
+## [3.1.3] — 2026-11-29
 
 ### Adicionado
 - **Menu de idioma** (`PT-BR` / `EN-US`) na tela principal. A escolha é gravada no
