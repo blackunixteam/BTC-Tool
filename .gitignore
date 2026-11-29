@@ -1,0 +1,6 @@
+# no builds or secrets in git
+*.exe
+*.bin
+*.zip
+secrets/
+backups/
