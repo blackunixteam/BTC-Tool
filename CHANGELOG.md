@@ -2,6 +2,23 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versionamento semântico.
 
+## [3.1.14] — 2026-11-30
+
+### Adicionado
+- **Botão QUEBRAR SENHA** no BTC CRACK. Antes a triagem identificava a carteira
+  cifrada e parava por aí; agora ela guarda o hash no formato do **hashcat modo
+  11300** e o botão envia esse hash ao hashcat com a wordlist escolhida, com
+  `--status` no log. Sem hashcat na máquina, o app mostra o comando exato.
+- Os hashes ficam em `loot\hashes_wallet.txt` e o `hashcat.pot` na mesma pasta.
+
+### Corrigido
+- **Ícone da janela**: o `iconphoto` era aplicado antes da janela ser mapeada e
+  o Windows trocava pelo ícone padrão no primeiro paint. Agora é reaplicado
+  350 ms depois.
+- Checklist de entrega passou a validar a **cor do ícone do exe** (laranja do
+  logo), não apenas a existência do recurso — era o furo que deixou passar um
+  ícone errado.
+
 ## [3.1.13] — 2026-11-30
 
 ### Alterado

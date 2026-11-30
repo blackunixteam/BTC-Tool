@@ -2,6 +2,24 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Versioning.
 
+## [3.1.14] — 2026-11-30
+
+### Added
+- **CRACK PASSWORD button** in BTC CRACK. The triage used to identify an
+  encrypted wallet and stop there; it now keeps the hash in **hashcat mode 11300**
+  format and the button feeds it to hashcat with the chosen wordlist, with
+  `--status` in the log. Without hashcat installed the app prints the exact
+  command.
+- Hashes are written to `loot\hashes_wallet.txt`, with `hashcat.pot` alongside.
+
+### Fixed
+- **Window icon**: `iconphoto` was applied before the window was mapped and
+  Windows replaced it with the default icon on first paint. It is now reapplied
+  350 ms later.
+- The delivery checklist now validates the **exe icon colour** (logo orange)
+  instead of only the existence of the resource — the gap that let a wrong icon
+  through.
+
 ## [3.1.13] — 2026-11-30
 
 ### Changed
