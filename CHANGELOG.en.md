@@ -2,6 +2,16 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Versioning.
 
+## [3.1.17] — 2026-11-30
+
+### Fixed
+- **White title bar on the notice window**: `DwmSetWindowAttribute` was applied
+  before the window became visible and Windows ignored it. The window is now
+  deiconified, the attribute applied and repeated 300 ms later; if DWM refuses,
+  it retries after 200 ms.
+- `transient()` was **hiding the notice** (state `withdrawn`): the window is
+  reshown at the end of setup.
+
 ## [3.1.16] — 2026-11-30
 
 ### Changed

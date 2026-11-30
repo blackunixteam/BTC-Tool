@@ -2,6 +2,16 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versionamento semântico.
 
+## [3.1.17] — 2026-11-30
+
+### Corrigido
+- **Barra de título branca no aviso**: o `DwmSetWindowAttribute` era aplicado
+  antes da janela ficar visível e o Windows ignorava. Agora a janela é
+  deiconificada, o atributo é aplicado e repetido 300 ms depois; se o DWM
+  recusar, tenta de novo em 200 ms.
+- `transient()` estava **escondendo o aviso** (estado `withdrawn`): a janela é
+  reexibida no fim da montagem.
+
 ## [3.1.16] — 2026-11-30
 
 ### Alterado
