@@ -1,4 +1,4 @@
-# BTC TOOLS 3.1.18
+# BTC TOOLS 3.1.19
 
 **Monitor, extrator e triagem de chaves Bitcoin — em um único executável licenciado.**
 

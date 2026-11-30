@@ -2,6 +2,12 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Versioning.
 
+## [3.1.19] — 2026-11-30
+
+### Changed
+- Notice title now uses the **same title colour as the other windows** (`#f0b72f`),
+  in both Portuguese and English.
+
 ## [3.1.18] — 2026-11-30
 
 ### Fixed

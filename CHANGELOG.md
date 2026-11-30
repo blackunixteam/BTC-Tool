@@ -2,6 +2,12 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versionamento semântico.
 
+## [3.1.19] — 2026-11-30
+
+### Alterado
+- Título do aviso na **mesma cor de título das demais janelas** (`#f0b72f`),
+  tanto em português quanto em inglês.
+
 ## [3.1.18] — 2026-11-30
 
 ### Corrigido
