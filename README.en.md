@@ -6,7 +6,7 @@
 BTC-Watch.exe  ·  Windows 10/11 x64  ·  no installation  ·  no dependencies
 ```
 
-*[Leia em português](README.md)* · *[Changelog](CHANGELOG.en.md)*
+*[Leia em português](README.md)* · **[HELP — every label](docs/HELP.en.md)** · *[Changelog](CHANGELOG.en.md)*
 
 ---
 
