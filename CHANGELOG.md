@@ -2,6 +2,13 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versionamento semântico.
 
+## [3.1.16] — 2026-11-30
+
+### Alterado
+- A janela de aviso agora **nasce com o tamanho do próprio conteúdo** — cabe os
+  passos inteiros do help e o botão FECHAR, sem barra de rolagem.
+- A rolagem só aparece quando o conteúdo passa da altura da tela (último recurso).
+
 ## [3.1.15] — 2026-11-30
 
 ### Corrigido

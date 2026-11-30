@@ -2,6 +2,13 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Versioning.
 
+## [3.1.16] — 2026-11-30
+
+### Changed
+- The notice window now **sizes itself to its content** — the whole help text and
+  the CLOSE button fit, with no scrollbar.
+- Scrolling only appears when the content is taller than the screen (last resort).
+
 ## [3.1.15] — 2026-11-30
 
 ### Fixed
