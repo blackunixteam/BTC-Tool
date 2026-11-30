@@ -2,6 +2,23 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versionamento semântico.
 
+## [3.1.11] — 2026-11-29
+
+### Alterado
+- A janela de renovação ficou separada por idioma: um bloco **como renovar
+  (português)** e outro **how to renew (english)**, cada um com seus passos —
+  antes o texto misturava os dois na mesma linha.
+- A caixa do aviso mostra o que aconteceu e quando: *"sua licença venceu em
+  dd-mm-aaaa / seu acesso foi bloqueado"*.
+- A chave aparece inteira no aviso, junto do vencimento em `dd-mm-aaaa`.
+
+### Adicionado
+- O botão **RENOVAR NO TELEGRAM** leva a chave no link
+  (`t.me/...?start=CHAVE`): o bot vincula a licença ao Telegram do cliente e já
+  abre o menu com ela selecionada — sem digitar nada.
+- Botão **COPIAR CHAVE / COPY KEY** para quem usa o Telegram Web.
+- Orientação no próprio aviso: no Telegram Web, enviar `/start` com a chave.
+
 ## [3.1.10] — 2026-11-29
 
 ### Corrigido

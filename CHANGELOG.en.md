@@ -2,6 +2,23 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Versioning.
 
+## [3.1.11] — 2026-11-29
+
+### Changed
+- The renewal window is now split by language: one **como renovar (português)**
+  block and one **how to renew (english)** block, each with its own steps —
+  previously both languages were mixed in the same line.
+- The notice box states what happened and when: *"your license expired on
+  dd-mm-yyyy / your access has been blocked"*.
+- The full key is shown in the notice, together with the expiry date.
+
+### Added
+- The **RENEW ON TELEGRAM** button carries the key in the link
+  (`t.me/...?start=KEY`): the bot links the license to the customer's Telegram
+  and opens the menu with it already selected — no typing needed.
+- **COPIAR CHAVE / COPY KEY** button for Telegram Web users.
+- Instructions in the notice itself: on Telegram Web, send `/start` with the key.
+
 ## [3.1.10] — 2026-11-29
 
 ### Fixed
