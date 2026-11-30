@@ -4,3 +4,12 @@
 *.zip
 secrets/
 backups/
+
+# segredos: nunca subir
+*.session
+*.session-journal
+sessao.session
+.env
+.env.*
+config.json
+*.log
