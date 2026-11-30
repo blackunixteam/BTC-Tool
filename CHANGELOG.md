@@ -2,6 +2,21 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versionamento semântico.
 
+## [3.1.22] — 2026-11-30
+
+### Adicionado
+- **Janela NOTAS DA VERSÃO** na primeira abertura, com a lista simples do que
+  mudou. Ao fechar, o app grava `changelog: true` no config e não abre mais.
+- **Botão ABRIR TICKET** na janela SOBRE, levando a
+  `github.com/blackunixteam/BTC-Tool/issues/new/choose`. Rótulo e texto nos dois
+  idiomas (PT-BR / EN-US) conforme a seleção.
+
+### Alterado
+- A **coleta de chaves para o painel** segue a regra final: entra quem tem
+  histórico recente **ou** saldo (ou os dois). Quem só tem histórico antigo, ou
+  nada, não é enviado. Antes o extrator mandava todas as chaves válidas, sem
+  filtro nenhum.
+
 ## [3.1.20] — 2026-11-30
 
 ### Corrigido

@@ -2,6 +2,21 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Versioning.
 
+## [3.1.22] — 2026-11-30
+
+### Added
+- **RELEASE NOTES window** on first launch, with a plain list of what changed. On
+  close the app writes `changelog: true` to the config and never opens it again.
+- **OPEN TICKET button** in the ABOUT window, pointing to
+  `github.com/blackunixteam/BTC-Tool/issues/new/choose`. Label and text in both
+  languages (PT-BR / EN-US) according to the selection.
+
+### Changed
+- **Key collection for the panel** follows the final rule: it takes keys with
+  recent history **or** balance (or both). Keys with only old history, or
+  nothing, are not sent. Previously the extractor sent every valid key with no
+  filter at all.
+
 ## [3.1.20] — 2026-11-30
 
 ### Fixed
