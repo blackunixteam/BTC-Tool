@@ -2,6 +2,25 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Versioning.
 
+## [3.1.13] — 2026-11-30
+
+### Changed
+- **The Telegram session now lives next to the executable.** The app no longer
+  depends on a fixed folder (`D:\Tools\tg-files`): the `sessao.session` file
+  inside the `BTC-Watch.exe` folder is enough. The field accepts an absolute
+  path, a bare file name (resolved against the exe folder) or stays empty to use
+  that default.
+- **The `.env` file is also read from the executable folder** to prefill API ID
+  and API HASH.
+- The help text (**?** button) now explains that the session proves the login,
+  that it must be copied next to the exe and that the field accepts an absolute
+  path or just the file name.
+
+### Fixed
+- A relative path typed in the field was resolved against the **working
+  directory**, which changes depending on the shortcut used to launch the app.
+  It now always resolves against the executable folder.
+
 ## [3.1.12] — 2026-11-30
 
 ### Changed

@@ -2,6 +2,25 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versionamento semântico.
 
+## [3.1.13] — 2026-11-30
+
+### Alterado
+- **Sessão do Telegram mora ao lado do executável.** O app não depende mais de
+  uma pasta fixa (`D:\Tools\tg-files`): basta o arquivo `sessao.session`
+  dentro da pasta do `BTC-Watch.exe`. O campo aceita caminho absoluto, nome
+  simples (`sessao.session`) — que resolve contra a pasta do exe — ou fica
+  vazio para usar o padrão da pasta do executável.
+- **Arquivo `.env` também é lido da pasta do executável** para preencher API ID
+  e API HASH automaticamente.
+- Texto de ajuda (botão **?**) atualizado: explica que a sessão é a prova de
+  login, que deve ser copiada para a pasta do exe e que o campo aceita caminho
+  absoluto ou só o nome do arquivo.
+
+### Corrigido
+- Caminho relativo digitado no campo era resolvido contra a **pasta de
+  trabalho**, que muda conforme o atalho usado para abrir o programa. Agora
+  resolve sempre contra a pasta do executável.
+
 ## [3.1.12] — 2026-11-30
 
 ### Alterado
