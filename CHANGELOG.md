@@ -2,6 +2,26 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versionamento semântico.
 
+## [3.1.10] — 2026-11-29
+
+### Corrigido
+- **A versão enviada ao servidor vinha do `config.json`.** Sem esse arquivo o app
+  se declarava `1.0.0`, o servidor o tratava como cliente antigo e respondia com
+  texto puro em vez do modal — resultado: aviso sem estilo, sem ícone e, em
+  alguns casos, processo sem janela. Agora a versão vem da constante do próprio
+  executável.
+- **Avisos em janela única**: versão desatualizada, licença vencida, revogada,
+  chave inválida e limite de máquinas usam o mesmo modal escuro, com o ícone do
+  aplicativo e a chave mascarada.
+- **A janela mede o próprio conteúdo**, em vez de altura fixa — a lista de
+  planos aparecia cortada.
+- Fechamento correto do processo depois do aviso.
+
+### Adicionado
+- **Janela de renovação** com passo a passo, tabela de planos
+  (7 / 30 / 365 dias e vitalício) e botão **RENOVAR NO TELEGRAM** que abre o
+  bot de vendas.
+
 ## [3.1.5] — 2026-11-29
 
 ### Adicionado

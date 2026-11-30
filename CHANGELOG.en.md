@@ -2,6 +2,26 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Versioning.
 
+## [3.1.10] — 2026-11-29
+
+### Fixed
+- **The version sent to the server came from `config.json`.** Without that file
+  the app reported `1.0.0`, the server treated it as an old client and replied
+  with plain text instead of the modal — resulting in an unstyled notice, no
+  icon and, in some cases, a running process with no window. The version now
+  comes from the executable's own constant.
+- **All notices share one window**: outdated version, expired, revoked, invalid
+  key and machine limit use the same dark modal, with the app icon and the
+  masked key.
+- **The window measures its own content** instead of a fixed height — the plan
+  list used to be cut off.
+- The process now exits properly after the notice.
+
+### Added
+- **Renewal window** with step-by-step instructions, a plan table
+  (7 / 30 / 365 days and lifetime) and a **RENEW ON TELEGRAM** button that opens
+  the sales bot.
+
 ## [3.1.5] — 2026-11-29
 
 ### Added
