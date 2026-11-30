@@ -2,6 +2,19 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versionamento semântico.
 
+## [3.1.15] — 2026-11-30
+
+### Corrigido
+- **Janela de ajuda (?) do Telegram piscava e sumia**, e depois o BTC CRACK ficava
+  travado, só resolvendo finalizar pelo gerenciador de tarefas. Duas causas:
+  o modal era maior que a tela e a barra de botões era desenhada por último,
+  ficando fora da área visível; e o `grab_set` prendia o foco num diálogo sem
+  botão de fechar acessível.
+- O modal agora tem **área rolável** e a barra de botões é reservada no rodapé
+  antes do conteúdo, então FECHAR / CLOSE sempre aparece. `Esc` também fecha.
+- Removido o `grab_set`: o app não fica mais preso atrás do aviso.
+- Falha do modal passou a gravar o traceback no log, em vez de sumir calada.
+
 ## [3.1.14] — 2026-11-30
 
 ### Adicionado

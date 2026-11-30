@@ -2,6 +2,19 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Versioning.
 
+## [3.1.15] — 2026-11-30
+
+### Fixed
+- **The Telegram help (?) window flashed and vanished**, and BTC CRACK then hung
+  until it was killed from Task Manager. Two causes: the modal was taller than
+  the screen while the button bar was drawn last, ending up outside the visible
+  area; and `grab_set` locked focus into a dialog with no reachable close button.
+- The modal now has a **scrollable area** and the button bar is reserved at the
+  bottom before the content, so FECHAR / CLOSE is always visible. `Esc` closes it
+  too.
+- Removed `grab_set`: the app no longer gets stuck behind the notice.
+- Modal failures now write the traceback to the log instead of vanishing silently.
+
 ## [3.1.14] — 2026-11-30
 
 ### Added
