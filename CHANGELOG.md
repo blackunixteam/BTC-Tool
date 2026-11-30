@@ -2,6 +2,16 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versionamento semântico.
 
+## [3.1.18] — 2026-11-30
+
+### Corrigido
+- **Nenhuma caixa branca do Windows no BTC CRACK.** Os erros de validação
+  (chat ausente, pasta inexistente) e o plano B do help do Telegram usavam o
+  `messagebox` nativo, que é claro e ignora o tema. Agora todos abrem no mesmo
+  modal escuro.
+- Se o modal em si falhar, a rede de segurança também é uma janela escura com
+  barra de título no tema — não mais uma caixa branca do sistema.
+
 ## [3.1.17] — 2026-11-30
 
 ### Corrigido

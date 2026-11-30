@@ -2,6 +2,16 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Versioning.
 
+## [3.1.18] — 2026-11-30
+
+### Fixed
+- **No more white Windows boxes in BTC CRACK.** Validation errors (missing chat,
+  missing folder) and the Telegram help fallback used the native `messagebox`,
+  which is light and ignores the theme. All of them now open in the same dark
+  modal.
+- If the modal itself fails, the safety net is a dark window with a themed title
+  bar instead of a white system box.
+
 ## [3.1.17] — 2026-11-30
 
 ### Fixed
