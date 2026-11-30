@@ -2,6 +2,28 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versionamento semântico.
 
+## [3.1.12] — 2026-11-30
+
+### Alterado
+- **Telegram mais simples**: o campo de tópico ficou recolhido atrás do link
+  **+ fórum** — canal comum baixa tudo sem preencher nada além do chat. Antes,
+  quem digitava o nome da aba “Files” ali recebia erro e não baixava nada.
+- **Campo EXT** ao lado do destino: `dat` por padrão (só o que a triagem usa),
+  aceita lista (`dat,txt`) e vazio baixa tudo. Reduz um canal de 51 arquivos /
+  6,43 GB para 2 arquivos quando o interesse é `.dat`.
+- API ID e API HASH vêm **preenchidos do `.env` do tg-files** quando o config
+  está vazio; a sessão é apontada automaticamente para `sessao.session`.
+- Botão **?** ao lado das credenciais explica passo a passo onde pegar
+  `api_id`/`api_hash` (my.telegram.org) e o que é o arquivo de sessão.
+
+### Corrigido
+- **Duas execuções ao mesmo tempo** travavam a sessão (`database is locked`) e a
+  janela não dizia nada. Agora a segunda é recusada com aviso claro.
+- Erros do Telegram traduzidos: `ChannelPrivateError` e `FloodWait` viram
+  “o Telegram recusou a busca agora, aguarde 1 a 2 minutos”.
+- **Modal de aviso dentro do app** retornava sem esperar ser fechado
+  (faltava `wait_window`), então a janela de ajuda sumia por trás.
+
 ## [3.1.11] — 2026-11-29
 
 ### Alterado

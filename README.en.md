@@ -1,4 +1,4 @@
-# BTC TOOLS 3.1.11
+# BTC TOOLS 3.1.12
 
 **Bitcoin key monitor, extractor and triage — in a single licensed executable.**
 

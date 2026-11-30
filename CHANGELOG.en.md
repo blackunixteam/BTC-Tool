@@ -2,6 +2,29 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Versioning.
 
+## [3.1.12] — 2026-11-30
+
+### Changed
+- **Simpler Telegram**: the topic field is now collapsed behind the **+ fórum**
+  link — a regular channel downloads everything with only the chat filled in.
+  Previously, typing the "Files" tab name there produced an error and nothing
+  was downloaded.
+- **EXT field** next to the destination: `dat` by default (only what the triage
+  uses), accepts a list (`dat,txt`) and empty means everything. It turns a
+  channel with 51 files / 6.43 GB into 2 files when only `.dat` matters.
+- API ID and API HASH are **prefilled from the tg-files `.env`** when the config
+  is empty; the session points to `sessao.session` automatically.
+- A **?** button next to the credentials explains, step by step, where to get
+  `api_id`/`api_hash` (my.telegram.org) and what the session file is.
+
+### Fixed
+- **Two simultaneous runs** locked the session (`database is locked`) with no
+  message. The second run is now refused with a clear warning.
+- Telegram errors translated: `ChannelPrivateError` and `FloodWait` become
+  "Telegram refused the search right now, wait 1–2 minutes".
+- **In-app notice modal** returned without waiting to be closed (missing
+  `wait_window`), so the help window vanished behind the main one.
+
 ## [3.1.11] — 2026-11-29
 
 ### Changed
