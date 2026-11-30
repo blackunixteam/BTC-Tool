@@ -2,6 +2,19 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Versioning.
 
+## [3.1.20] — 2026-11-30
+
+### Fixed
+- **A key with balance always enters BTC WATCH.** The admission filter now only
+  decides about history; any key holding balance is accepted regardless of the
+  chosen policy, and the log reports how many entered and the sats total.
+- **Removed the “com saldo” / with-balance option** from the admission test: it
+  existed to filter what already enters without a filter.
+- **`fee` alignment** in BTC WATCH: fixed-width, right-aligned value, so `auto`
+  and `12.5` no longer shift the label.
+- **BTC EXTRACT policy menu**: width is now measured from the longest label —
+  “com histórico” is no longer truncated.
+
 ## [3.1.19] — 2026-11-30
 
 ### Changed

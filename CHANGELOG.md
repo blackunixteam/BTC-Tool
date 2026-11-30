@@ -2,6 +2,19 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versionamento semântico.
 
+## [3.1.20] — 2026-11-30
+
+### Corrigido
+- **Chave com saldo entra sempre no BTC WATCH.** O filtro de admissão agora decide
+  apenas o histórico; qualquer chave com saldo é aceita, qualquer que seja a
+  política escolhida, e o log informa quantas entraram e o total em sats.
+- **Removida a opção “com saldo”** do teste de admissão: ela existia para filtrar
+  o que já entra sem filtro.
+- **Alinhamento do `fee`** no BTC WATCH: valor com largura fixa e alinhado à
+  direita, então `auto` e `12.5` não deslocam mais o rótulo.
+- **Menu de política do BTC EXTRACT**: a largura passou a ser medida pelo maior
+  rótulo — “com histórico” não é mais truncado.
+
 ## [3.1.19] — 2026-11-30
 
 ### Alterado
