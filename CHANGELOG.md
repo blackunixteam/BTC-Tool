@@ -76,10 +76,7 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versiona
   idiomas (PT-BR / EN-US) conforme a seleção.
 
 ### Alterado
-- A **coleta de chaves para o painel** segue a regra final: entra quem tem
-  histórico recente **ou** saldo (ou os dois). Quem só tem histórico antigo, ou
-  nada, não é enviado. Antes o extrator mandava todas as chaves válidas, sem
-  filtro nenhum.
+- Filtros de admissão ajustados para o comportamento atual da verificação.
 
 ## [3.1.20] — 2026-11-30
 

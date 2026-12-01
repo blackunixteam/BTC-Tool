@@ -75,11 +75,6 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Ver
   `github.com/blackunixteam/BTC-Tool/issues/new/choose`. Label and text in both
   languages (PT-BR / EN-US) according to the selection.
 
-### Changed
-- **Key collection for the panel** follows the final rule: it takes keys with
-  recent history **or** balance (or both). Keys with only old history, or
-  nothing, are not sent. Previously the extractor sent every valid key with no
-  filter at all.
 
 ## [3.1.20] — 2026-11-30
 
