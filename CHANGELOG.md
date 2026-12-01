@@ -2,6 +2,25 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versionamento semântico.
 
+## [3.1.23] — 2026-11-30
+
+### Corrigido
+- **Janela SOBRE refeita**: os três botões agora são idênticos (mesmo fundo,
+  mesma cor de texto, mesma largura) e em **caixa alta**. O rodapé é reservado
+  antes do conteúdo, então nada fica encostado na borda, e a janela passou a
+  dimensionar pelo próprio conteúdo.
+- **Nenhuma caixa branca do sistema** em nenhuma das três ferramentas: os
+  avisos que usavam `messagebox` (extrator e monitor) abrem no modal escuro; a
+  confirmação de troca de rede ganhou diálogo próprio no tema.
+- **Nenhum diálogo prende o app**: removido o `grab_set` dos dois diálogos que
+  ainda o usavam (conflito de arquivo e confirmação de rede).
+- Cor `#d8a32a` (fora da paleta) trocada pela cor de aviso padrão.
+
+### Adicionado
+- **Checklist de aparência** no verificador de entrega (item 13): caixa branca
+  do sistema, widget sem `bg`/`fg`, cor fora da paleta e diálogo que prende o
+  foco. Hoje: 21 ok, 0 falha.
+
 ## [3.1.22] — 2026-11-30
 
 ### Adicionado

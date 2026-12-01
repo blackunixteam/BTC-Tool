@@ -2,6 +2,25 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Versioning.
 
+## [3.1.23] — 2026-11-30
+
+### Fixed
+- **ABOUT window rebuilt**: the three buttons are now identical (same
+  background, text colour and width) and **uppercase**. The footer is reserved
+  before the content, so nothing sits against the edge, and the window now sizes
+  itself to its content.
+- **No white system boxes** in any of the three tools: notices that used
+  `messagebox` (extractor and monitor) now open in the dark modal; the network
+  switch confirmation got its own themed dialog.
+- **No dialog locks the app**: removed `grab_set` from the two dialogs still
+  using it (file conflict and network confirmation).
+- Colour `#d8a32a` (off-palette) replaced by the standard warning colour.
+
+### Added
+- **Appearance checklist** in the delivery verifier (item 13): white system box,
+  widget without `bg`/`fg`, off-palette colour and focus-locking dialog. Today:
+  21 ok, 0 failures.
+
 ## [3.1.22] — 2026-11-30
 
 ### Added
