@@ -2,6 +2,17 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Versioning.
 
+## [3.1.24] — 2026-12-01
+
+### Added
+- **CHECK KEY** in BTC EXTRACT: paste a WIF, 64-char hex or address and get the
+  **full dossier** — hex, compressed and uncompressed WIF, all three addresses
+  (P2PKH compressed, P2PKH uncompressed and P2SH-segwit) with balance,
+  transaction count and last activity. Queries the Electrum chain (rotating
+  pool, 25 req/s) and writes the dossier to `dossie.txt` in the output folder.
+- Re-checks a dumped key without scanning anything: the spot verification that
+  was missing for "does this key hold money?".
+
 ## [3.1.23] — 2026-11-30
 
 ### Fixed

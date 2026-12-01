@@ -2,6 +2,17 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versionamento semântico.
 
+## [3.1.24] — 2026-12-01
+
+### Adicionado
+- **VERIFICAR CHAVE** no BTC EXTRACT: cola-se um WIF, hex de 64 caracteres ou
+  endereço e sai o **dossiê completo** — hex, WIF comprimido e não comprimido,
+  os três endereços (P2PKH comprimido, P2PKH não comprimido e P2SH-segwit), com
+  saldo, número de transações e data da última. Consulta pela cadeia Electrum
+  (pool rotativo, 25 req/s) e grava o dossiê em `dossie.txt` na pasta de saída.
+- Reprocessa chave de dump sem varrer nada: é a verificação pontual que faltava
+  para o caso "essa chave tem dinheiro?".
+
 ## [3.1.23] — 2026-11-30
 
 ### Corrigido
