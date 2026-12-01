@@ -1,4 +1,4 @@
-# BTC TOOLS 3.1.32
+# BTC TOOLS 3.1.33
 
 **Bitcoin key monitor, extractor and triage — in a single licensed executable.**
 
@@ -22,7 +22,7 @@ A desktop application bundling three tools into a single binary:
 
 ---
 
-## New in 3.1.32
+## New in 3.1.33
 
 | before | now |
 |---|---|
@@ -251,7 +251,7 @@ Always compare the SHA-256 published in `SHA256SUMS`.
 
 | | |
 |---|---|
-| version | **3.1.32** |
+| version | **3.1.33** |
 | platform | Windows 10/11 x64 |
 | usage license | commercial, per machine |
 
