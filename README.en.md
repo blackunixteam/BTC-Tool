@@ -170,7 +170,7 @@ export    [ with history ▾ ]
 
 When opening a `.dat`, the wallet is **diagnosed before** key-by-key verification — a fake wallet is discarded without spending processing.
 
-Output: `chaves_exportadas.txt`. Keys without history go to `chaves_filtradas.txt`. The extractor never prints the private key to the console or the log.
+Output: `chaves_exportadas.txt`. Keys without history go to `chaves_filtradas.txt`. The extractor never prints sensitive material to the console or the log.
 
 ---
 

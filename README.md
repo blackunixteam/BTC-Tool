@@ -170,7 +170,7 @@ exportar  [ com histórico ▾ ]
 
 Ao abrir um `.dat`, a carteira é **diagnosticada antes** da verificação chave por chave — carteira falsa é descartada sem gastar processamento.
 
-Saída: `chaves_exportadas.txt`. Chave sem histórico vai para `chaves_filtradas.txt`. O extrator nunca mostra a chave privada no console nem no log.
+Saída: `chaves_exportadas.txt`. Chave sem histórico vai para `chaves_filtradas.txt`. O extrator nunca mostra material sensível no console nem no log.
 
 ---
 

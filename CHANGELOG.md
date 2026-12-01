@@ -2,6 +2,32 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versionamento semântico.
 
+## [3.1.33] — 2026-12-01
+
+### Corrigido
+- **Chaves que já estavam em monitoramento não passavam pela verificação.**
+  Só as chaves adicionadas naquele momento eram conferidas; as que já estavam no
+  arquivo ficavam apenas sendo observadas. Agora, alguns segundos após abrir, o
+  app confere o arquivo uma vez por execução
+  (`N chave(s) monitorada(s): conferindo uma vez`).
+- **Estado local de sincronização bloqueava reenvios.** Uma marca local antiga
+  fazia o app considerar o item como já enviado, mesmo quando o servidor não
+  tinha o registro. A marca deixou de ser consultada; o servidor deduplica por
+  conta própria e responde quantos registros gravou.
+- **`AttributeError` na abertura.** Um método novo foi declarado na classe
+  errada do arquivo de interface: compilava, passava no pyflakes e derrubava o
+  app em `__init__` (`'_tkinter.tkapp' object has no attribute ...`). O método
+  foi movido para a classe que o chama, conferido por AST.
+
+### Ferramentas
+- **Checklist, item 12 (interface abre)**: passou a ler o `stderr` do executável
+  e reprovar qualquer `Traceback`, além de reprovar processo que termina
+  sozinho. Antes ele contava janelas do sistema, então uma janela de outro
+  programa dava `ok` com o app travando na inicialização.
+- **Publicação**: `gh release create` com tag existente não substitui o arquivo
+  publicado. A release é apagada e recriada, garantindo que o binário no ar seja
+  o mesmo do checklist.
+
 ## [3.1.26] — 2026-12-01
 
 ### Adicionado

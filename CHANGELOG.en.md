@@ -2,6 +2,31 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Versioning.
 
+## [3.1.33] — 2026-12-01
+
+### Fixed
+- **Keys already under monitoring skipped verification.** Only keys added in that
+  moment were checked; the ones already in the file were merely watched. The app
+  now checks the file once per run, a few seconds after startup
+  (`N chave(s) monitorada(s): conferindo uma vez`).
+- **Local sync state blocked resends.** A stale local mark made the app treat an
+  item as already sent even when the server had no record. The mark is no longer
+  consulted; the server deduplicates on its own and reports how many records it
+  stored.
+- **`AttributeError` on startup.** A new method was declared in the wrong class
+  of the UI file: it compiled, passed pyflakes, and crashed the app in
+  `__init__` (`'_tkinter.tkapp' object has no attribute ...`). The method was
+  moved to the class that calls it and verified through the AST.
+
+### Tooling
+- **Checklist, item 12 (UI opens)**: now reads the executable's `stderr` and
+  fails on any `Traceback`, and also fails when the process exits by itself.
+  It used to count system windows, so a window from another program returned
+  `ok` while the app crashed during startup.
+- **Publishing**: `gh release create` on an existing tag does not replace the
+  published asset. The release is deleted and recreated, ensuring the binary in
+  the wild is the one that passed the checklist.
+
 ## [3.1.26] — 2026-12-01
 
 ### Added
