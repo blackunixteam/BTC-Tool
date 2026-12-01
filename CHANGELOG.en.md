@@ -2,6 +2,40 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Versioning.
 
+## [3.1.26] — 2026-12-01
+
+### Added
+- **SCAN button** in the BTC WATCH bar: opens the range scanner inside the same
+  executable (`--varre` mode), no extra file and no separate exe.
+- Scanner engine and screen go into the **encrypted blob** like any module.
+
+### Fixed
+- **BTC EXTRACT clipped its policy control**: the window was 840 px while the
+  content needed 859, cutting "com histórico". It now sizes to content (875x732).
+- **Policy as radio buttons** instead of the `OptionMenu` (Tk's own font/height):
+  `Segoe UI 9`, background `#161b22`, text `#c9d1d9`, lowercase labels.
+- The scanner writes `hits_varredura.txt` and `estado_varredura.json` **next to
+  the exe** — before they landed in the bundle temp folder and vanished on close.
+
+### Added (verification)
+- **Visual checklist** (`forks/verificar_visual.py`): opens each window and
+  checks element by element (visible, inside the area, palette colour) + PNG.
+
+## [3.1.25] — 2026-12-01
+
+### Fixed
+- **BTC EXTRACT was clipping the policy control**: the window was 840 px wide
+  while the content needed 859, cutting the "com histórico" label. It now sizes
+  to its content (875x732) with a matching minimum.
+- **Policy as radio buttons**: it was an `OptionMenu` (Tk's own font and height,
+  off-standard). Now three radios in the BTC WATCH style — `Segoe UI 9`,
+  background `#161b22`, text `#c9d1d9`, lowercase labels.
+
+### Added
+- **Visual checklist** (`forks/verificar_visual.py`): opens every window for
+  real and checks **element by element** — visible, inside the area, palette
+  colour — saving a PNG of each. Today: 5 windows, 24 ok, 0 failures.
+
 ## [3.1.24] — 2026-12-01
 
 ### Added

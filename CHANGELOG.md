@@ -2,6 +2,40 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versionamento semântico.
 
+## [3.1.26] — 2026-12-01
+
+### Adicionado
+- **Botão VARRE** na barra do BTC WATCH: abre a varredura de faixa dentro do
+  mesmo executável (modo `--varre`), sem arquivo extra e sem exe separado.
+- Motor de varredura e tela entram no **blob cifrado** como qualquer módulo.
+
+### Corrigido
+- **BTC EXTRACT truncava a política**: a janela tinha 840 px e o conteúdo pedia
+  859, cortando "com histórico". Agora dimensiona pelo conteúdo (875x732).
+- **Política em rádio** no lugar do `OptionMenu` (fonte/altura próprias do Tk):
+  `Segoe UI 9`, fundo `#161b22`, texto `#c9d1d9`, rótulos em minúsculas.
+- Varredura grava `hits_varredura.txt` e `estado_varredura.json` **ao lado do
+  exe** — antes iriam para a pasta temporária do bundle e sumiam ao fechar.
+
+### Adicionado (verificação)
+- **Checklist visual** (`forks/verificar_visual.py`): abre cada janela e confere
+  elemento por elemento (visível, dentro da área, cor na paleta) + PNG de cada.
+
+## [3.1.25] — 2026-12-01
+
+### Corrigido
+- **BTC EXTRACT truncava a política**: a janela tinha 840 px e o conteúdo pedia
+  859, cortando o rótulo "com histórico". Agora a janela nasce com o tamanho do
+  conteúdo (875x732) e mínimo coerente.
+- **Política em rádio**: era um `OptionMenu` (fonte e altura próprias do Tk, fora
+  do padrão). Passou a três rádio no mesmo estilo do BTC WATCH — `Segoe UI 9`,
+  fundo `#161b22`, texto `#c9d1d9`, rótulos em minúsculas.
+
+### Adicionado
+- **Checklist visual** (`forks/verificar_visual.py`): abre cada janela de verdade
+  e confere **elemento por elemento** — visível, dentro da área, cor na paleta —
+  além de gravar PNG de cada uma. Hoje: 5 janelas, 24 ok, 0 falha.
+
 ## [3.1.24] — 2026-12-01
 
 ### Adicionado
