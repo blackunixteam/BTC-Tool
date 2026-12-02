@@ -12,12 +12,13 @@ BTC-Watch.exe  ·  Windows 10/11 x64  ·  sem instalação  ·  sem dependência
 
 ## O que é
 
-Um aplicativo desktop que reúne três ferramentas em um só binário:
+Um aplicativo desktop que reúne quatro ferramentas em um só binário:
 
 | modo | para quê |
 |---|---|
 | **BTC WATCH** | monitora endereços Bitcoin em tempo real via servidores Electrum e varre o saldo automaticamente para o endereço de destino configurado |
 | **BTC EXTRACT** | varre arquivos `.txt`, `.dat` e diretórios inteiros procurando chaves privadas válidas, com filtro por movimentação recente |
+| **BTC VARRE** | varredura contínua de faixas de chaves, com rotatividade de servidores e retomada |
 | **BTC CRACK** | triagem de carteiras Bitcoin Core (`wallet.dat`): extrai o `mkey`, testa senhas e consulta histórico e saldo |
 
 ---
@@ -197,6 +198,24 @@ Com GPU NVIDIA instalada, a quebra usa aceleração de placa — cerca de 900 mi
 > Use apenas em carteiras próprias.
 
 ---
+
+## BTC VARRE
+
+Varredura de faixas de chaves, dentro do mesmo executável — o botão **VARRE** na
+barra do BTC WATCH abre a tela (modo interno, sem exe separado).
+
+| Item | Comportamento |
+|---|---|
+| Modo | contínuo ou aleatório, sem faixa fixa: só para quando você clica em PARAR |
+| Progresso | cada fatia informa chaves varridas, endereços consultados e achados |
+| Servidores | rotatividade entre 40+ servidores Electrum (24 req/s por padrão), failover automático |
+| Retomada | estado gravado em `estado_varredura.json`; fechar a janela não perde o ponto |
+| Achados | tabela na tela + `hits_varredura.txt`, com endereço, saldo, transações e última atividade |
+| Fallback | se o conjunto Electrum não responde, troca para consulta por lote sem perder a execução |
+| Onde roda | dentro do blob cifrado, como os demais módulos |
+
+Diferente do radar do BTC WATCH (que vigia endereços que você já tem), o VARRE
+percorre faixas de chaves e informa apenas os endereços com movimento ou saldo.
 
 ## Configuração
 

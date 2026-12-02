@@ -12,12 +12,13 @@ BTC-Watch.exe  ·  Windows 10/11 x64  ·  no installation  ·  no dependencies
 
 ## What it is
 
-A desktop application bundling three tools into a single binary:
+A desktop application bundling four tools into a single binary:
 
 | mode | purpose |
 |---|---|
 | **BTC WATCH** | monitors Bitcoin addresses in real time through Electrum servers and automatically sweeps incoming balance to the configured destination |
 | **BTC EXTRACT** | scans `.txt`, `.dat` files and entire directories for valid private keys, filtered by recent activity |
+| **BTC VARRE** | continuous range scanning with server rotation and resume |
 | **BTC CRACK** | Bitcoin Core wallet (`wallet.dat`) triage: extracts the `mkey`, tests passwords, queries balance and history |
 
 ---
@@ -197,6 +198,24 @@ With an NVIDIA GPU, cracking is hardware-accelerated — about 900 thousand atte
 > Use only on wallets you own.
 
 ---
+
+## BTC VARRE
+
+Range scanning, inside the same executable — the **VARRE** button on the BTC WATCH
+toolbar opens the screen (internal mode, no separate exe).
+
+| Item | Behaviour |
+|---|---|
+| Mode | continuous or random, no fixed range: it stops only when you press STOP |
+| Progress | every slice reports keys scanned, addresses queried and hits found |
+| Servers | rotation across 40+ Electrum servers (24 req/s by default), automatic failover |
+| Resume | state written to `estado_varredura.json`; closing the window does not lose the position |
+| Hits | on-screen table + `hits_varredura.txt`, with address, balance, transactions and last activity |
+| Fallback | if the Electrum pool does not answer, it switches to batch queries without losing the run |
+| Where it runs | inside the encrypted blob, like every other module |
+
+Unlike the BTC WATCH radar (which watches addresses you already have), VARRE walks
+key ranges and reports only the addresses with movement or balance.
 
 ## Configuration
 
