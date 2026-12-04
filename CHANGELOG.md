@@ -2,6 +2,14 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versionamento semântico.
 
+## [3.1.44] — 2026-12-04
+
+### Adicionado
+- **Memória de janela em todas as tools** (watch, crack, extract e varredura): guarda
+  geometria **e** estado maximizado em `dados/janela.json`. Fechar maximizado reabre
+  maximizado; maximizar em qualquer momento já grava o estado (não depende de fechar
+  pelo X); ao restaurar, volta para a última posição normal.
+
 ## [3.1.43] — 2026-12-02
 
 ### Adicionado

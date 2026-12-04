@@ -2,6 +2,14 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Versioning.
 
+## [3.1.44] — 2026-12-04
+
+### Added
+- **Window memory in every tool** (watch, crack, extract and the range scanner): stores
+  geometry **and** maximized state in `dados/janela.json`. Closing maximized reopens
+  maximized; maximizing at any moment persists right away (no need to close with X);
+  restoring returns to the last normal position.
+
 ## [3.1.43] — 2026-12-02
 
 ### Added
