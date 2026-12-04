@@ -2,6 +2,31 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versionamento semântico.
 
+## [3.1.37] — 2026-12-02
+
+### Adicionado
+- **Filtros por coluna no BTC CRACK** (estilo Excel): clique no cabeçalho, escolha
+  valores com caixas de seleção ou digite um termo livre. Filtros combinam entre
+  colunas; o cabeçalho mostra `▼` quando o filtro está ativo.
+- **Botão ARQUIVO** no BTC CRACK: verifica um `wallet.dat` sozinho, sem varrer a pasta.
+- **Coluna REAL/FAKE**: termômetro de autenticidade antes do status, com sete
+  checagens locais (Berkeley DB, versões, mkey, pubkeys em secp256k1, hdchain,
+  bestblock, orderposnext). Falha crítica marca `FAKE` com o motivo.
+- **Coluna PASS**: `YES` carteira com senha, `NO` carteira em claro, `?` ilegível.
+- **VELOCIDADE** no BTC CRACK e no BTC EXTRACT: LENTO / NORMAL / RÁPIDO,
+  gravada em disco e aplicada na próxima execução.
+
+### Alterado
+- `C/HIST` → `MOV`; `VEREDITO` → `STATUS`; colunas numéricas centralizadas.
+- BTC CRACK: verificação de carteiras passou a consultar em várias conexões.
+  Medido: 17 → 41 → 80 endereços/s (LENTO/NORMAL/RÁPIDO).
+- BTC EXTRACT: verificação de chaves 4,9 → 20,7 chaves/s no modo NORMAL.
+
+### Corrigido
+- Logs em EN-US: `verificando`/`checking`, `valid`/`with_hist`/`with_balance`/`stored`
+  e os status do BTC CRACK (`WITH BALANCE`, `with history`, `empty`, `no address`,
+  `no mkey`, `not BDB`, `read only`).
+
 ## [3.1.33] — 2026-12-01
 
 ### Corrigido

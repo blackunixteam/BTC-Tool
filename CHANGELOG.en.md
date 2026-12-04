@@ -2,6 +2,31 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Versioning.
 
+## [3.1.37] — 2026-12-02
+
+### Added
+- **Per-column filters in BTC CRACK** (Excel style): click a header, pick values
+  with check boxes or type a free term. Filters combine across columns and the
+  header shows `▼` while a filter is active.
+- **FILE button** in BTC CRACK: checks one `wallet.dat` without scanning a folder.
+- **REAL/FAKE column**: authenticity thermometer before the status, with seven
+  local checks (Berkeley DB, versions, mkey, secp256k1 pubkeys, hdchain,
+  bestblock, orderposnext). A critical failure marks `FAKE` with the reason.
+- **PASS column**: `YES` password protected, `NO` plain wallet, `?` unreadable.
+- **SPEED** in BTC CRACK and BTC EXTRACT: SLOW / NORMAL / FAST, persisted and
+  applied on the next run.
+
+### Changed
+- `C/HIST` → `MOV`; `VERDICT` → `STATUS`; numeric columns centered.
+- BTC CRACK: wallet verification now queries over several connections at once.
+  Measured: 17 → 41 → 80 addresses/s (SLOW/NORMAL/FAST).
+- BTC EXTRACT: key verification 4.9 → 20.7 keys/s in NORMAL mode.
+
+### Fixed
+- EN-US logs: `verificando`/`checking`, `valid`/`with_hist`/`with_balance`/`stored`
+  and BTC CRACK statuses (`WITH BALANCE`, `with history`, `empty`, `no address`,
+  `no mkey`, `not BDB`, `read only`).
+
 ## [3.1.33] — 2026-12-01
 
 ### Fixed
