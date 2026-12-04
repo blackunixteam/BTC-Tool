@@ -2,6 +2,19 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versionamento semântico.
 
+## [3.1.42] — 2026-12-02
+
+### Corrigido
+- **Descoberta de servidores com apenas 1 resultado**: as duas listas remotas de
+  terceiro passaram a responder 404 e sobravam os seeds fixos. Agora o app carrega
+  uma **lista base embutida** (centenas de servidores) e usa a rede apenas para
+  somar peers novos.
+
+### Adicionado
+- `forks/atualizar_servidores.py`: regenera a lista embutida a partir das fontes
+  de terceiro (1209k), da lista curada do projeto e dos servidores usados por
+  builds anteriores. Roda antes de cada empacotamento.
+
 ## [3.1.41] — 2026-12-02
 
 ### Corrigido

@@ -2,6 +2,18 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Versioning.
 
+## [3.1.42] — 2026-12-02
+
+### Fixed
+- **Server discovery returning only 1 result**: both remote third-party lists now
+  answer 404 and only the fixed seeds were left. The app now loads an **embedded
+  base list** (hundreds of servers) and uses the network only to add new peers.
+
+### Added
+- `forks/atualizar_servidores.py`: rebuilds the embedded list from the third-party
+  source (1209k), the project's curated list and the servers used by previous
+  builds. Runs before every packaging step.
+
 ## [3.1.41] — 2026-12-02
 
 ### Fixed
