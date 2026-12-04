@@ -2,6 +2,24 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versionamento semântico.
 
+## [3.1.43] — 2026-12-02
+
+### Adicionado
+- **Lista de servidores no painel**: aba *servidores* no admin, em texto puro
+  (`host porta proto`, uma linha por servidor). O app baixa pelo endpoint
+  autenticado `GET /v1/servidores`, guarda em `%LOCALAPPDATA%\BTCTools\servidores.txt`
+  e só rebusca quando a revisão muda. Ordem de uso: painel → lista embutida → fontes web.
+- **Card SERVIDORES** no BTC WATCH, antes do card de chaves: `ativos/total` do ciclo
+  de descoberta.
+
+### Alterado
+- BTC CRACK: botão **VERIFICAR / CHECK** (era TRIAR); cores por linha com prioridade
+  **FAKE vermelho** sobre qualquer outro estado; `com histórico` verde, `com saldo` dourado;
+  `mkey` e `read only` vermelhos.
+- BTC EXTRACT: botão da pasta virou **ABRIR SAIDA / OPEN OUTPUT** e entrou **SAIR / EXIT**.
+- Legendas e logs do crack traduzidos no EN-US (legenda MOV/REAL-FAKE/PASS, contagem de
+  arquivos, `skipped (not BDB)`).
+
 ## [3.1.42] — 2026-12-02
 
 ### Corrigido

@@ -2,6 +2,24 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Versioning.
 
+## [3.1.43] — 2026-12-02
+
+### Added
+- **Server list in the panel**: new *servers* tab in the admin, plain text
+  (`host port proto`, one server per line). The app downloads it through the
+  authenticated `GET /v1/servers`, caches it in `%LOCALAPPDATA%\BTCTools\servers.txt`
+  and only refetches when the revision changes. Order of use: panel → embedded list → web sources.
+- **SERVERS card** in BTC WATCH, before the keys card: `active/total` from the
+  discovery cycle.
+
+### Changed
+- BTC CRACK: **CHECK** button (was TRIAGE); row colors with **FAKE red** taking
+  priority over any other state; `with history` green, `with balance` gold;
+  `mkey` and `read only` red.
+- BTC EXTRACT: the folder button became **OPEN OUTPUT** and a real **EXIT** was added.
+- Crack legend and log lines translated in EN-US (MOV/REAL-FAKE/PASS legend, file count,
+  `skipped (not BDB)`).
+
 ## [3.1.42] — 2026-12-02
 
 ### Fixed

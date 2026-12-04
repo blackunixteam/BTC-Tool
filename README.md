@@ -1,4 +1,4 @@
-# BTC TOOLS 3.1.42
+# BTC TOOLS 3.1.43
 
 **Monitor, extrator e triagem de chaves Bitcoin — em um único executável licenciado.**
 
@@ -23,7 +23,7 @@ Um aplicativo desktop que reúne quatro ferramentas em um só binário:
 
 ---
 
-## O que mudou na 3.1.42
+## O que mudou na 3.1.43
 
 | antes | agora |
 |---|---|
@@ -270,7 +270,7 @@ Compare sempre o SHA-256 publicado em `SHA256SUMS`.
 
 | | |
 |---|---|
-| versão | **3.1.42** |
+| versão | **3.1.43** |
 | plataforma | Windows 10/11 x64 |
 | licença de uso | comercial, por máquina |
 
