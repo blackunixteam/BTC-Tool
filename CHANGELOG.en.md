@@ -2,6 +2,14 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Versioning.
 
+## [3.1.41] — 2026-12-02
+
+### Fixed
+- **BTC WATCH log in EN-US**: the panel now translates engine messages with a
+  glossary, covering lines with values in the middle — file read, filter, cache,
+  discovery, key/address counts, verification, stored records and rejections.
+  In pt-BR nothing changes.
+
 ## [3.1.40] — 2026-12-02
 
 ### Added

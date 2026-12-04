@@ -2,6 +2,14 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versionamento semântico.
 
+## [3.1.41] — 2026-12-02
+
+### Corrigido
+- **Log do BTC WATCH em EN-US**: o painel traduz as mensagens do motor por
+  glossário, cobrindo linhas com valores no meio — leitura de arquivo, filtro,
+  cache, descoberta, contagem de chaves/endereços, verificação, registros e
+  rejeições. Em pt-BR nada muda.
+
 ## [3.1.40] — 2026-12-02
 
 ### Adicionado
