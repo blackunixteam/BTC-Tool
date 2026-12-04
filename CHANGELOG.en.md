@@ -2,6 +2,21 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Versioning.
 
+## [3.1.40] — 2026-12-02
+
+### Added
+- **Progress bar** in BTC EXTRACT, discreet, right below the status log.
+- **SPEED** on its own row in BTC EXTRACT and BTC CRACK (it used to fall outside
+  the visible area in the action bar), with the level translated in EN-US.
+
+### Fixed
+- BTC WATCH log in EN-US: discovery, worker and verification lines
+  (`discovery: 791 OK / 16 failed in 79s`, `worker at …`, `checked … -> REJECTED`).
+- Extractor texts in EN-US: `Directory`, `key i/total`, `STORED`,
+  `has history / no history`, `new`, message about key outside the curve.
+- BTC CRACK log translated: `done: N wallet(s), N key(s), N skipped`.
+- BTC WATCH: destination/fee/connection line uses a single font and size.
+
 ## [3.1.37] — 2026-12-02
 
 ### Added
