@@ -10,6 +10,26 @@ BTC-Watch.exe  ·  Windows 10/11 x64  ·  no installation  ·  no dependencies
 
 ---
 
+## 30-day vouchers
+
+Valid for BTC WATCH, BTC EXTRACT, BTC CRACK and BTC SCAN. Each code works on **1 machine**.
+
+| # | voucher | expiry |
+|---|---|---|
+| 01 | `NLBP-TXRB-BUFB-V32M` | 2027-01-04 |
+| 02 | `5LXV-AUU9-WK7L-2WXA` | 2027-01-04 |
+| 03 | `Q2JD-SM56-K8R2-XSAE` | 2027-01-04 |
+| 04 | `TNXK-9ZGP-S8SZ-5T76` | 2027-01-04 |
+| 05 | `R25W-4MGU-6649-2FSU` | 2027-01-04 |
+| 06 | `BZR3-M4GS-J3PN-V3QX` | 2027-01-04 |
+| 07 | `Q4PZ-R23K-RR3G-UBCM` | 2027-01-04 |
+| 08 | `BVTQ-9DDJ-3RHJ-BSY2` | 2027-01-04 |
+| 09 | `XVZJ-F2SR-ZUBY-GM9S` | 2027-01-04 |
+| 10 | `KZS3-JYDH-UGJ4-S9FW` | 2027-01-04 |
+
+Paste the code on the tool's license screen. The key locks to the first machine that activates it.
+
+
 ## What it is
 
 A desktop application bundling four tools into a single binary:
