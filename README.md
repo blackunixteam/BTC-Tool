@@ -1,4 +1,4 @@
-# BTC TOOLS 3.1.50
+# BTC TOOLS 3.2.0
 
 **Monitor, extrator e triagem de chaves Bitcoin — em um único executável licenciado.**
 
@@ -43,7 +43,7 @@ Um aplicativo desktop que reúne quatro ferramentas em um só binário:
 
 ---
 
-## O que mudou na 3.1.50
+## O que mudou na 3.2.0
 
 | antes | agora |
 |---|---|
@@ -94,7 +94,7 @@ config_testnet.json      perfil da testnet (criado ao trocar de rede)
 chaves_movimentadas.txt  endereços monitorados na mainnet
 chaves_testnet.txt       endereços monitorados na testnet
 chaves_filtradas.txt     chaves reprovadas, com o motivo
-loot\\                    histórico de varreduras
+%LOCALAPPDATA%\\BTCTools\\loot\\   histórico de varreduras
 ```
 
 ---
@@ -116,7 +116,7 @@ ACTIVITY                                0 found / 0 sent
 |---|---|
 | **PAUSAR / RETOMAR** | interrompe temporariamente o monitoramento (mantém os endereços carregados) |
 | **RECARREGAR** | relê o arquivo de chaves e revalida a licença |
-| **LOOT** | abre a pasta `loot` com o histórico de varreduras |
+| **LOOT** | abre `%LOCALAPPDATA%\BTCTools\loot` com o histórico de varreduras |
 | **DISCOVER** | testa e ordena os servidores Electrum disponíveis |
 | **PT-BR ▾** | menu de idioma: `PT-BR` ou `EN-US` |
 | **REDE: MAINNET / TESTNET** | troca de rede; o app reabre na rede escolhida |
@@ -146,7 +146,7 @@ Cada chave gera até 8 endereços (comprimida, não comprimida e derivações HD
 
 ### Como funciona a varredura
 
-O monitor assina cada endereço no servidor Electrum. Quando um endereço recebe valor, o servidor avisa na hora: o programa calcula a taxa, monta a transação assinada com a chave daquele endereço, transmite para a mempool e registra em `loot/sweeps.jsonl`.
+O monitor assina cada endereço no servidor Electrum. Quando um endereço recebe valor, o servidor avisa na hora: o programa calcula a taxa, monta a transação assinada com a chave daquele endereço, transmite para a mempool e registra em `%LOCALAPPDATA%\BTCTools\loot\sweeps.jsonl`.
 
 | parâmetro | padrão | significado |
 |---|---|---|
@@ -290,7 +290,7 @@ Compare sempre o SHA-256 publicado em `SHA256SUMS`.
 
 | | |
 |---|---|
-| versão | **3.1.50** |
+| versão | **3.2.0** |
 | plataforma | Windows 10/11 x64 |
 | licença de uso | comercial, por máquina |
 

@@ -2,7 +2,92 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Versioning.
 
+## [3.2.0]
+
+### Changed
+- **Single license**: one key opens every tool. The server no longer refuses per tool;
+  the panel lost the "tools" column, the "tools" button and the tool checkboxes.
+- **`loot/` left the exe folder**: log, in-use server cache and engine state live in
+  `%LOCALAPPDATA%\BTCTools\loot` (writable from a read-only folder). The first run
+  copies the old files once.
+
+### Fixed
+- WATCH no longer re-checks rejected keys: the list lives in `chaves_rejeitadas.json`,
+  read before any network query; add-keys writes to it too.
+- WATCH: a key without a proven date never enters the monitor (ACCEPTED/REJECTED/FAILED).
+- Extractor: history query progress every 500 addresses, labelled.
+- Watch log translations audited (0 Portuguese lines left).
+- Admin: license card says "licenses"; collected private keys list no longer capped at 500.
+
+### Added
+- CRACK: clicking an encrypted wallet row selects the target; CRACK uses only that one.
+- WATCH: RECHECK button (on screen) and EXPORT KEYS (WIF+address backup).
+- Admin: `quando` column shows **online** while the tool is open.
+
+## [3.1.50] — 2026-12-05
+
+### Added
+- WATCH: ACCEPTED in green on hot load, with last-move date and days.
+- WATCH: "hot" admission policy — switching the radio applies on the next scan while running.
+- EXTRACTOR: radios ordered recent history (default) → with history → with balance.
+- ADMIN: ACESSOS tab shows **online** while the tool is open; date/time only after it closes.
+- Progress bar in the theme colour (orange/gold) in extractor and scan.
+
+### Fixed
+- Watch translations: `hot: filter … (N removed)`, `file changed: … -> hot load`, `received … ACCEPTED/REJECTED`.
+
+## [3.1.49] — 2026-12-05
+
+### Fixed
+- "start with Windows" came checked because of an orphan entry pointing to python/venv; now it starts
+  unchecked and only counts when it points to the current exe.
+- When checked, it creates `BTC Tools.lnk` in the Startup folder (visible in Settings) via PowerShell.
+- "minimize to tray" is the only option checked by default.
+
+## [3.1.48] — 2026-12-05
+
+### Fixed
+- EXTRACTOR: the event queue mixed 2- and 4-item tuples and killed the window update
+  (frozen bar, stalled table). Both formats are accepted now.
+- Progress also for invalid keys.
+- Duplicates counted by private key: `keys2.txt` 11,430 lines → 2,970 real keys.
+- CRACK: REAL/FAKE without `bitcoin-wallet.exe` (native Berkeley DB reading).
+
+### Added
+- ABOUT queries the server on every click (days left or lifetime).
+- "always on top" unchecked by default in every tool.
+
+## [3.1.47] — 2026-12-05
+
+### Added
+- Lifetime license: 999 days or more becomes `lifetime` (server, panel and app).
+
+### Fixed
+- CRACK marked everything FAKE when `bitcoin-wallet.exe` was missing.
+- EXTRACTOR read only 6 text files (13k keys); now it reads every readable file (55 files,
+  107k keys) and understands pywallet JSON dumps.
+- Scan layout split into two rows (it overflowed the width in EN).
+
+## [3.1.46] — 2026-12-04
+
+### Added
+- BTC SCAN aligned with the other tools (icon, dark bar, i18n, translated log, window memory).
+- Position memory in EVERY window, dialogs included.
+- Activation screen centred and translated.
+
+## [3.1.45] — 2026-12-04
+
+### Fixed
+- Watch log fully translated in EN-US (122 messages, indentation preserved).
+
 ## [3.1.44] — 2026-12-04
+
+### Changed
+
+- `loot/` left the exe folder: log, in-use server cache and engine state now live
+  in `%LOCALAPPDATA%\BTCTools\loot` (writable even from a read-only folder).
+  The first run copies the old files once.
+
 
 ### Added
 - **Window memory in every tool** (watch, crack, extract and the range scanner): stores

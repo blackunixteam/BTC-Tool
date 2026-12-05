@@ -1,4 +1,4 @@
-# BTC TOOLS 3.1.50
+# BTC TOOLS 3.2.0
 
 **Bitcoin key monitor, extractor and triage — in a single licensed executable.**
 
@@ -43,7 +43,7 @@ A desktop application bundling four tools into a single binary:
 
 ---
 
-## New in 3.1.50
+## New in 3.2.0
 
 | before | now |
 |---|---|
@@ -94,7 +94,7 @@ config_testnet.json      testnet profile (created when switching networks)
 chaves_movimentadas.txt  watched addresses on mainnet
 chaves_testnet.txt       watched addresses on testnet
 chaves_filtradas.txt     rejected keys, with the reason
-loot\\                    sweep history
+%LOCALAPPDATA%\\BTCTools\\loot\\   sweep history
 ```
 
 ---
@@ -116,7 +116,7 @@ ACTIVITY                                0 found / 0 sent
 |---|---|
 | **PAUSE / RESUME** | stops monitoring temporarily (keeps loaded addresses) |
 | **RELOAD** | re-reads the key file and revalidates the license |
-| **LOOT** | opens the `loot` folder with the sweep history |
+| **LOOT** | opens `%LOCALAPPDATA%\BTCTools\loot` with the sweep history |
 | **DISCOVER** | tests and ranks available Electrum servers |
 | **EN-US ▾** | language menu: `PT-BR` or `EN-US` |
 | **NETWORK: MAINNET / TESTNET** | switches network; the app reopens on the chosen one |
@@ -146,7 +146,7 @@ Each key produces up to 8 addresses (compressed, uncompressed and HD BIP-32/44/4
 
 ### How the sweep works
 
-The monitor subscribes each address on the Electrum server. When an address receives value, the server notifies immediately: the program calculates the fee, builds the transaction signed with that address's key, broadcasts it and logs it to `loot/sweeps.jsonl`.
+The monitor subscribes each address on the Electrum server. When an address receives value, the server notifies immediately: the program calculates the fee, builds the transaction signed with that address's key, broadcasts it and logs it to `%LOCALAPPDATA%\BTCTools\loot\sweeps.jsonl`.
 
 | parameter | default | meaning |
 |---|---|---|
@@ -290,7 +290,7 @@ Always compare the SHA-256 published in `SHA256SUMS`.
 
 | | |
 |---|---|
-| version | **3.1.50** |
+| version | **3.2.0** |
 | platform | Windows 10/11 x64 |
 | usage license | commercial, per machine |
 

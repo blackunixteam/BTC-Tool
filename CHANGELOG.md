@@ -2,7 +2,94 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versionamento semântico.
 
+## [3.2.0]
+
+### Mudado
+- **Licença única**: a mesma chave abre todas as ferramentas. O servidor não recusa
+  mais por ferramenta; o painel perdeu a coluna "ferramentas", o botão "tools" e os
+  checkboxes de ferramenta.
+- **`loot/` saiu da pasta do exe**: log, cache de servidores em uso e estado do motor
+  ficam em `%LOCALAPPDATA%\BTCTools\loot` (gravavel mesmo em pasta somente leitura).
+  A primeira abertura copia os arquivos antigos uma vez.
+
+### Corrigido
+- WATCH não revalida mais chaves já recusadas: a lista fica em `chaves_rejeitadas.json`,
+  é lida antes de consultar a rede e o add-keys também grava nela.
+- WATCH: chave sem data comprovada não entra no monitor (ACEITA/RECUSADA/FALHA).
+- Extractor: progresso da consulta de histórico a cada 500 endereços, com rótulo.
+- Traduções do log do watch auditadas (0 linhas em português).
+- Admin: card de licenças diz "licenças"; lista de chaves privadas coletadas sem corte
+  em 500.
+
+### Adicionado
+- CRACK: clicar numa carteira cifrada na tabela seleciona o alvo; QUEBRAR usa só ela.
+- WATCH: botão RECHECK (na tela) e EXPORTAR CHAVES (backup WIF+endereço).
+- Admin: coluna `quando` mostra **online** enquanto a tool está aberta.
+
+## [3.1.50] — 2026-12-05
+
+### Adicionado
+- WATCH: status ACEITA/ACCEPTED (verde) no hot load, com data do último movimento e dias.
+- WATCH: política de admissão "quente" — trocar o radio vale no próximo scan, com o monitor rodando.
+- EXTRACTOR: radios na ordem histórico recente (padrão) → com histórico → com saldo.
+- ADMIN: aba ACESSOS mostra **online** enquanto a tool está aberta; data/hora só depois de fechar.
+- Barra de progresso na cor do tema (laranja/ouro) no extrator e na varredura.
+
+### Corrigido
+- Traduções do watch: `hot: filter … (N removed)`, `file changed: … -> hot load`, `received … ACCEPTED/REJECTED`.
+
+## [3.1.49] — 2026-12-05
+
+### Corrigido
+- "iniciar com o Windows" vinha marcado por entrada órfã apontando para python/venv; agora nasce
+  desmarcado e só conta se apontar para o exe atual.
+- Ao marcar, cria o atalho `BTC Tools.lnk` na pasta Iniciar (visível em Configurações), via PowerShell.
+- "minimizar no tray" passa a ser a única opção marcada por padrão.
+
+## [3.1.48] — 2026-12-05
+
+### Corrigido
+- EXTRACTOR: a fila de eventos misturava tuplas de 2 e 4 itens e derrubava a atualização da janela
+  (barra travada, tabela parada). Agora aceita os dois formatos.
+- Progresso também nas chaves inválidas.
+- Duplicadas contadas pela chave privada: `keys2.txt` 11.430 linhas → 2.970 chaves reais.
+- CRACK: REAL/FAKE sem depender do `bitcoin-wallet.exe` (leitura nativa do Berkeley DB).
+
+### Adicionado
+- SOBRE consulta o servidor a cada clique (dias restantes ou lifetime).
+- "sempre no topo" desmarcado por padrão em todas as tools.
+
+## [3.1.47] — 2026-12-05
+
+### Adicionado
+- Licença vitalícia: 999 dias ou mais vira `lifetime` (servidor, painel e app).
+
+### Corrigido
+- CRACK marcava tudo como FAKE quando faltava o `bitcoin-wallet.exe`.
+- EXTRACTOR lia só 6 arquivos de texto (13 mil chaves); agora lê todos os legíveis (55 arquivos,
+  107 mil chaves) e entende dumps JSON do pywallet.
+- Layout da varredura em duas linhas (em EN estourava a largura).
+
+## [3.1.46] — 2026-12-04
+
+### Adicionado
+- BTC SCAN integrada ao padrão das tools (ícone, barra escura, i18n, log traduzido, memória de janela).
+- Memória de posição em TODAS as janelas, inclusive diálogos.
+- Tela de ativação centralizada e traduzida.
+
+## [3.1.45] — 2026-12-04
+
+### Corrigido
+- Log do watch traduzido por inteiro no EN-US (122 mensagens, recuo preservado).
+
 ## [3.1.44] — 2026-12-04
+
+### Mudado
+
+- `loot/` saiu da pasta do exe: log, cache de servidores em uso e estado do motor
+  agora ficam em `%LOCALAPPDATA%\BTCTools\loot` (gravavel mesmo com o app em pasta
+  somente leitura). A primeira abertura copia os arquivos antigos uma vez.
+
 
 ### Adicionado
 - **Memória de janela em todas as tools** (watch, crack, extract e varredura): guarda
