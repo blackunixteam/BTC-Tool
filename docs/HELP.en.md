@@ -8,7 +8,7 @@ Portuguese version: [AJUDA.md](AJUDA.md)
 
 ---
 
-## 1. Top bar (shared by all three screens)
+## 1. Top bar (shared by all five screens)
 
 | Label | Meaning |
 |---|---|
@@ -86,6 +86,8 @@ than `auto`.
 
 | Label | Meaning |
 |---|---|
+| `RECHECK` | re-evaluates every monitored key on screen; no proven date leaves the list. |
+| `EXPORTAR CHAVES` / `EXPORT KEYS` | writes `chaves_monitoradas_YYYYMMDD_HHMM.txt` (address,WIF) as a backup. |
 | `+ CARREGAR CHAVES` / `CARREGAR CHAVES` | loads a `.txt` with one key per line (WIF or hex). |
 | `COLE AS CHAVES (uma por linha, WIF ou hex)` | manual input. Never use on a shared machine. |
 | `ADICIONAR CHAVES` / `VERIFICAR E ADICIONAR` | runs the admission test and only then adds. |
@@ -127,7 +129,7 @@ than `auto`.
 | `PASTA` | folder containing the `wallet.dat` files. |
 | `TRIAR` | for each wallet: read the header, pull the **public keys** (stored in clear), derive addresses and check the balance. No password needed. |
 | `DIAGNOSTICAR` | says whether the file is a valid Bitcoin Core Berkeley DB wallet, and why. |
-| `QUEBRAR SENHA` | writes the hash in **hashcat mode 11300** format and runs hashcat with the wordlist you pick. Without hashcat installed it prints the ready command. |
+| `QUEBRAR SENHA` (cracks the SELECTED row) | writes the hash in **hashcat mode 11300** format and runs hashcat with the wordlist you pick. Without hashcat installed it prints the ready command. |
 | `ARQUIVO` / `CARTEIRAS` / `CHAVES` | file name, wallets read, and how many encrypted private keys each holds. |
 | `ITER` | password hash iterations stored in the file. Higher is slower to crack: 83,000 ≈ 8k tries/s on an RTX 4050; 306,000 ≈ 2k/s. |
 | `C/HIST` | addresses in that wallet that **ever** moved. |
@@ -147,7 +149,7 @@ than `auto`.
 | `rede falhou` | addresses exist but no Electrum server answered; retry later. |
 | `sem endereco` | could not derive an address (corrupt file or missing public key). |
 
-### Telegram (inside CRACK)
+### Telegram — now in the BTC SCRAPPER window
 
 | Label | Meaning |
 |---|---|
@@ -164,7 +166,40 @@ than `auto`.
 
 ---
 
-## 5. Licence
+## 5. BTC VARRE — range scan
+
+| Label | What it is |
+|---|---|
+| `INICIAR` / `PARAR` | start/pause the key range scan. |
+| `modo` | `random`, `sequential (from the start)` or `continuous`. |
+| `electrum (40 servidores)` | uses the Electrum server list to check balances. Unchecked = batched blockchain.info lookup. |
+| `só com histórico` | only keys that already had movement. |
+| orange bar | scan progress (theme colour). |
+| `hits_varredura.txt` | file with the keys that hit (next to the exe). |
+
+---
+
+## 6. BTC SCRAPPER — Telegram files
+
+Separate window (**SCRAPPER** button in the watch). The whole Telegram part left CRACK.
+
+| Label | What it is |
+|---|---|
+| `CHAT` | channel or group to download from (`@channel`, `t.me/...` link or numeric id). |
+| `TÓPICO` | forum groups only; leave empty for a normal channel. |
+| `+ fórum` | shows/hides the topic field. |
+| `DESTINO` | folder where downloads are saved. |
+| `EXT` | wanted extensions (`dat, txt`); empty = everything. |
+| `API ID` / `API HASH` | your own account credentials at `my.telegram.org` → API development tools. |
+| `SESSÃO` | an authorised `.session` file. Copy it next to the `.exe`. |
+| `BAIXAR` / `LISTAR` | download the Files tab / list it without downloading. |
+| `PARAR` | stops the running download. |
+| `SALVAR` | stores chat, destination, ext and credentials in `config.json`. |
+| `?` | step-by-step for API ID, hash and session. |
+
+---
+
+## 7. Licence
 
 | Text | Meaning |
 |---|---|
@@ -173,12 +208,13 @@ than `auto`.
 | `expirada` | past the expiry date. The renewal window opens with plans and a payment QR. |
 | `revogada` | blocked by the operator (refund, misuse, licence swap). |
 | `hwid` | machine fingerprint. Each licence allows N machines; when the limit is reached the next machine is refused with a notice. |
+| `lifetime` | lifetime license (999 days or more): never expires, never decreases. |
 | `dias restantes` | days until expiry, counted by the server, not the local clock. |
 | `versão desatualizada` | the executable is older than the required minimum; the notice carries the current release link. |
 
 ---
 
-## 6. Recurring questions
+## 8. Recurring questions
 
 **It says “com historico” and 0 BTC. Did I get anything?**
 No. “With history” means the addresses **had** balance and were emptied at some
@@ -205,7 +241,7 @@ and never private keys.
 
 ---
 
-## 7. Quick glossary
+## 9. Quick glossary
 
 | Term | Meaning |
 |---|---|

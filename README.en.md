@@ -83,7 +83,8 @@ Paste the key you received, in the format:
 XXXX-XXXX-XXXX-XXXX
 ```
 
-The license is bound to your computer and covers the tools released to you — `btc-watch`, `btc-crack`, `btc-extract` or any combination.
+The license is bound to your computer and is **single**: the same key opens every tool
+(`btc-watch`, `btc-crack`, `btc-extract`, `btc-scan` and `btc-scrapper`).
 
 ### 3. Files it creates
 
@@ -123,7 +124,19 @@ ACTIVITY                                0 found / 0 sent
 | **+ LOAD KEYS** | key entry window with admission test |
 | **EXTRACTOR** | opens BTC EXTRACT |
 | **CRACK** | opens BTC CRACK |
+| **VARRE** | opens the range scan |
+| **SCRAPPER** | opens BTC SCRAPPER (Telegram channel file download) |
 | **ABOUT** | version, license and donation address |
+
+### Key status
+
+| status | meaning |
+|---|---|
+| **ACCEPTED** (green) | proven date inside the window — enters the monitor, with last-move date and days |
+| **REJECTED** | proven date but old, or no proven date |
+| **FAILED** | the server did not answer; the key stays out and is retried later |
+
+A rejected key is stored in `chaves_rejeitadas.json` and does **not** come back on next launches.
 
 ### Loading keys
 

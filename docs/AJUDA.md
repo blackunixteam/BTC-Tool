@@ -1,6 +1,6 @@
 # AJUDA — todos os rótulos do BTC TOOLS
 
-Este arquivo explica **cada label** que aparece na tela das três ferramentas
+Este arquivo explica **cada label** que aparece na tela das cinco ferramentas
 (BTC WATCH, BTC EXTRACT e BTC CRACK), o que ele mostra, de onde vem o número e o
 que significa quando aparece um texto em vez de um valor.
 
@@ -8,11 +8,11 @@ Versão em inglês: [HELP.en.md](HELP.en.md)
 
 ---
 
-## 1. Barra superior (comum às três telas)
+## 1. Barra superior (comum às cinco telas)
 
 | Label | O que é |
 |---|---|
-| `₿ BTC WATCH` / `₿ BTC EXTRACT` / `₿ BTC CRACK` | nome da ferramenta aberta. A mesma janela hospeda as três: WATCH é o monitor, EXTRACT extrai chaves de arquivos, CRACK triagem de `wallet.dat`. |
+| `₿ BTC WATCH` / `BTC EXTRACT` / `BTC CRACK` / `BTC VARRE` / `BTC SCRAPPER` | nome da ferramenta aberta. O WATCH é a tela principal e abre as outras quatro: EXTRACT extrai chaves de arquivos, CRACK faz triagem e quebra de `wallet.dat`, VARRE varre faixas de chaves, SCRAPPER baixa arquivos de canais do Telegram. |
 | `parado` · `rodando` · `pausado` · `lendo` · `concluido` · `parando...` · `pronto` · `executando...` · `iniciando` | **estado do trabalho atual**, não da licença. `parado` = nada em execução; `rodando` = processo ativo; `pausado` = interrompido por você e retomável; `concluido` = terminou a fila. |
 | `✕` | fecha a janela. Se houver trabalho em andamento o app pede confirmação. |
 | `SOBRE` | versão do executável, chave de licença e dias restantes. |
@@ -73,14 +73,17 @@ mostrar o número fixo, não `auto`.
 | Label | O que é |
 |---|---|
 | `TESTE DE ADMISSÃO (obrigatório antes de adicionar)` | antes de monitorar, o app consulta o endereço para saber se ele já tem uso. |
-| `sem filtro — chave limpa (aceita sem histórico)` | a chave nunca teve transação; entra no monitor mesmo assim. |
+| `sem filtro — aceita chave sem histórico` | aceita qualquer chave (a consulta ainda precisa responder). |
 | `qualquer histórico de transação` | aceita chave que já teve qualquer movimento. |
 | `histórico recente (padrão do monitor)` | aceita só chave com movimento dentro da janela de dias escolhida. |
 | `janela (dias) para RECENTE:` | quantos dias contam como “recente”. |
-| `com saldo` | só entra chave que tem saldo agora. |
-| `vazio` | aceita qualquer chave, sem consultar. |
 | `valido para <endereço>` · `endereco invalido` · `este endereco nao pertence a <chave>` | resultado do teste: a chave gera o endereço esperado ou não. |
 | `DESCOBERTO` | chave encontrada automaticamente (discover) ainda não monitorada. |
+| `ACEITA / ACCEPTED` (verde) | data **comprovada** e dentro da janela: entra no monitor, com a data e os dias do último movimento. |
+| `RECUSADA / REJECTED` | data comprovada e antiga, ou **sem data comprovada** — não entra no monitor. |
+| `FALHA / FAILED` | o servidor não respondeu; fica de fora e é tentada de novo depois. |
+| `chaves_rejeitadas.json` | memória de recusadas: chave que já foi recusada não volta a ser consultada nas próximas aberturas. |
+| `(345/821 keys)` | contador da verificação: posição na lista / total de chaves válidas da rodada. |
 
 ### Chaves e destino
 
@@ -91,10 +94,14 @@ mostrar o número fixo, não `auto`.
 | `ADICIONAR CHAVES` / `VERIFICAR E ADICIONAR` | roda o teste de admissão e só então adiciona. |
 | `DESTINO` | endereço que recebe o envio automático. |
 | `PUSH` | força o envio imediato do saldo das chaves com hit. |
-| `LOOT` | abre a pasta de resultados (chaves com saldo, transações, logs). |
+| `LOOT` | abre `%LOCALAPPDATA%\BTCTools\loot` (log do motor, `sweeps.jsonl`, `servers_in_use.json`). |
+| `RECHECK` | reavalia na tela todas as chaves do monitor; sem data comprovada sai da lista. |
+| `EXPORTAR CHAVES` | grava `chaves_monitoradas_AAAAMMDD_HHMM.txt` (endereço,WIF) como backup. |
+| `EXTRATOR` / `CRACK` / `VARRE` / `SCRAPPER` | abrem as outras ferramentas; a licença é a mesma. |
 | `ao fechar o aplicativo sua chave para de ser monitorada` | aviso: monitoramento só existe com a janela aberta. |
 | `o monitoramento continua se você minimizar` | minimizar para o tray **não** interrompe. |
-| `minimizar no tray` / `iniciar com o Windows` | opções de conveniência; não mudam o monitoramento. |
+| `minimizar no tray` (marcado por padrão) | ao fechar, a janela vai para a bandeja e o monitoramento continua. |
+| `iniciar com o Windows` (desmarcado por padrão) | cria o atalho `BTC Tools.lnk` na pasta Iniciar do Windows. |
 | `Pausar`/`Retomar`/`Recarregar` | controlam o ciclo de varredura, sem perder as chaves carregadas. |
 
 ---
@@ -127,7 +134,8 @@ mostrar o número fixo, não `auto`.
 | `PASTA` | pasta com os `wallet.dat`. |
 | `TRIAR` | para cada carteira: lê o cabeçalho, extrai as **pubkeys** (que ficam em claro), deriva os endereços e consulta o saldo. Não precisa da senha. |
 | `DIAGNOSTICAR` | diz se o arquivo é carteira Berkeley DB válida de Bitcoin Core e por quê. |
-| `QUEBRAR SENHA` | grava o hash no formato do **hashcat modo 11300** e chama o hashcat com a wordlist que você escolher. Sem hashcat instalado, mostra o comando pronto. |
+| selecionar linha | clique numa carteira da tabela: o caminho dela fica escolhido. Linha verde e cifrada habilita o `QUEBRAR SENHA`. |
+| `QUEBRAR SENHA` | quebra **a carteira selecionada** (ou todas as cifradas, se nada estiver selecionado): grava o hash no formato do **hashcat modo 11300** e chama o hashcat com a wordlist escolhida. Sem hashcat instalado, mostra o comando pronto. |
 | `ARQUIVO` / `CARTEIRAS` / `CHAVES` | nome do arquivo, quantas carteiras foram lidas e quantas chaves privadas cifradas cada uma tem. |
 | `ITER` | iterações de hash da senha (parâmetro do arquivo). Quanto maior, mais lento quebrar: 83.000 iterações ≈ 8 mil tentativas/s numa RTX 4050; 306.000 ≈ 2 mil/s. |
 | `C/HIST` | endereços daquela carteira que **já tiveram** movimento. |
@@ -147,7 +155,7 @@ mostrar o número fixo, não `auto`.
 | `rede falhou` | os endereços existem mas nenhum servidor Electrum respondeu; repita depois. |
 | `sem endereco` | não foi possível derivar endereço (arquivo corrompido ou sem pubkey). |
 
-### Telegram (dentro do CRACK)
+### Telegram — agora na janela BTC SCRAPPER
 
 | Label | O que é |
 |---|---|
@@ -164,21 +172,55 @@ mostrar o número fixo, não `auto`.
 
 ---
 
-## 5. Licença
+## 5. BTC VARRE — varredura de faixa
+
+| Label | O que é |
+|---|---|
+| `INICIAR` / `PARAR` | começa/pausa a varredura da faixa de chaves. |
+| `modo` | `aleatório`, `sequencial (do início)` ou `contínuo`. |
+| `electrum (40 servidores)` | usa a lista de servidores Electrum para conferir saldo. Desmarcado = consulta em lote por blockchain.info. |
+| `só com histórico` | mostra apenas chaves que já tiveram movimento. |
+| barra laranja | progresso da varredura (cor do tema). |
+| `hits_varredura.txt` | arquivo com as chaves que deram resultado (fica ao lado do exe). |
+
+---
+
+## 6. BTC SCRAPPER — arquivos do Telegram
+
+Janela separada (botão **SCRAPPER** no watch). Toda a parte de Telegram saiu do CRACK.
+
+| Label | O que é |
+|---|---|
+| `CHAT` | canal ou grupo de onde baixar (aceita `@canal`, link `t.me/...` ou id numérico). |
+| `TÓPICO` | só para **fórum** (grupo com tópicos). Em canal comum fica vazio. |
+| `+ fórum` | mostra/oculta o campo de tópico. |
+| `DESTINO` | pasta onde os arquivos baixados serão salvos. |
+| `EXT` | extensões desejadas (`dat, txt`); vazio = tudo. |
+| `API ID` / `API HASH` | credenciais de **sua conta** em `my.telegram.org` → API development tools. |
+| `SESSÃO` | arquivo `.session` já autorizado. Copie para a pasta do `.exe`. |
+| `BAIXAR` / `LISTAR` | baixa os arquivos da aba Files / lista o que existe sem baixar. |
+| `PARAR` | encerra o download em andamento. |
+| `SALVAR` | grava chat, destino, ext e credenciais no `config.json`. |
+| `?` | passo a passo para obter API ID, hash e sessão. |
+
+---
+
+## 7. Licença
 
 | Texto | Significado |
 |---|---|
-| `D-XXXX-XXXX-XXXX` | formato da chave. Criada no painel do operador e vinculada a uma ou mais ferramentas. |
+| `D-XXXX-XXXX-XXXX` | formato da chave. Criada no painel do operador. A licença é **única**: a mesma chave abre todas as ferramentas. |
 | `ativa` / `Viva` | licença válida e dentro do prazo. |
 | `expirada` | passou da data. A janela de renovação aparece com os planos e o QR de pagamento. |
 | `revogada` | bloqueada pelo operador (estorno, uso indevido, troca de licença). |
 | `hwid` | identificador da máquina. Cada licença aceita N máquinas; ao atingir o limite, a próxima máquina é recusada com aviso. |
 | `dias restantes` | dias até a expiração, contados a partir do servidor, não do relógio local. |
+| `lifetime` | licença vitalícia (999 dias ou mais): não vence e não decresce. |
 | `versão desatualizada` | o executável é mais antigo que o mínimo exigido; o aviso traz o link do release atual. |
 
 ---
 
-## 6. Dúvidas que aparecem sempre
+## 8. Dúvidas que aparecem sempre
 
 **Mostrou “com histórico” e 0 BTC. Ganhei algo?**
 Não. “Com histórico” quer dizer que os endereços **já tiveram** saldo e foram
@@ -198,6 +240,10 @@ aí entra o `QUEBRAR SENHA` com hashcat.
 Só se houver saldo. A regra prática: rode `TRIAR` primeiro; se o veredito for
 `com historico` ou `vazia`, a senha não devolve nada.
 
+**Onde ficam meus arquivos de estado?**
+
+`config.json` na pasta do app; log, `sweeps.jsonl`, `servers_in_use.json` e `chaves_rejeitadas.json` em `%LOCALAPPDATA%\BTCTools` (loot). Nada de chave privada vai para servidor.
+
 **A ferramenta guarda minhas chaves em algum lugar?**
 Só nos arquivos da pasta `LOOT` da sua máquina, e apenas se você mandar exportar.
 Nada sai para servidor nenhum: as consultas vão para servidores Electrum
@@ -205,7 +251,7 @@ públicos, que veem endereços e nunca chaves privadas.
 
 ---
 
-## 7. Glossário rápido
+## 9. Glossário rápido
 
 | Termo | O que é |
 |---|---|

@@ -83,7 +83,8 @@ Na primeira execução abre a janela de ativação. Cole a chave recebida, no fo
 XXXX-XXXX-XXXX-XXXX
 ```
 
-A licença é vinculada ao computador e cobre as ferramentas liberadas para você — `btc-watch`, `btc-crack`, `btc-extract` ou qualquer combinação.
+A licença é vinculada ao computador e é **única**: a mesma chave abre todas as ferramentas
+(`btc-watch`, `btc-crack`, `btc-extract`, `btc-scan` e `btc-scrapper`).
 
 ### 3. Crie seus arquivos
 
@@ -109,7 +110,7 @@ KEYS  ADDRESSES  SUBSCRIBED  RECEIVED  PUSH  HITS  SENT
 TOTAL BALANCE  DISCOVERED  TRANSFERRED  NOT TRANSFERRED
 ACTIVITY                                0 found / 0 sent
 [ PAUSAR ] [ RECARREGAR ] [ LOOT ] [ DISCOVER ] [ PT-BR ▾ ]
-[ REDE: MAINNET ] [ + CARREGAR CHAVES ] [ EXTRATOR ] [ CRACK ] [ SOBRE ]
+[ REDE: MAINNET ] [ + CARREGAR CHAVES ] [ RECHECK ] [ EXPORTAR CHAVES ] [ EXTRATOR ] [ CRACK ] [ VARRE ] [ SCRAPPER ] [ SOBRE ]
 ```
 
 | botão | função |
@@ -121,9 +122,23 @@ ACTIVITY                                0 found / 0 sent
 | **PT-BR ▾** | menu de idioma: `PT-BR` ou `EN-US` |
 | **REDE: MAINNET / TESTNET** | troca de rede; o app reabre na rede escolhida |
 | **+ CARREGAR CHAVES** | janela de entrada de chaves com teste de admissão |
+| **RECHECK** | reavalia na tela todas as chaves do monitor (sem data comprovada sai) |
+| **EXPORTAR CHAVES** | grava backup `chaves_monitoradas_AAAAMMDD_HHMM.txt` (endereço,WIF) |
 | **EXTRATOR** | abre o BTC EXTRACT |
 | **CRACK** | abre o BTC CRACK |
+| **VARRE** | abre a varredura de faixa |
+| **SCRAPPER** | abre o BTC SCRAPPER (download de arquivos de canais do Telegram) |
 | **SOBRE** | versão, licença e endereço de doação |
+
+### Status das chaves
+
+| status | significado |
+|---|---|
+| **ACEITA / ACCEPTED** (verde) | data comprovada dentro da janela — entra no monitor, com a data e os dias do último movimento |
+| **RECUSADA / REJECTED** | data comprovada e antiga (fora da janela), ou sem data comprovada |
+| **FALHA / FAILED** | o servidor não respondeu à consulta; a chave fica de fora e é tentada de novo depois |
+
+Chave recusada vai para `chaves_rejeitadas.json` e **não volta** nas próximas aberturas.
 
 ### Carregar chaves
 
