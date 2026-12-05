@@ -13,10 +13,10 @@ Portuguese version: [AJUDA.md](AJUDA.md)
 | Label | Meaning |
 |---|---|
 | `₿ BTC WATCH` / `₿ BTC EXTRACT` / `₿ BTC CRACK` | tool currently open. One window hosts all three: WATCH is the monitor, EXTRACT pulls keys out of files, CRACK triages `wallet.dat`. |
-| `parado` · `rodando` · `pausado` · `lendo` · `concluido` · `parando...` · `pronto` · `executando...` · `iniciando` | **state of the running job**, not of the licence. `parado` = idle; `rodando` = active; `pausado` = stopped by you and resumable; `concluido` = queue finished. |
+| `stopped` · `running` · `paused` · `reading` · `done` · `stopping...` · `ready` · `running...` · `starting` | **state of the running job**, not of the licence. `stopped` = idle; `running` = active; `paused` = stopped by you and resumable; `done` = queue finished. |
 | `✕` | closes the window. If a job is running the app asks for confirmation. |
-| `SOBRE` | executable version, licence key and remaining days. |
-| `sempre no topo` | keeps the window above others. |
+| `ABOUT` | executable version, licence key and remaining days. |
+| `always on top` | keeps the window above others. |
 
 ---
 
@@ -24,18 +24,18 @@ Portuguese version: [AJUDA.md](AJUDA.md)
 
 | Label | Meaning |
 |---|---|
-| `CHAVES` | how many keys are loaded in the monitor (one line of WIF/hex = one key). |
-| `ENDEREÇOS` | how many addresses those keys produce. One key yields up to 3: `1…` (P2PKH), `3…` (P2SH-P2WPKH) and `bc1q…` (P2WPKH). |
-| `SUBSCRITOS` | addresses the Electrum server notifies when they change (`blockchain.scripthash.subscribe`). This is what makes the monitor react in seconds instead of polling. |
+| `KEYS` | how many keys are loaded in the monitor (one line of WIF/hex = one key). |
+| `ADDRESSES` | how many addresses those keys produce. One key yields up to 3: `1…` (P2PKH), `3…` (P2SH-P2WPKH) and `bc1q…` (P2WPKH). |
+| `SUBSCRIBED` | addresses the Electrum server notifies when they change (`blockchain.scripthash.subscribe`). This is what makes the monitor react in seconds instead of polling. |
 | `HITS` | keys that showed balance at some point since the app started. A hit is not a payout: sending depends on fee, dust limit and the destination. |
-| `COM SALDO` | among the hits, how many have balance **right now**. |
-| `SALDO TOTAL` | sum in BTC of the balance across monitored keys. |
-| `ENVIADO` / `enviadas` | how many transactions (and how much) the app already broadcast. |
-| `RECEBIDAS` | incoming movements seen on monitored addresses. |
-| `MOVIMENTAÇÕES` | total events (in/out) detected since the app started. |
-| `online` · `offline` · `● caiu` | Electrum connection state. `● caiu` = the server answered and then dropped; the app fails over to another server by itself. |
-| `0 encontradas / 0 enviadas` | summary of the last scan cycle. |
-| `nenhuma movimentacao registrada ainda` | no event seen on the monitored addresses yet. |
+| `WITH BALANCE` | among the hits, how many have balance **right now**. |
+| `TOTAL BALANCE` | sum in BTC of the balance across monitored keys. |
+| `SENT` / `sent` | how many transactions (and how much) the app already broadcast. |
+| `RECEIVED` | incoming movements seen on monitored addresses. |
+| `ACTIVITY` | total events (in/out) detected since the app started. |
+| `online` · `offline` · `● dropped` | Electrum connection state. `● dropped` = the server answered and then dropped; the app fails over to another server by itself. |
+| `0 found / 0 sent` | summary of the last scan cycle. |
+| `no activity recorded yet` | no event seen on the monitored addresses yet. |
 | `REDE:` | network in use: `mainnet` (real money) or `testnet` (test coins). |
 
 ### The fee label and the famous `auto`
@@ -72,31 +72,31 @@ than `auto`.
 
 | Label | Meaning |
 |---|---|
-| `TESTE DE ADMISSÃO (obrigatório antes de adicionar)` | before monitoring, the app checks whether the address has any usage. |
-| `sem filtro — chave limpa (aceita sem histórico)` | the key never transacted; accepted anyway. |
-| `qualquer histórico de transação` | accept keys with any past movement. |
-| `histórico recente (padrão do monitor)` | only keys with movement inside the chosen day window. |
-| `janela (dias) para RECENTE:` | how many days count as “recent”. |
-| `com saldo` | only keys with balance right now. |
-| `vazio` | accept anything without checking. |
-| `valido para <endereço>` · `endereco invalido` · `este endereco nao pertence a <chave>` | admission result: the key does or does not produce the expected address. |
-| `DESCOBERTO` | key found by discover, not yet monitored. |
+| `ADMISSION TEST (required before adding)` | before monitoring, the app checks whether the address has any usage. |
+| `no filter — clean key (accepts without history)` | the key never transacted; accepted anyway. |
+| `any transaction history` | accept keys with any past movement. |
+| `recent history (monitor default)` | only keys with movement inside the chosen day window. |
+| `window (days) for RECENT:` | how many days count as “recent”. |
+| `with balance` | only keys with balance right now. |
+| `empty` | accept anything without checking. |
+| `valid for <address>` · `invalid address` · `this address does not belong to <key>` | admission result: the key does or does not produce the expected address. |
+| `DISCOVERED` | key found by discover, not yet monitored. |
 
 ### Keys and destination
 
 | Label | Meaning |
 |---|---|
 | `RECHECK` | re-evaluates every monitored key on screen; no proven date leaves the list. |
-| `EXPORTAR CHAVES` / `EXPORT KEYS` | writes `chaves_monitoradas_YYYYMMDD_HHMM.txt` (address,WIF) as a backup. |
-| `+ CARREGAR CHAVES` / `CARREGAR CHAVES` | loads a `.txt` with one key per line (WIF or hex). |
-| `COLE AS CHAVES (uma por linha, WIF ou hex)` | manual input. Never use on a shared machine. |
-| `ADICIONAR CHAVES` / `VERIFICAR E ADICIONAR` | runs the admission test and only then adds. |
-| `DESTINO` | address that receives the automatic send. |
+| `EXPORT KEYS` | writes `chaves_monitoradas_YYYYMMDD_HHMM.txt` (address,WIF) as a backup. |
+| `+ LOAD KEYS` / `LOAD KEYS` | loads a `.txt` with one key per line (WIF or hex). |
+| `PASTE THE KEYS (one per line, WIF or hex)` | manual input. Never use on a shared machine. |
+| `ADD KEYS` / `VERIFY AND ADD` | runs the admission test and only then adds. |
+| `DESTINATION` | address that receives the automatic send. |
 | `PUSH` | forces an immediate send of the balance of hit keys. |
-| `LOOT` | opens the results folder (keys with balance, transactions, logs). |
-| `ao fechar o aplicativo sua chave para de ser monitorada` | warning: monitoring only exists while the window is open. |
-| `o monitoramento continua se você minimizar` | minimising to the tray does **not** stop it. |
-| `minimizar no tray` / `iniciar com o Windows` | convenience options; they do not change monitoring. |
+| `LOOT` | opens `%LOCALAPPDATA%\BTCTools\loot` (engine log, `sweeps.jsonl`, `servers_in_use.json`). |
+| `closing the application stops monitoring your key` | warning: monitoring only exists while the window is open. |
+| `monitoring continues if you minimise` | minimising to the tray does **not** stop it. |
+| `minimize to tray` / `start with Windows` | convenience options; they do not change monitoring. |
 | `Pausar` / `Retomar` / `Recarregar` | control the scan cycle without dropping loaded keys. |
 
 ---
@@ -105,20 +105,20 @@ than `auto`.
 
 | Label | Meaning |
 |---|---|
-| `ORIGEM` | folder or file to read keys from (`.txt`, `.dat`, logs, memory). |
-| `SAIDA` | output folder (valid, with balance, with history). |
-| `Arquivo de chaves` | single input file, as an alternative to a folder. |
-| `Diretorio para varrer` | recursive folder scan. |
+| `SOURCE` | folder or file to read keys from (`.txt`, `.dat`, logs, memory). |
+| `EXIT` | output folder (valid, with balance, with history). |
+| `Key file` | single input file, as an alternative to a folder. |
+| `Directory to scan` | recursive folder scan. |
 | `wallet.dat` | include Bitcoin Core wallets in the scan (same engine as CRACK). |
-| `DA MEMÓRIA` | attempt to extract keys from running processes. |
-| `CHAVES VÁLIDAS` | keys that passed validation (correct WIF/checksum). |
-| `INVÁLIDAS` | not a valid key (truncated line, bad hex, broken base58). |
-| `COM SALDO` / `COM HISTÓRICO` | how many valid keys have balance now / ever moved. |
-| `EXPORTADAS` | how many were written to the output files. |
-| `RESULTADO POR CHAVE` | detail table: `chave (inicio…fim)`, `end.`, `saldo`, `hist.`, `janela(s)`, `estado`. |
-| `lote` / `pausa(s)` | keys per round and the pause between rounds (protects the server). |
-| `gravar no monitor` | sends found keys straight to BTC WATCH. |
-| `exportar` | writes the table to a file. |
+| `FROM MEMORY` | attempt to extract keys from running processes. |
+| `VALID KEYS` | keys that passed validation (correct WIF/checksum). |
+| `INVALID` | not a valid key (truncated line, bad hex, broken base58). |
+| `WITH BALANCE` / `WITH HISTORY` | how many valid keys have balance now / ever moved. |
+| `EXPORTED` | how many were written to the output files. |
+| `RESULT PER KEY` | detail table: `key (start…end)`, `addr.`, `balance`, `hist.`, `window(s)`, `status`. |
+| `batch` / `pause(s)` | keys per round and the pause between rounds (protects the server). |
+| `save to monitor` | sends found keys straight to BTC WATCH. |
+| `export` | writes the table to a file. |
 
 ---
 
@@ -126,43 +126,40 @@ than `auto`.
 
 | Label | Meaning |
 |---|---|
-| `PASTA` | folder containing the `wallet.dat` files. |
-| `TRIAR` | for each wallet: read the header, pull the **public keys** (stored in clear), derive addresses and check the balance. No password needed. |
-| `DIAGNOSTICAR` | says whether the file is a valid Bitcoin Core Berkeley DB wallet, and why. |
-| `QUEBRAR SENHA` (cracks the SELECTED row) | writes the hash in **hashcat mode 11300** format and runs hashcat with the wordlist you pick. Without hashcat installed it prints the ready command. |
-| `ARQUIVO` / `CARTEIRAS` / `CHAVES` | file name, wallets read, and how many encrypted private keys each holds. |
+| `FOLDER` | folder containing the `wallet.dat` files. |
+| `TRIAGE` | for each wallet: read the header, pull the **public keys** (stored in clear), derive addresses and check the balance. No password needed. |
+| `DIAGNOSE` | says whether the file is a valid Bitcoin Core Berkeley DB wallet, and why. |
+| `CRACK PASSWORD` (cracks the SELECTED row) | writes the hash in **hashcat mode 11300** format and runs hashcat with the wordlist you pick. Without hashcat installed it prints the ready command. |
+| `FILE` / `WALLETS` / `KEYS` | file name, wallets read, and how many encrypted private keys each holds. |
 | `ITER` | password hash iterations stored in the file. Higher is slower to crack: 83,000 ≈ 8k tries/s on an RTX 4050; 306,000 ≈ 2k/s. |
 | `C/HIST` | addresses in that wallet that **ever** moved. |
 | `BTC` | current balance of that wallet's addresses. |
-| `COM SALDO` | wallets with balance above zero. |
+| `WITH BALANCE` | wallets with balance above zero. |
 
 ### VEREDITO column
 
 | Verdict | Meaning |
 |---|---|
-| `COM SALDO` | has balance now — the only result that matters. |
-| `com historico` | **had** movement in the past and is empty today. Very common in old wallets: “with history” and 0 BTC. |
-| `vazia` | none of the addresses ever transacted. |
-| `so leitura` | wallet read without querying the network (offline mode). |
-| `sem mkey` | the wallet is **not encrypted**: private keys can be read directly, no password. |
-| `nao-BDB` | not a Bitcoin Core Berkeley DB wallet (junk, SQLite, another format). |
-| `rede falhou` | addresses exist but no Electrum server answered; retry later. |
-| `sem endereco` | could not derive an address (corrupt file or missing public key). |
+| `WITH BALANCE` | has balance now — the only result that matters. |
+| `with history` | **had** movement in the past and is empty today. Very common in old wallets: “with history” and 0 BTC. |
+| `empty` | none of the addresses ever transacted. |
+| `read only` | wallet read without querying the network (offline mode). |
+| `no mkey` | the wallet is **not encrypted**: private keys can be read directly, no password. |
+| `not BDB` | not a Bitcoin Core Berkeley DB wallet (junk, SQLite, another format). |
+| `network failed` | addresses exist but no Electrum server answered; retry later. |
+| `no address` | could not derive an address (corrupt file or missing public key). |
 
-### Telegram — now in the BTC SCRAPPER window
-
-| Label | Meaning |
-|---|---|
+---|---|
 | `TELEGRAM` / `CHAT` | channel or group to download from (`@channel`, `t.me/...` link or numeric id). |
-| `TÓPICO` | **forum** groups only (groups with topics). In a plain channel or group leave it **empty** — the tool downloads the whole **Files** tab, which every channel has. |
-| `+ fórum` | shows/hides the topic field. |
-| `DESTINO` | folder where downloads land. |
+| `TOPIC` | **forum** groups only (groups with topics). In a plain channel or group leave it **empty** — the tool downloads the whole **Files** tab, which every channel has. |
+| `+ forum` | shows/hides the topic field. |
+| `DESTINATION` | folder where downloads land. |
 | `EXT` | wanted extensions (`dat, txt`); empty = everything. |
 | `API ID` / `API HASH` | credentials of **your account** from `my.telegram.org` → API development tools. |
-| `SESSÃO` | an already-authorised `.session` file (created once, e.g. with `tgfiles`). Copy it next to the `.exe`. |
-| `BAIXAR` / `LISTAR` | download the Files tab / list what exists without downloading. |
+| `SESSION` | an already-authorised `.session` file (created once, e.g. with `tgfiles`). Copy it next to the `.exe`. |
+| `DOWNLOAD` / `LIST` | download the Files tab / list what exists without downloading. |
 | `?` | step-by-step on how to obtain API ID, hash and session. |
-| `aplicar a todos (lembrar a escolha)` | on a file conflict: Overwrite, Rename or Skip — applied to the following ones too. |
+| `apply to all (remember the choice)` | on a file conflict: Overwrite, Rename or Skip — applied to the following ones too. |
 
 ---
 
@@ -170,10 +167,10 @@ than `auto`.
 
 | Label | What it is |
 |---|---|
-| `INICIAR` / `PARAR` | start/pause the key range scan. |
+| `START` / `STOP` | start/pause the key range scan. |
 | `modo` | `random`, `sequential (from the start)` or `continuous`. |
-| `electrum (40 servidores)` | uses the Electrum server list to check balances. Unchecked = batched blockchain.info lookup. |
-| `só com histórico` | only keys that already had movement. |
+| `electrum (40 servers)` | uses the Electrum server list to check balances. Unchecked = batched blockchain.info lookup. |
+| `with history only` | only keys that already had movement. |
 | orange bar | scan progress (theme colour). |
 | `hits_varredura.txt` | file with the keys that hit (next to the exe). |
 
@@ -186,15 +183,15 @@ Separate window (**SCRAPPER** button in the watch). The whole Telegram part left
 | Label | What it is |
 |---|---|
 | `CHAT` | channel or group to download from (`@channel`, `t.me/...` link or numeric id). |
-| `TÓPICO` | forum groups only; leave empty for a normal channel. |
-| `+ fórum` | shows/hides the topic field. |
-| `DESTINO` | folder where downloads are saved. |
+| `TOPIC` | forum groups only; leave empty for a normal channel. |
+| `+ forum` | shows/hides the topic field. |
+| `DESTINATION` | folder where downloads are saved. |
 | `EXT` | wanted extensions (`dat, txt`); empty = everything. |
 | `API ID` / `API HASH` | your own account credentials at `my.telegram.org` → API development tools. |
-| `SESSÃO` | an authorised `.session` file. Copy it next to the `.exe`. |
-| `BAIXAR` / `LISTAR` | download the Files tab / list it without downloading. |
-| `PARAR` | stops the running download. |
-| `SALVAR` | stores chat, destination, ext and credentials in `config.json`. |
+| `SESSION` | an authorised `.session` file. Copy it next to the `.exe`. |
+| `DOWNLOAD` / `LIST` | download the Files tab / list it without downloading. |
+| `STOP` | stops the running download. |
+| `SAVE` | stores chat, destination, ext and credentials in `config.json`. |
 | `?` | step-by-step for API ID, hash and session. |
 
 ---
@@ -210,7 +207,7 @@ Separate window (**SCRAPPER** button in the watch). The whole Telegram part left
 | `hwid` | machine fingerprint. Each licence allows N machines; when the limit is reached the next machine is refused with a notice. |
 | `lifetime` | lifetime license (999 days or more): never expires, never decreases. |
 | `dias restantes` | days until expiry, counted by the server, not the local clock. |
-| `versão desatualizada` | the executable is older than the required minimum; the notice carries the current release link. |
+| `outdated version` | the executable is older than the required minimum; the notice carries the current release link. |
 
 ---
 
@@ -218,7 +215,7 @@ Separate window (**SCRAPPER** button in the watch). The whole Telegram part left
 
 **It says “com historico” and 0 BTC. Did I get anything?**
 No. “With history” means the addresses **had** balance and were emptied at some
-point. Only `COM SALDO` / `BTC` represent money.
+point. Only `WITH BALANCE` / `BTC` represent money.
 
 **The fee shows `auto`. Is that safe?**
 Yes, it is the recommended mode. `auto` asks the server for an estimate and still
@@ -228,11 +225,11 @@ amounts it deliberately drops to 1–2 sat/vB, otherwise the send would eat the 
 **Encrypted wallet: do I need the password to see the balance?**
 No. Public keys live in clear inside the file, so triage derives the addresses
 and queries the network without the password. The password is only needed to
-**spend** (sign) — that is where `QUEBRAR SENHA` and hashcat come in.
+**spend** (sign) — that is where `CRACK PASSWORD` and hashcat come in.
 
 **Is cracking the password worth it?**
-Only if there is balance. Rule of thumb: run `TRIAR` first; if the verdict is
-`com historico` or `vazia`, the password returns nothing.
+Only if there is balance. Rule of thumb: run `TRIAGE` first; if the verdict is
+`with history` or `empty`, the password returns nothing.
 
 **Does the tool store my keys anywhere?**
 Only in the `LOOT` folder on your machine, and only when you export. Nothing
