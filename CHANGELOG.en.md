@@ -2,6 +2,27 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Versioning.
 
+## [3.2.35] — 2026-12-06
+
+### Fixed
+- **TRUST column with no provisional result**: each row is drawn once with its final
+  verdict (FAKE / REAL / EMPTY), decided from that wallet's own data — it does not
+  wait for the scan to finish or for another row.
+- **FAKE wallets no longer add BTC** to the total.
+- **Dark window title bars**: the DWM attribute is reapplied after the window is
+  mapped (before that Windows ignored it and the title came out white).
+- **Summary window** opens fully: size comes from its content, not from a saved
+  geometry.
+
+### Added
+- **SAVE REPORT** in CRACK: CSV at `loot\relatorio_YYYYMMDD_HHMMSS.csv`.
+- Main windows **maximised**, no restore.
+- Default language **en-US**; PT-BR only when chosen in WATCH.
+- Release notes once per version, marked in `%LOCALAPPDATA%\BTCTools\notas.json`
+  (changing language does not reopen it).
+- Checklist item 20: opens **every** window and fails on size, content, theme and
+  title bar (real DWM state).
+
 ## [3.2.24] — 2026-12-06
 
 ### Added

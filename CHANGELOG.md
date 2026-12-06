@@ -2,6 +2,27 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versionamento semântico.
 
+## [3.2.35] — 2026-12-06
+
+### Corrigido
+- **Coluna TRUST sem resultado provisório**: cada linha é desenhada uma única vez,
+  já com o veredito final (FAKE / REAL / VAZIA), decidido com os dados da própria
+  carteira — não espera o fim da varredura nem outra linha.
+- **Carteira FAKE não soma BTC** no total.
+- **Título das janelas no tema escuro**: o atributo DWM é reaplicado depois que a
+  janela aparece (antes disso o Windows ignorava e o título saía branco).
+- **Janela de resumo** abre inteira: o tamanho vem do conteúdo, não de geometria
+  salva.
+
+### Adicionado
+- **SALVAR RELATORIO** no CRACK: CSV em `loot\relatorio_AAAAMMDD_HHMMSS.csv`.
+- Janelas principais **maximizadas**, sem reduzir.
+- Idioma inicial **en-US**; PT-BR só quando escolhido no WATCH.
+- Notas da versão uma vez por versão, com marca em `%LOCALAPPDATA%\BTCTools\notas.json`
+  (trocar idioma não reabre).
+- Checklist item 20: abre **todas** as janelas e reprova tamanho, conteúdo, tema e
+  barra de título (estado real do DWM).
+
 ## [3.2.24] — 2026-12-06
 
 ### Adicionado
