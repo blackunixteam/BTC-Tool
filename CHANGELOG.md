@@ -2,6 +2,29 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versionamento semântico.
 
+## [3.2.14] — 2026-12-06
+
+### Adicionado
+- **TOKENLIST**: gera candidatos a partir da senha provável (maiúsculas, leet,
+  anos, símbolos, separadores e palavras do português). Entra **antes** da
+  wordlist; a wordlist continua sendo a principal.
+- **EXTRAIR CHAVES**: decifra e exporta as chaves da carteira cuja senha foi
+  encontrada, com endereço e chave privada, em arquivo na pasta de estado.
+- **Classificação por molde**: carteiras que compartilham a maior parte dos
+  endereços são marcadas como forjadas; as sem histórico em nenhuma chave são
+  marcadas como vazias (`VAZIA` / `EMPTY`).
+
+### Corrigido
+- **Quebra no CPU**: o par chave-pública/chave-cifrada era emparelhado na ordem
+  errada, e nenhuma senha era aceita. Agora a chave cifrada é lida do registro
+  anterior ao da pubkey.
+- **Status por linha**: `OPEN` (verde) só com histórico ou com senha achada;
+  `VAZIA` e `FAKE` em vermelho; `ENCRYPTED` em amarelo.
+
+### Segurança
+- Wordlist e tokenlist são tratadas como dado: tamanho, NUL, cabeçalho
+  executável e tamanho de linha validados antes do uso.
+
 ## [3.2.8] — 2026-12-06
 
 ### Adicionado

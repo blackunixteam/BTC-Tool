@@ -2,6 +2,28 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Versioning.
 
+## [3.2.14] — 2026-12-06
+
+### Added
+- **TOKENLIST**: builds candidates from the likely password (case, leet, years,
+  symbols, separators and Portuguese words). It runs **before** the wordlist;
+  the wordlist stays the main source.
+- **EXPORT KEYS**: decrypts and exports the keys of the wallet whose password was
+  found, with address and private key, to a file in the state folder.
+- **Mold classification**: wallets sharing most addresses are marked as forged;
+  those with no history on any key are marked empty (`VAZIA` / `EMPTY`).
+
+### Fixed
+- **CPU cracking**: the public/encrypted key pair was matched in the wrong order,
+  so no password was ever accepted. The encrypted key is now read from the record
+  that precedes the pubkey.
+- **Per-row status**: `OPEN` (green) only with history or a recovered password;
+  `VAZIA` and `FAKE` in red; `ENCRYPTED` in yellow.
+
+### Security
+- Wordlist and tokenlist are treated as data: size, NUL bytes, executable header
+  and line length are validated before use.
+
 ## [3.2.8] — 2026-12-06
 
 ### Added
