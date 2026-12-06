@@ -1,56 +1,65 @@
 # WORDLIST — onde ficam as listas de senhas
 
-O **BTC-CRACK** não pede lista ao cliente e **não embute lista no `.exe`**: a
-lista padrão viaja na pasta `dict\`, ao lado do executável, e o cliente pode
-trocá-la por qualquer lista dele.
+O **BTC-CRACK** não pede lista ao cliente e **não embute lista no `.exe`**.
+A lista é um arquivo de texto puro que fica **ao lado do executável**, junto do
+`config.json`.
 
-## Onde a lista fica
+## Layout do release
 
 ```
 BTC-Watch.exe
-dict\
-  wordlist.txt          <- lista padrão (67.830 senhas, 0,96 MB)
-  wordlist_grande.txt   <- opcional, no seu computador (5.035.371 senhas)
+config.json
+wordlist.txt      <- lista de senhas (texto puro)
 ```
 
-A pasta `dict/` está publicada no repositório
-(`https://github.com/blackunixteam/BTC-Tool/tree/main/dict`) e vai junto do
-release.
+O cliente pode substituir esse `wordlist.txt` por qualquer lista dele, ou
+apontar outro arquivo pelo botão **WORDLIST**.
+
+## Pasta dict\ (só para teste, fora do dist)
+
+`dict\` **não** vai para dentro do `dist-*`. Ela existe apenas no projeto,
+para o operador testar listas sem mexer no release:
+
+```
+btc-tools\
+  dict\
+    wordlist.txt            <- lista padrão (67.830 senhas)
+    wordlist_grande.txt     <- opcional, teste com 5.035.371 senhas
+```
 
 ## Ordem de procura (a primeira que existir vence)
 
-1. caminho gravado no `config.json` (botão **WORDLIST** da janela do crack);
-2. `dict\wordlist.txt` ao lado do `.exe` — subindo até 5 níveis de pasta;
-3. `dict\wordlist_grande.txt` no mesmo lugar;
-4. `wordlist.txt` na pasta do `config.json`
+1. caminho gravado no `config.json` (botão **WORDLIST**);
+2. `wordlist.txt` **ao lado do `.exe`** (é o caso do release);
+3. `wordlist.txt` na pasta do `config.json`
    (`%LOCALAPPDATA%\BTCTools\wordlist.txt`);
+4. `dict\wordlist.txt` e `dict\wordlist_grande.txt` subindo até 5 níveis
+   (uso de teste);
 5. `%LOCALAPPDATA%\BTCTools\loot\wordlist.txt` (compatibilidade).
 
-Se nada for encontrado, o log avisa
-`wordlist: nenhuma encontrada - use o botao WORDLIST`.
+Sem nenhuma lista: `wordlist: nenhuma encontrada - use o botao WORDLIST`.
+
+## Blindagem (a lista é dado, nunca código)
+
+Antes de usar, o app valida: tamanho entre 16 B e 300 MB, sem NUL, sem cabeçalho
+`MZ`/`ELF`, linha de até 256 bytes. Recusa aparece como
+`wordlist recusada: <motivo>` e a quebra não começa.
+
+O checklist do build reprova qualquer `shell=True`, `os.system`, `os.popen`,
+`eval`, `exec` ou interpolação da wordlist em string de comando.
 
 ## Formatos e motores
 
-- texto puro, uma senha por linha, UTF-8 (linhas vazias são ignoradas);
+- texto puro, uma senha por linha, UTF-8 (linhas vazias ignoradas);
 - **GPU (hashcat 11300 embutido)**: exige arquivo real em disco;
-- **CPU (AES do app)**: lê o mesmo arquivo, dividido em fatias quando há threads;
+- **CPU (AES do app)**: lê o mesmo arquivo, em fatias quando há threads;
 - `testadas / total` e `senha/s` da faixa de status vêm do arquivo escolhido.
-
-## Trocar a lista
-
-| caminho | como |
-|---|---|
-| botão **WORDLIST** | escolhe o arquivo e grava o caminho no `config.json` |
-| pasta `dict\` | substitua `wordlist.txt` (ou ponha `wordlist_grande.txt`) |
-| pasta do `config.json` | substitua `%LOCALAPPDATA%\BTCTools\wordlist.txt` |
-| desfazer | apague a chave `wordlist` do `config.json` |
 
 ## Custos
 
 | item | tamanho |
 |---|---|
-| `dict\wordlist.txt` | 0,96 MB · 67.830 senhas |
-| `dict\wordlist_grande.txt` (opcional, não publicado) | 72,9 MB · 5.035.371 senhas |
+| `wordlist.txt` (release) | 0,96 MB · 67.830 senhas |
+| `dict\wordlist_grande.txt` (teste, não publicado) | 72,9 MB · 5.035.371 senhas |
 
-O `.exe` **não** carrega lista de senhas: o tamanho do app não muda quando a
-lista muda. Nenhuma lista vai para log, relatório ou console.
+Nenhuma lista vai para log, relatório, console ou Git.
