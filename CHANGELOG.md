@@ -2,6 +2,21 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versionamento semântico.
 
+## [3.2.16] — 2026-12-06
+
+### Adicionado
+- **Ações na carteira aberta**: duplo clique abre a senha em campo somente
+  leitura com botão de copiar; menu de contexto com ver senha, copiar senha,
+  enviar para o extract e extrair chaves; botão ENVIAR PARA EXTRACT na barra.
+
+### Corrigido
+- **Coluna REAL/FAKE** passa a mostrar `VAZIA` / `EMPTY` quando nenhuma chave
+  tem histórico.
+- **Verde indevido**: carteira cifrada aparecia como `OPEN` mesmo sem senha
+  quando o registro de chave mestra não era lido. Agora `OPEN` verde exige senha
+  encontrada ou histórico comprovado.
+- **Senha na linha**: após a quebra, a linha mostra `OPEN / PASS:<senha>`.
+
 ## [3.2.14] — 2026-12-06
 
 ### Adicionado

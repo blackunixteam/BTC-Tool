@@ -2,6 +2,20 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Versioning.
 
+## [3.2.16] — 2026-12-06
+
+### Added
+- **Actions on an opened wallet**: double click shows the password in a
+  read-only field with a copy button; context menu with view password, copy
+  password, send to extract and export keys; SEND TO EXTRACT button on the bar.
+
+### Fixed
+- **REAL/FAKE column** now shows `VAZIA` / `EMPTY` when no key has history.
+- **Wrong green**: an encrypted wallet showed as `OPEN` without a password when
+  the master key record was not read. `OPEN` in green now requires a recovered
+  password or proven history.
+- **Password on the row**: after cracking, the row shows `OPEN / PASS:<password>`.
+
 ## [3.2.14] — 2026-12-06
 
 ### Added
