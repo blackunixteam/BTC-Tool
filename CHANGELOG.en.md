@@ -2,6 +2,18 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Versioning.
 
+## [3.2.17] — 2026-12-06
+
+### Changed
+- Column `REAL/FAKE` renamed to **TRUST**.
+- **TRUST** now shows `REAL`, `FAKE` or `VAZIA` / `EMPTY`; before it showed
+  `REAL` on every row.
+
+### Fixed
+- An **encrypted wallet with zero movement** stayed `ENCRYPTED`; it now goes to
+  `VAZIA` / `EMPTY` in red. The rule applies to encrypted and passwordless
+  wallets alike: zero movement, zero history, empty row.
+
 ## [3.2.16] — 2026-12-06
 
 ### Added

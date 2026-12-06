@@ -2,6 +2,18 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versionamento semântico.
 
+## [3.2.17] — 2026-12-06
+
+### Alterado
+- Coluna `REAL/FAKE` renomeada para **TRUST**.
+- **TRUST** passa a mostrar `REAL`, `FAKE` ou `VAZIA` / `EMPTY`; antes mostrava
+  `REAL` em toda linha.
+
+### Corrigido
+- Carteira **cifrada com zero movimento** ficava `ENCRYPTED`; agora vai para
+  `VAZIA` / `EMPTY` em vermelho. A regra vale para cifrada e para carteira sem
+  senha: zero movimento, zero histórico, linha vazia.
+
 ## [3.2.16] — 2026-12-06
 
 ### Adicionado
