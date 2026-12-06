@@ -2,6 +2,21 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Versioning.
 
+## [3.2.21] — 2026-12-06
+
+### Fixed
+- **Green row without a password**: exhausting the wordlist in the brute force
+  marked the wallet `OPEN` with no password (hashcat exit code 1 was treated as a
+  hit). It now only turns `OPEN` with the recovered password, read from the
+  potfile line that matches that wallet's hash.
+- **Outdated-version warning on exit**: the tool's shutdown went to the server
+  without a version and the panel logged `versao_antiga`. Shutdown now reports the
+  version, and the server does not compare a version that was not declared.
+
+### Changed
+- Windows open centered on first run; position memory applies from the second run.
+- Release notes appear once per published version, with that version's CHANGELOG.
+
 ## [3.2.17] — 2026-12-06
 
 ### Changed

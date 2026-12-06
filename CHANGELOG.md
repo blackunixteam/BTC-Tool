@@ -2,6 +2,23 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versionamento semântico.
 
+## [3.2.21] — 2026-12-06
+
+### Corrigido
+- **Linha verde sem senha**: ao esgotar a wordlist no brute force, a carteira era
+  marcada `OPEN` sem senha (o retorno 1 do hashcat era tratado como senha
+  encontrada). Agora só vira `OPEN` com a senha recuperada; a senha é lida da
+  linha do potfile correspondente ao hash daquela carteira.
+- **Aviso de versão antiga ao fechar**: o encerramento da tool ia ao servidor sem
+  a versão e o painel registrava `versao_antiga`. O fechamento passa a informar a
+  versão, e o servidor não compara versão que não foi declarada.
+
+### Alterado
+- Janelas abrem centralizadas na primeira execução; a memória de posição vale a
+  partir da segunda.
+- Notas da versão aparecem uma vez a cada versão publicada, com o texto do
+  CHANGELOG daquela versão.
+
 ## [3.2.17] — 2026-12-06
 
 ### Alterado
