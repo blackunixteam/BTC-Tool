@@ -2,6 +2,38 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versionamento semântico.
 
+## [3.2.8] — 2026-12-06
+
+### Adicionado
+- **CRACK: status por linha** — `OPEN` (verde: sem senha ou senha já encontrada),
+  `ENCRYPTED` (amarelo: cifrada, senha pendente), `NO HASH` e `NO BDB` (vermelho).
+  A linha vira `OPEN` no instante em que a senha é recuperada.
+- **CRACK: coluna `PASS/SALT`** — `YES/YES` (com salt), `YES/NO` (sem salt),
+  `YES/-` (salt desconhecido), `NO/-`, `-/-`.
+- **CRACK: coluna `PASTA`** com o diretório da carteira.
+- **CRACK: barra de progresso** entre os botões e a lista — etapa, `testadas / total`
+  e `senha/s`, na cor do tema, igual à do extrator.
+- **CRACK: motor GPU/CPU** — GPU usa a aceleração da placa; CPU permite escolher de
+  1 a 16 threads. Carteira sem salt muda para CPU automaticamente.
+- **CRACK: seleção em série** — marcar linhas (☐/☑) quebra uma após a outra;
+  selecionar a linha já marca.
+- **`wordlist.txt` junto do executável** (67.830 senhas, texto puro). O cliente
+  pode substituir o arquivo ou apontar outro pelo botão **WORDLIST**.
+
+### Corrigido
+- **Carteira moderna era lida como antiga**: o registro `mkey` passou a ser lido
+  por inteiro (chave cifrada, salt, método e iterações). Antes o salt saía vazio e
+  a carteira aparecia como "não pode ser quebrada".
+- **Varredura recursiva** no CHECK: entra em todas as subpastas da pasta apontada.
+- **PARAR** interrompe a quebra de verdade, inclusive no motor GPU.
+- **Versão** deixou de ser constante fixa: cada build incrementa e o app lê o
+  arquivo `VERSION`.
+- **Licença** responde em menos de 2 s mesmo com o domínio indisponível.
+
+### Segurança
+- A wordlist é tratada como **dado**: tamanho, NUL, cabeçalho executável e tamanho
+  de linha são validados antes do uso; nada do arquivo vira comando.
+
 ## [3.2.0]
 
 ### Mudado

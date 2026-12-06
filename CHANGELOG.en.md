@@ -2,6 +2,38 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Versioning.
 
+## [3.2.8] — 2026-12-06
+
+### Added
+- **CRACK: per-row status** — `OPEN` (green: no password or password already found),
+  `ENCRYPTED` (yellow: encrypted, password pending), `NO HASH` and `NO BDB` (red).
+  The row turns `OPEN` the moment the password is recovered.
+- **CRACK: `PASS/SALT` column** — `YES/YES` (with salt), `YES/NO` (no salt),
+  `YES/-` (unknown salt), `NO/-`, `-/-`.
+- **CRACK: `PASTA` column** with the wallet directory.
+- **CRACK: progress bar** between the buttons and the list — stage, `tested / total`
+  and `passwords/s`, in the theme colour, same as the extractor.
+- **CRACK: GPU/CPU engine** — GPU uses the card; CPU lets you pick 1 to 16 threads.
+  A wallet without salt switches to CPU automatically.
+- **CRACK: batch selection** — checking rows (☐/☑) cracks them one after another;
+  selecting a row checks it.
+- **`wordlist.txt` next to the executable** (67,830 passwords, plain text). The
+  customer can replace the file or point to another one with the **WORDLIST** button.
+
+### Fixed
+- **Modern wallet read as legacy**: the `mkey` record is now parsed in full
+  (encrypted key, salt, method and iterations). Previously the salt came out empty
+  and the wallet showed as "cannot be cracked".
+- **Recursive scan** on CHECK: it now walks every subfolder of the chosen path.
+- **STOP** really interrupts the crack, including on the GPU engine.
+- **Version** is no longer a hardcoded constant: each build increments it and the
+  app reads the `VERSION` file.
+- **License** answers in under 2 s even when the domain is unreachable.
+
+### Security
+- The wordlist is treated as **data**: size, NUL bytes, executable header and line
+  length are validated before use; nothing from the file becomes a command.
+
 ## [3.2.0]
 
 ### Changed
