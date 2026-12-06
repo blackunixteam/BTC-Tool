@@ -2,6 +2,25 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Versioning.
 
+## [3.2.24] — 2026-12-06
+
+### Added
+- **Version and licence guard**: checks on tool start, on the main buttons, on
+  minimise/restore and every 120 seconds. When a new version exists it opens a
+  persistent window (no X, no ESC) and use stays blocked until the update or the
+  app is closed.
+- **Signed server responses** (HMAC-SHA256): a response without a valid signature
+  is ignored, which defeats fake servers, `hosts` redirection and interception.
+- **Signed local state** (`lic.dat`) bound to the hardware: detects edited file,
+  copied from another machine, expired verification and clock moved forward or
+  backward.
+
+### Changed
+- With no server reachable the app only unlocks with a recent verification
+  (30 min); without proof it shows `LICENCA NAO VERIFICADA` and blocks.
+- Public `GET /v1/versao` reports the published version, the minimum and whether
+  the update is mandatory.
+
 ## [3.2.21] — 2026-12-06
 
 ### Fixed

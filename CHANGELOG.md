@@ -2,6 +2,26 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versionamento semântico.
 
+## [3.2.24] — 2026-12-06
+
+### Adicionado
+- **Guarda de versão e licença**: verifica na abertura da ferramenta, nos botões
+  principais, ao minimizar/restaurar e a cada 120 segundos. Havendo versão nova,
+  abre janela persistente (sem fechar pelo X ou ESC) e o uso fica bloqueado até
+  atualizar ou fechar o app.
+- **Assinatura das respostas** do servidor (HMAC-SHA256): resposta sem assinatura
+  válida é ignorada, o que derruba servidor falso, redirecionamento por `hosts` e
+  interceptação.
+- **Estado local assinado** (`lic.dat`) vinculado ao hardware: detecta arquivo
+  editado, copiado de outra máquina, verificação vencida e relógio adiantado ou
+  atrasado.
+
+### Alterado
+- Sem conexão com o servidor, o app só libera com verificação recente (30 min);
+  sem prova, mostra `LICENCA NAO VERIFICADA` e bloqueia.
+- Endpoint público `GET /v1/versao` informa versão publicada, mínima e se a
+  atualização é obrigatória.
+
 ## [3.2.21] — 2026-12-06
 
 ### Corrigido
