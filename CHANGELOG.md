@@ -2,15 +2,32 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Versioning.
 
+## [3.2.63] — 2026-12-07
+
+### Added
+- **Card payments (Stripe)**: four plans — 7 days, 30 days, 1 year and lifetime.
+- **BTC column filter by condition**: `>`, `>=`, `=`, `<=`, `<` and a range.
+- **Language selector on the first run**, English (en-US) preselected.
+
+### Fixed
+- **Confirmation action centred below the plan buttons** (it used to break the
+  two-column grid), and no prices are shown on the buttons.
+- **Notes window fits the screen**: the height cap now follows the monitor.
+- **Crack window came out white**: native Windows Treeview theme ignores the field
+  colour; switched to the `clam` theme with its own style. Same for scrollbars,
+  read-only entries and check buttons.
+- **STOP did nothing on CHECK**: it now closes the connections in use and stops the
+  running job; the extractor STOP closes the pools and returns the UI.
+- **STOP button was disabled during CHECK**: a duplicated widget kept the visible one
+  disabled.
+- **Disabled window veil**: a block used `attributes("-disabled")`, which turns the
+  window pale on Windows.
+- **Summary window froze the tool**: the wallet-cluster pass ran on the UI thread.
+- **wallet.dat read without `bitcoin-wallet.exe`**: native Berkeley DB reader.
+
 ## [3.2.60] — 2026-12-07
 
 ### Added
-- **Card payments (Stripe)**: four plans (7 days, 30 days, 1 year, lifetime) with
-  per-plan price IDs; subscription mode for the recurring ones, one-time for lifetime.
-- **I ALREADY PAID / CONFIRM PAYMENT**: the app asks the server to look up the paid
-  session and releases the days immediately, without waiting for the admin.
-- **Key shown on the Stripe page** after payment (`custom_text.after_submit`), so the
-  buyer never returns to the license domain.
 - **BTC column filter by condition**: `>`, `>=`, `=`, `<=`, `<` and a range.
 - **Language selector on first run**, English (en-US) preselected.
 - **Wallet.dat read without `bitcoin-wallet.exe`**: native Berkeley DB reader
@@ -24,14 +41,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Ver
   the hashcat process; the extractor STOP closes the checker pools and returns the UI.
 - **STOP button was disabled during CHECK**: a duplicated widget kept the visible one
   disabled; single button, enabled while work is running.
-- **Disabled window veil**: the license block used `attributes("-disabled")`, which
-  turns the whole window pale on Windows; blocking is now done by the modal alone.
 - **Summary window froze the tool**: the wallet-cluster pass ran on the UI thread.
-- **Version 1970**: a Stripe subscription with a 100% coupon reports
-  `current_period_end = 0`; the server now only accepts future dates.
-- **Renewal from a new card was refused**: the license now accepts up to three Stripe
-  customers instead of a single one.
-
 ## [3.2.35] — 2026-12-06
 
 ### Fixed
@@ -56,10 +66,6 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Ver
 ## [3.2.24] — 2026-12-06
 
 ### Added
-- **Version and licence guard**: checks on tool start, on the main buttons, on
-  minimise/restore and every 120 seconds. When a new version exists it opens a
-  persistent window (no X, no ESC) and use stays blocked until the update or the
-  app is closed.
 - **Signed server responses** (HMAC-SHA256): a response without a valid signature
   is ignored, which defeats fake servers, `hosts` redirection and interception.
 - **Signed local state** (`lic.dat`) bound to the hardware: detects edited file,
@@ -68,7 +74,6 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Ver
 
 ### Changed
 - With no server reachable the app only unlocks with a recent verification
-  (30 min); without proof it shows `LICENCA NAO VERIFICADA` and blocks.
 - Public `GET /v1/versao` reports the published version, the minimum and whether
   the update is mandatory.
 
@@ -161,8 +166,6 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Ver
 - **STOP** really interrupts the crack, including on the GPU engine.
 - **Version** is no longer a hardcoded constant: each build increments it and the
   app reads the `VERSION` file.
-- **License** answers in under 2 s even when the domain is unreachable.
-
 ### Security
 - The wordlist is treated as **data**: size, NUL bytes, executable header and line
   length are validated before use; nothing from the file becomes a command.
@@ -170,8 +173,6 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Ver
 ## [3.2.0]
 
 ### Changed
-- **Single license**: one key opens every tool. The server no longer refuses per tool;
-  the panel lost the "tools" column, the "tools" button and the tool checkboxes.
 - **`loot/` left the exe folder**: log, in-use server cache and engine state live in
   `%LOCALAPPDATA%\BTCTools\loot` (writable from a read-only folder). The first run
   copies the old files once.
@@ -182,20 +183,15 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Ver
 - WATCH: a key without a proven date never enters the monitor (ACCEPTED/REJECTED/FAILED).
 - Extractor: history query progress every 500 addresses, labelled.
 - Watch log translations audited (0 Portuguese lines left).
-- Admin: license card says "licenses"; collected private keys list no longer capped at 500.
-
 ### Added
 - CRACK: clicking an encrypted wallet row selects the target; CRACK uses only that one.
 - WATCH: RECHECK button (on screen) and EXPORT KEYS (WIF+address backup).
-- Admin: `quando` column shows **online** while the tool is open.
-
 ## [3.1.50] — 2026-12-05
 
 ### Added
 - WATCH: ACCEPTED in green on hot load, with last-move date and days.
 - WATCH: "hot" admission policy — switching the radio applies on the next scan while running.
 - EXTRACTOR: radios ordered recent history (default) → with history → with balance.
-- ADMIN: ACESSOS tab shows **online** while the tool is open; date/time only after it closes.
 - Progress bar in the theme colour (orange/gold) in extractor and scan.
 
 ### Fixed
@@ -225,8 +221,6 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Ver
 ## [3.1.47] — 2026-12-05
 
 ### Added
-- Lifetime license: 999 days or more becomes `lifetime` (server, panel and app).
-
 ### Fixed
 - CRACK marked everything FAKE when `bitcoin-wallet.exe` was missing.
 - EXTRACTOR read only 6 text files (13k keys); now it reads every readable file (55 files,
@@ -253,7 +247,6 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Ver
   in `%LOCALAPPDATA%\BTCTools\loot` (writable even from a read-only folder).
   The first run copies the old files once.
 
-
 ### Added
 - **Window memory in every tool** (watch, crack, extract and the range scanner): stores
   geometry **and** maximized state in `dados/janela.json`. Closing maximized reopens
@@ -263,10 +256,6 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Ver
 ## [3.1.43] — 2026-12-02
 
 ### Added
-- **Server list in the panel**: new *servers* tab in the admin, plain text
-  (`host port proto`, one server per line). The app downloads it through the
-  authenticated `GET /v1/servers`, caches it in `%LOCALAPPDATA%\BTCTools\servers.txt`
-  and only refetches when the revision changes. Order of use: panel → embedded list → web sources.
 - **SERVERS card** in BTC WATCH, before the keys card: `active/total` from the
   discovery cycle.
 
@@ -436,7 +425,6 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Ver
   `github.com/blackunixteam/BTC-Tool/issues/new/choose`. Label and text in both
   languages (PT-BR / EN-US) according to the selection.
 
-
 ## [3.1.20] — 2026-11-30
 
 ### Fixed
@@ -562,13 +550,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Ver
 - The renewal window is now split by language: one **como renovar (português)**
   block and one **how to renew (english)** block, each with its own steps —
   previously both languages were mixed in the same line.
-- The notice box states what happened and when: *"your license expired on
-  dd-mm-yyyy / your access has been blocked"*.
 - The full key is shown in the notice, together with the expiry date.
 
 ### Added
 - The **RENEW ON TELEGRAM** button carries the key in the link
-  (`t.me/...?start=KEY`): the bot links the license to the customer's Telegram
   and opens the menu with it already selected — no typing needed.
 - **COPIAR CHAVE / COPY KEY** button for Telegram Web users.
 - Instructions in the notice itself: on Telegram Web, send `/start` with the key.
@@ -639,14 +624,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Ver
 ## [2.4.3] — 2026-11-29
 
 ### Added
-- **ABOUT tab** with version, license status and donation address (copy button).
 - **Close prompt**: `MINIMIZE` (monitoring continues in the tray) or `CLOSE`
   (monitoring stops). The red warning appears only when a key is loaded.
 - **Immediate key reload** when adding keys, without waiting for a check cycle.
 - **Live phase counter**, refreshed every second.
-- **License panel** with machine identification per license and editing of the
-  released tools.
-
 ### Fixed
 - **+ LOAD KEYS** window opened with a light title bar.
 - **with history** checkbox in the extractor was truncated on the selector line.
@@ -660,7 +641,3 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Ver
 ### Changed
 - **One executable, three modes**: BTC WATCH (default), BTC EXTRACT and BTC CRACK,
   through the main screen buttons or the `--extract` and `--crack` parameters.
-- **Independent licensing per tool**: each mode validates its own release on the
-  server.
-- License validation at startup, on actions and periodically; revocation closes the
-  open application.
