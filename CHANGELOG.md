@@ -2,6 +2,13 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Versioning.
 
+## [3.2.64] — 2026-12-07
+
+### Changed
+- **Extractor triage before extraction**: a wallet is skipped when it is flagged fake,
+  when several wallets share the same public keys (same template) or when it has no
+  history and no balance — no time is spent verifying keys that cannot pay.
+
 ## [3.2.63] — 2026-12-07
 
 ### Added
