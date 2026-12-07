@@ -3,6 +3,15 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versionamento semântico.
 
 
+## [3.2.83] — 2026-12-07
+
+### Corrigido
+- **Janela ADD KEYS** abre completa: o teste de admissão, o campo de dias e o botão
+  `VERIFICAR E ADICIONAR` não apareciam por um erro na construção.
+- A janela dimensiona pelo conteúdo e centraliza, em vez de geometria fixa.
+- A janela passou a ser coberta pelo checklist de entrega (título, tamanho, tema, barra
+  de título escura e botão principal).
+
 ## [3.2.81] — 2026-12-07
 
 ### Adicionado
