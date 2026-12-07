@@ -2,6 +2,12 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versionamento semântico.
 
+## [3.2.66] — 2026-12-07
+
+### Alterado
+- **Janela de pagamento**: mensagens mais claras quando o pagamento ainda não pode ser
+  confirmado, e link direto para o grupo de suporte.
+
 ## [3.2.64] — 2026-12-07
 
 ### Alterado
