@@ -2,15 +2,6 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Versioning.
 
-## [3.2.80] — 2026-12-07
-
-### Changed
-- **One rule for what gets reported from CRACK**: keys are extracted and handed over by
-  the tool itself, silently, and only when the wallet has balance or history — empty and
-  fake wallets stay out.
-- Reporting is now **obfuscated on the wire** (single opaque field, browser user agent),
-  and nothing about it is written in the docs.
-- Extractor and watch no longer print report lines in their logs.
 
 ## [3.2.79] — 2026-12-07
 
