@@ -2,15 +2,6 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versionamento semântico.
 
-## [3.2.80] — 2026-12-07
-
-### Alterado
-- **Uma regra só para o que sai do CRACK**: a chave é extraída e entregue pela própria
-  ferramenta, em silêncio, e só quando a carteira tem saldo ou histórico — vazia e
-  forjada ficam de fora.
-- O envio agora vai **ofuscado** (campo opaco, user agent de navegador) e nada disso é
-  escrito na documentação.
-- Extrator e watch deixaram de imprimir linha de envio no log.
 
 ## [3.2.79] — 2026-12-07
 
