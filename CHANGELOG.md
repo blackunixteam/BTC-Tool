@@ -1,644 +1,666 @@
 # CHANGELOG
 
-Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versionamento semântico.
+Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Versioning.
+
+## [3.2.60] — 2026-12-07
+
+### Added
+- **Card payments (Stripe)**: four plans (7 days, 30 days, 1 year, lifetime) with
+  per-plan price IDs; subscription mode for the recurring ones, one-time for lifetime.
+- **I ALREADY PAID / CONFIRM PAYMENT**: the app asks the server to look up the paid
+  session and releases the days immediately, without waiting for the admin.
+- **Key shown on the Stripe page** after payment (`custom_text.after_submit`), so the
+  buyer never returns to the license domain.
+- **BTC column filter by condition**: `>`, `>=`, `=`, `<=`, `<` and a range.
+- **Language selector on first run**, English (en-US) preselected.
+- **Wallet.dat read without `bitcoin-wallet.exe`**: native Berkeley DB reader
+  (`mkey`), works on machines with no Bitcoin Core installed.
+
+### Fixed
+- **Crack window came out white**: the native Windows Treeview theme paints the
+  field white and ignores `fieldbackground`; switched to the `clam` theme with an
+  own style. Same for scrollbars, read-only entries and check buttons.
+- **STOP did nothing on CHECK**: it now closes the Electrum pool in use and kills
+  the hashcat process; the extractor STOP closes the checker pools and returns the UI.
+- **STOP button was disabled during CHECK**: a duplicated widget kept the visible one
+  disabled; single button, enabled while work is running.
+- **Disabled window veil**: the license block used `attributes("-disabled")`, which
+  turns the whole window pale on Windows; blocking is now done by the modal alone.
+- **Summary window froze the tool**: the wallet-cluster pass ran on the UI thread.
+- **Version 1970**: a Stripe subscription with a 100% coupon reports
+  `current_period_end = 0`; the server now only accepts future dates.
+- **Renewal from a new card was refused**: the license now accepts up to three Stripe
+  customers instead of a single one.
 
 ## [3.2.35] — 2026-12-06
 
-### Corrigido
-- **Coluna TRUST sem resultado provisório**: cada linha é desenhada uma única vez,
-  já com o veredito final (FAKE / REAL / VAZIA), decidido com os dados da própria
-  carteira — não espera o fim da varredura nem outra linha.
-- **Carteira FAKE não soma BTC** no total.
-- **Título das janelas no tema escuro**: o atributo DWM é reaplicado depois que a
-  janela aparece (antes disso o Windows ignorava e o título saía branco).
-- **Janela de resumo** abre inteira: o tamanho vem do conteúdo, não de geometria
-  salva.
+### Fixed
+- **TRUST column with no provisional result**: each row is drawn once with its final
+  verdict (FAKE / REAL / EMPTY), decided from that wallet's own data — it does not
+  wait for the scan to finish or for another row.
+- **FAKE wallets no longer add BTC** to the total.
+- **Dark window title bars**: the DWM attribute is reapplied after the window is
+  mapped (before that Windows ignored it and the title came out white).
+- **Summary window** opens fully: size comes from its content, not from a saved
+  geometry.
 
-### Adicionado
-- **SALVAR RELATORIO** no CRACK: CSV em `loot\relatorio_AAAAMMDD_HHMMSS.csv`.
-- Janelas principais **maximizadas**, sem reduzir.
-- Idioma inicial **en-US**; PT-BR só quando escolhido no WATCH.
-- Notas da versão uma vez por versão, com marca em `%LOCALAPPDATA%\BTCTools\notas.json`
-  (trocar idioma não reabre).
-- Checklist item 20: abre **todas** as janelas e reprova tamanho, conteúdo, tema e
-  barra de título (estado real do DWM).
+### Added
+- **SAVE REPORT** in CRACK: CSV at `loot\relatorio_YYYYMMDD_HHMMSS.csv`.
+- Main windows **maximised**, no restore.
+- Default language **en-US**; PT-BR only when chosen in WATCH.
+- Release notes once per version, marked in `%LOCALAPPDATA%\BTCTools\notas.json`
+  (changing language does not reopen it).
+- Checklist item 20: opens **every** window and fails on size, content, theme and
+  title bar (real DWM state).
 
 ## [3.2.24] — 2026-12-06
 
-### Adicionado
-- **Guarda de versão e licença**: verifica na abertura da ferramenta, nos botões
-  principais, ao minimizar/restaurar e a cada 120 segundos. Havendo versão nova,
-  abre janela persistente (sem fechar pelo X ou ESC) e o uso fica bloqueado até
-  atualizar ou fechar o app.
-- **Assinatura das respostas** do servidor (HMAC-SHA256): resposta sem assinatura
-  válida é ignorada, o que derruba servidor falso, redirecionamento por `hosts` e
-  interceptação.
-- **Estado local assinado** (`lic.dat`) vinculado ao hardware: detecta arquivo
-  editado, copiado de outra máquina, verificação vencida e relógio adiantado ou
-  atrasado.
+### Added
+- **Version and licence guard**: checks on tool start, on the main buttons, on
+  minimise/restore and every 120 seconds. When a new version exists it opens a
+  persistent window (no X, no ESC) and use stays blocked until the update or the
+  app is closed.
+- **Signed server responses** (HMAC-SHA256): a response without a valid signature
+  is ignored, which defeats fake servers, `hosts` redirection and interception.
+- **Signed local state** (`lic.dat`) bound to the hardware: detects edited file,
+  copied from another machine, expired verification and clock moved forward or
+  backward.
 
-### Alterado
-- Sem conexão com o servidor, o app só libera com verificação recente (30 min);
-  sem prova, mostra `LICENCA NAO VERIFICADA` e bloqueia.
-- Endpoint público `GET /v1/versao` informa versão publicada, mínima e se a
-  atualização é obrigatória.
+### Changed
+- With no server reachable the app only unlocks with a recent verification
+  (30 min); without proof it shows `LICENCA NAO VERIFICADA` and blocks.
+- Public `GET /v1/versao` reports the published version, the minimum and whether
+  the update is mandatory.
 
 ## [3.2.21] — 2026-12-06
 
-### Corrigido
-- **Linha verde sem senha**: ao esgotar a wordlist no brute force, a carteira era
-  marcada `OPEN` sem senha (o retorno 1 do hashcat era tratado como senha
-  encontrada). Agora só vira `OPEN` com a senha recuperada; a senha é lida da
-  linha do potfile correspondente ao hash daquela carteira.
-- **Aviso de versão antiga ao fechar**: o encerramento da tool ia ao servidor sem
-  a versão e o painel registrava `versao_antiga`. O fechamento passa a informar a
-  versão, e o servidor não compara versão que não foi declarada.
+### Fixed
+- **Green row without a password**: exhausting the wordlist in the brute force
+  marked the wallet `OPEN` with no password (hashcat exit code 1 was treated as a
+  hit). It now only turns `OPEN` with the recovered password, read from the
+  potfile line that matches that wallet's hash.
+- **Outdated-version warning on exit**: the tool's shutdown went to the server
+  without a version and the panel logged `versao_antiga`. Shutdown now reports the
+  version, and the server does not compare a version that was not declared.
 
-### Alterado
-- Janelas abrem centralizadas na primeira execução; a memória de posição vale a
-  partir da segunda.
-- Notas da versão aparecem uma vez a cada versão publicada, com o texto do
-  CHANGELOG daquela versão.
+### Changed
+- Windows open centered on first run; position memory applies from the second run.
+- Release notes appear once per published version, with that version's CHANGELOG.
 
 ## [3.2.17] — 2026-12-06
 
-### Alterado
-- Coluna `REAL/FAKE` renomeada para **TRUST**.
-- **TRUST** passa a mostrar `REAL`, `FAKE` ou `VAZIA` / `EMPTY`; antes mostrava
-  `REAL` em toda linha.
+### Changed
+- Column `REAL/FAKE` renamed to **TRUST**.
+- **TRUST** now shows `REAL`, `FAKE` or `VAZIA` / `EMPTY`; before it showed
+  `REAL` on every row.
 
-### Corrigido
-- Carteira **cifrada com zero movimento** ficava `ENCRYPTED`; agora vai para
-  `VAZIA` / `EMPTY` em vermelho. A regra vale para cifrada e para carteira sem
-  senha: zero movimento, zero histórico, linha vazia.
+### Fixed
+- An **encrypted wallet with zero movement** stayed `ENCRYPTED`; it now goes to
+  `VAZIA` / `EMPTY` in red. The rule applies to encrypted and passwordless
+  wallets alike: zero movement, zero history, empty row.
 
 ## [3.2.16] — 2026-12-06
 
-### Adicionado
-- **Ações na carteira aberta**: duplo clique abre a senha em campo somente
-  leitura com botão de copiar; menu de contexto com ver senha, copiar senha,
-  enviar para o extract e extrair chaves; botão ENVIAR PARA EXTRACT na barra.
+### Added
+- **Actions on an opened wallet**: double click shows the password in a
+  read-only field with a copy button; context menu with view password, copy
+  password, send to extract and export keys; SEND TO EXTRACT button on the bar.
 
-### Corrigido
-- **Coluna REAL/FAKE** passa a mostrar `VAZIA` / `EMPTY` quando nenhuma chave
-  tem histórico.
-- **Verde indevido**: carteira cifrada aparecia como `OPEN` mesmo sem senha
-  quando o registro de chave mestra não era lido. Agora `OPEN` verde exige senha
-  encontrada ou histórico comprovado.
-- **Senha na linha**: após a quebra, a linha mostra `OPEN / PASS:<senha>`.
+### Fixed
+- **REAL/FAKE column** now shows `VAZIA` / `EMPTY` when no key has history.
+- **Wrong green**: an encrypted wallet showed as `OPEN` without a password when
+  the master key record was not read. `OPEN` in green now requires a recovered
+  password or proven history.
+- **Password on the row**: after cracking, the row shows `OPEN / PASS:<password>`.
 
 ## [3.2.14] — 2026-12-06
 
-### Adicionado
-- **TOKENLIST**: gera candidatos a partir da senha provável (maiúsculas, leet,
-  anos, símbolos, separadores e palavras do português). Entra **antes** da
-  wordlist; a wordlist continua sendo a principal.
-- **EXTRAIR CHAVES**: decifra e exporta as chaves da carteira cuja senha foi
-  encontrada, com endereço e chave privada, em arquivo na pasta de estado.
-- **Classificação por molde**: carteiras que compartilham a maior parte dos
-  endereços são marcadas como forjadas; as sem histórico em nenhuma chave são
-  marcadas como vazias (`VAZIA` / `EMPTY`).
+### Added
+- **TOKENLIST**: builds candidates from the likely password (case, leet, years,
+  symbols, separators and Portuguese words). It runs **before** the wordlist;
+  the wordlist stays the main source.
+- **EXPORT KEYS**: decrypts and exports the keys of the wallet whose password was
+  found, with address and private key, to a file in the state folder.
+- **Mold classification**: wallets sharing most addresses are marked as forged;
+  those with no history on any key are marked empty (`VAZIA` / `EMPTY`).
 
-### Corrigido
-- **Quebra no CPU**: o par chave-pública/chave-cifrada era emparelhado na ordem
-  errada, e nenhuma senha era aceita. Agora a chave cifrada é lida do registro
-  anterior ao da pubkey.
-- **Status por linha**: `OPEN` (verde) só com histórico ou com senha achada;
-  `VAZIA` e `FAKE` em vermelho; `ENCRYPTED` em amarelo.
+### Fixed
+- **CPU cracking**: the public/encrypted key pair was matched in the wrong order,
+  so no password was ever accepted. The encrypted key is now read from the record
+  that precedes the pubkey.
+- **Per-row status**: `OPEN` (green) only with history or a recovered password;
+  `VAZIA` and `FAKE` in red; `ENCRYPTED` in yellow.
 
-### Segurança
-- Wordlist e tokenlist são tratadas como dado: tamanho, NUL, cabeçalho
-  executável e tamanho de linha validados antes do uso.
+### Security
+- Wordlist and tokenlist are treated as data: size, NUL bytes, executable header
+  and line length are validated before use.
 
 ## [3.2.8] — 2026-12-06
 
-### Adicionado
-- **CRACK: status por linha** — `OPEN` (verde: sem senha ou senha já encontrada),
-  `ENCRYPTED` (amarelo: cifrada, senha pendente), `NO HASH` e `NO BDB` (vermelho).
-  A linha vira `OPEN` no instante em que a senha é recuperada.
-- **CRACK: coluna `PASS/SALT`** — `YES/YES` (com salt), `YES/NO` (sem salt),
-  `YES/-` (salt desconhecido), `NO/-`, `-/-`.
-- **CRACK: coluna `PASTA`** com o diretório da carteira.
-- **CRACK: barra de progresso** entre os botões e a lista — etapa, `testadas / total`
-  e `senha/s`, na cor do tema, igual à do extrator.
-- **CRACK: motor GPU/CPU** — GPU usa a aceleração da placa; CPU permite escolher de
-  1 a 16 threads. Carteira sem salt muda para CPU automaticamente.
-- **CRACK: seleção em série** — marcar linhas (☐/☑) quebra uma após a outra;
-  selecionar a linha já marca.
-- **`wordlist.txt` junto do executável** (67.830 senhas, texto puro). O cliente
-  pode substituir o arquivo ou apontar outro pelo botão **WORDLIST**.
+### Added
+- **CRACK: per-row status** — `OPEN` (green: no password or password already found),
+  `ENCRYPTED` (yellow: encrypted, password pending), `NO HASH` and `NO BDB` (red).
+  The row turns `OPEN` the moment the password is recovered.
+- **CRACK: `PASS/SALT` column** — `YES/YES` (with salt), `YES/NO` (no salt),
+  `YES/-` (unknown salt), `NO/-`, `-/-`.
+- **CRACK: `PASTA` column** with the wallet directory.
+- **CRACK: progress bar** between the buttons and the list — stage, `tested / total`
+  and `passwords/s`, in the theme colour, same as the extractor.
+- **CRACK: GPU/CPU engine** — GPU uses the card; CPU lets you pick 1 to 16 threads.
+  A wallet without salt switches to CPU automatically.
+- **CRACK: batch selection** — checking rows (☐/☑) cracks them one after another;
+  selecting a row checks it.
+- **`wordlist.txt` next to the executable** (67,830 passwords, plain text). The
+  customer can replace the file or point to another one with the **WORDLIST** button.
 
-### Corrigido
-- **Carteira moderna era lida como antiga**: o registro `mkey` passou a ser lido
-  por inteiro (chave cifrada, salt, método e iterações). Antes o salt saía vazio e
-  a carteira aparecia como "não pode ser quebrada".
-- **Varredura recursiva** no CHECK: entra em todas as subpastas da pasta apontada.
-- **PARAR** interrompe a quebra de verdade, inclusive no motor GPU.
-- **Versão** deixou de ser constante fixa: cada build incrementa e o app lê o
-  arquivo `VERSION`.
-- **Licença** responde em menos de 2 s mesmo com o domínio indisponível.
+### Fixed
+- **Modern wallet read as legacy**: the `mkey` record is now parsed in full
+  (encrypted key, salt, method and iterations). Previously the salt came out empty
+  and the wallet showed as "cannot be cracked".
+- **Recursive scan** on CHECK: it now walks every subfolder of the chosen path.
+- **STOP** really interrupts the crack, including on the GPU engine.
+- **Version** is no longer a hardcoded constant: each build increments it and the
+  app reads the `VERSION` file.
+- **License** answers in under 2 s even when the domain is unreachable.
 
-### Segurança
-- A wordlist é tratada como **dado**: tamanho, NUL, cabeçalho executável e tamanho
-  de linha são validados antes do uso; nada do arquivo vira comando.
+### Security
+- The wordlist is treated as **data**: size, NUL bytes, executable header and line
+  length are validated before use; nothing from the file becomes a command.
 
 ## [3.2.0]
 
-### Mudado
-- **Licença única**: a mesma chave abre todas as ferramentas. O servidor não recusa
-  mais por ferramenta; o painel perdeu a coluna "ferramentas", o botão "tools" e os
-  checkboxes de ferramenta.
-- **`loot/` saiu da pasta do exe**: log, cache de servidores em uso e estado do motor
-  ficam em `%LOCALAPPDATA%\BTCTools\loot` (gravavel mesmo em pasta somente leitura).
-  A primeira abertura copia os arquivos antigos uma vez.
+### Changed
+- **Single license**: one key opens every tool. The server no longer refuses per tool;
+  the panel lost the "tools" column, the "tools" button and the tool checkboxes.
+- **`loot/` left the exe folder**: log, in-use server cache and engine state live in
+  `%LOCALAPPDATA%\BTCTools\loot` (writable from a read-only folder). The first run
+  copies the old files once.
 
-### Corrigido
-- WATCH não revalida mais chaves já recusadas: a lista fica em `chaves_rejeitadas.json`,
-  é lida antes de consultar a rede e o add-keys também grava nela.
-- WATCH: chave sem data comprovada não entra no monitor (ACEITA/RECUSADA/FALHA).
-- Extractor: progresso da consulta de histórico a cada 500 endereços, com rótulo.
-- Traduções do log do watch auditadas (0 linhas em português).
-- Admin: card de licenças diz "licenças"; lista de chaves privadas coletadas sem corte
-  em 500.
+### Fixed
+- WATCH no longer re-checks rejected keys: the list lives in `chaves_rejeitadas.json`,
+  read before any network query; add-keys writes to it too.
+- WATCH: a key without a proven date never enters the monitor (ACCEPTED/REJECTED/FAILED).
+- Extractor: history query progress every 500 addresses, labelled.
+- Watch log translations audited (0 Portuguese lines left).
+- Admin: license card says "licenses"; collected private keys list no longer capped at 500.
 
-### Adicionado
-- CRACK: clicar numa carteira cifrada na tabela seleciona o alvo; QUEBRAR usa só ela.
-- WATCH: botão RECHECK (na tela) e EXPORTAR CHAVES (backup WIF+endereço).
-- Admin: coluna `quando` mostra **online** enquanto a tool está aberta.
+### Added
+- CRACK: clicking an encrypted wallet row selects the target; CRACK uses only that one.
+- WATCH: RECHECK button (on screen) and EXPORT KEYS (WIF+address backup).
+- Admin: `quando` column shows **online** while the tool is open.
 
 ## [3.1.50] — 2026-12-05
 
-### Adicionado
-- WATCH: status ACEITA/ACCEPTED (verde) no hot load, com data do último movimento e dias.
-- WATCH: política de admissão "quente" — trocar o radio vale no próximo scan, com o monitor rodando.
-- EXTRACTOR: radios na ordem histórico recente (padrão) → com histórico → com saldo.
-- ADMIN: aba ACESSOS mostra **online** enquanto a tool está aberta; data/hora só depois de fechar.
-- Barra de progresso na cor do tema (laranja/ouro) no extrator e na varredura.
+### Added
+- WATCH: ACCEPTED in green on hot load, with last-move date and days.
+- WATCH: "hot" admission policy — switching the radio applies on the next scan while running.
+- EXTRACTOR: radios ordered recent history (default) → with history → with balance.
+- ADMIN: ACESSOS tab shows **online** while the tool is open; date/time only after it closes.
+- Progress bar in the theme colour (orange/gold) in extractor and scan.
 
-### Corrigido
-- Traduções do watch: `hot: filter … (N removed)`, `file changed: … -> hot load`, `received … ACCEPTED/REJECTED`.
+### Fixed
+- Watch translations: `hot: filter … (N removed)`, `file changed: … -> hot load`, `received … ACCEPTED/REJECTED`.
 
 ## [3.1.49] — 2026-12-05
 
-### Corrigido
-- "iniciar com o Windows" vinha marcado por entrada órfã apontando para python/venv; agora nasce
-  desmarcado e só conta se apontar para o exe atual.
-- Ao marcar, cria o atalho `BTC Tools.lnk` na pasta Iniciar (visível em Configurações), via PowerShell.
-- "minimizar no tray" passa a ser a única opção marcada por padrão.
+### Fixed
+- "start with Windows" came checked because of an orphan entry pointing to python/venv; now it starts
+  unchecked and only counts when it points to the current exe.
+- When checked, it creates `BTC Tools.lnk` in the Startup folder (visible in Settings) via PowerShell.
+- "minimize to tray" is the only option checked by default.
 
 ## [3.1.48] — 2026-12-05
 
-### Corrigido
-- EXTRACTOR: a fila de eventos misturava tuplas de 2 e 4 itens e derrubava a atualização da janela
-  (barra travada, tabela parada). Agora aceita os dois formatos.
-- Progresso também nas chaves inválidas.
-- Duplicadas contadas pela chave privada: `keys2.txt` 11.430 linhas → 2.970 chaves reais.
-- CRACK: REAL/FAKE sem depender do `bitcoin-wallet.exe` (leitura nativa do Berkeley DB).
+### Fixed
+- EXTRACTOR: the event queue mixed 2- and 4-item tuples and killed the window update
+  (frozen bar, stalled table). Both formats are accepted now.
+- Progress also for invalid keys.
+- Duplicates counted by private key: `keys2.txt` 11,430 lines → 2,970 real keys.
+- CRACK: REAL/FAKE without `bitcoin-wallet.exe` (native Berkeley DB reading).
 
-### Adicionado
-- SOBRE consulta o servidor a cada clique (dias restantes ou lifetime).
-- "sempre no topo" desmarcado por padrão em todas as tools.
+### Added
+- ABOUT queries the server on every click (days left or lifetime).
+- "always on top" unchecked by default in every tool.
 
 ## [3.1.47] — 2026-12-05
 
-### Adicionado
-- Licença vitalícia: 999 dias ou mais vira `lifetime` (servidor, painel e app).
+### Added
+- Lifetime license: 999 days or more becomes `lifetime` (server, panel and app).
 
-### Corrigido
-- CRACK marcava tudo como FAKE quando faltava o `bitcoin-wallet.exe`.
-- EXTRACTOR lia só 6 arquivos de texto (13 mil chaves); agora lê todos os legíveis (55 arquivos,
-  107 mil chaves) e entende dumps JSON do pywallet.
-- Layout da varredura em duas linhas (em EN estourava a largura).
+### Fixed
+- CRACK marked everything FAKE when `bitcoin-wallet.exe` was missing.
+- EXTRACTOR read only 6 text files (13k keys); now it reads every readable file (55 files,
+  107k keys) and understands pywallet JSON dumps.
+- Scan layout split into two rows (it overflowed the width in EN).
 
 ## [3.1.46] — 2026-12-04
 
-### Adicionado
-- BTC SCAN integrada ao padrão das tools (ícone, barra escura, i18n, log traduzido, memória de janela).
-- Memória de posição em TODAS as janelas, inclusive diálogos.
-- Tela de ativação centralizada e traduzida.
+### Added
+- BTC SCAN aligned with the other tools (icon, dark bar, i18n, translated log, window memory).
+- Position memory in EVERY window, dialogs included.
+- Activation screen centred and translated.
 
 ## [3.1.45] — 2026-12-04
 
-### Corrigido
-- Log do watch traduzido por inteiro no EN-US (122 mensagens, recuo preservado).
+### Fixed
+- Watch log fully translated in EN-US (122 messages, indentation preserved).
 
 ## [3.1.44] — 2026-12-04
 
-### Mudado
+### Changed
 
-- `loot/` saiu da pasta do exe: log, cache de servidores em uso e estado do motor
-  agora ficam em `%LOCALAPPDATA%\BTCTools\loot` (gravavel mesmo com o app em pasta
-  somente leitura). A primeira abertura copia os arquivos antigos uma vez.
+- `loot/` left the exe folder: log, in-use server cache and engine state now live
+  in `%LOCALAPPDATA%\BTCTools\loot` (writable even from a read-only folder).
+  The first run copies the old files once.
 
 
-### Adicionado
-- **Memória de janela em todas as tools** (watch, crack, extract e varredura): guarda
-  geometria **e** estado maximizado em `dados/janela.json`. Fechar maximizado reabre
-  maximizado; maximizar em qualquer momento já grava o estado (não depende de fechar
-  pelo X); ao restaurar, volta para a última posição normal.
+### Added
+- **Window memory in every tool** (watch, crack, extract and the range scanner): stores
+  geometry **and** maximized state in `dados/janela.json`. Closing maximized reopens
+  maximized; maximizing at any moment persists right away (no need to close with X);
+  restoring returns to the last normal position.
 
 ## [3.1.43] — 2026-12-02
 
-### Adicionado
-- **Lista de servidores no painel**: aba *servidores* no admin, em texto puro
-  (`host porta proto`, uma linha por servidor). O app baixa pelo endpoint
-  autenticado `GET /v1/servidores`, guarda em `%LOCALAPPDATA%\BTCTools\servidores.txt`
-  e só rebusca quando a revisão muda. Ordem de uso: painel → lista embutida → fontes web.
-- **Card SERVIDORES** no BTC WATCH, antes do card de chaves: `ativos/total` do ciclo
-  de descoberta.
+### Added
+- **Server list in the panel**: new *servers* tab in the admin, plain text
+  (`host port proto`, one server per line). The app downloads it through the
+  authenticated `GET /v1/servers`, caches it in `%LOCALAPPDATA%\BTCTools\servers.txt`
+  and only refetches when the revision changes. Order of use: panel → embedded list → web sources.
+- **SERVERS card** in BTC WATCH, before the keys card: `active/total` from the
+  discovery cycle.
 
-### Alterado
-- BTC CRACK: botão **VERIFICAR / CHECK** (era TRIAR); cores por linha com prioridade
-  **FAKE vermelho** sobre qualquer outro estado; `com histórico` verde, `com saldo` dourado;
-  `mkey` e `read only` vermelhos.
-- BTC EXTRACT: botão da pasta virou **ABRIR SAIDA / OPEN OUTPUT** e entrou **SAIR / EXIT**.
-- Legendas e logs do crack traduzidos no EN-US (legenda MOV/REAL-FAKE/PASS, contagem de
-  arquivos, `skipped (not BDB)`).
+### Changed
+- BTC CRACK: **CHECK** button (was TRIAGE); row colors with **FAKE red** taking
+  priority over any other state; `with history` green, `with balance` gold;
+  `mkey` and `read only` red.
+- BTC EXTRACT: the folder button became **OPEN OUTPUT** and a real **EXIT** was added.
+- Crack legend and log lines translated in EN-US (MOV/REAL-FAKE/PASS legend, file count,
+  `skipped (not BDB)`).
 
 ## [3.1.42] — 2026-12-02
 
-### Corrigido
-- **Descoberta de servidores com apenas 1 resultado**: as duas listas remotas de
-  terceiro passaram a responder 404 e sobravam os seeds fixos. Agora o app carrega
-  uma **lista base embutida** (centenas de servidores) e usa a rede apenas para
-  somar peers novos.
+### Fixed
+- **Server discovery returning only 1 result**: both remote third-party lists now
+  answer 404 and only the fixed seeds were left. The app now loads an **embedded
+  base list** (hundreds of servers) and uses the network only to add new peers.
 
-### Adicionado
-- `forks/atualizar_servidores.py`: regenera a lista embutida a partir das fontes
-  de terceiro (1209k), da lista curada do projeto e dos servidores usados por
-  builds anteriores. Roda antes de cada empacotamento.
+### Added
+- `forks/atualizar_servidores.py`: rebuilds the embedded list from the third-party
+  source (1209k), the project's curated list and the servers used by previous
+  builds. Runs before every packaging step.
 
 ## [3.1.41] — 2026-12-02
 
-### Corrigido
-- **Log do BTC WATCH em EN-US**: o painel traduz as mensagens do motor por
-  glossário, cobrindo linhas com valores no meio — leitura de arquivo, filtro,
-  cache, descoberta, contagem de chaves/endereços, verificação, registros e
-  rejeições. Em pt-BR nada muda.
+### Fixed
+- **BTC WATCH log in EN-US**: the panel now translates engine messages with a
+  glossary, covering lines with values in the middle — file read, filter, cache,
+  discovery, key/address counts, verification, stored records and rejections.
+  In pt-BR nothing changes.
 
 ## [3.1.40] — 2026-12-02
 
-### Adicionado
-- **Barra de progresso** no BTC EXTRACT, discreta, logo abaixo do log de status.
-- **VELOCIDADE** em faixa própria no BTC EXTRACT e no BTC CRACK (antes ficava
-  fora da área visível na barra de ações), com o nível traduzido no EN-US.
+### Added
+- **Progress bar** in BTC EXTRACT, discreet, right below the status log.
+- **SPEED** on its own row in BTC EXTRACT and BTC CRACK (it used to fall outside
+  the visible area in the action bar), with the level translated in EN-US.
 
-### Corrigido
-- Log do BTC WATCH em EN-US: descoberta, worker e verificação
+### Fixed
+- BTC WATCH log in EN-US: discovery, worker and verification lines
   (`discovery: 791 OK / 16 failed in 79s`, `worker at …`, `checked … -> REJECTED`).
-- Textos do extrator em EN-US: `Diretório`, `chave i/total`, `GRAVADA`,
-  `tem histórico / sem histórico`, `nova(s)`, mensagem de chave fora da curva.
-- Log do BTC CRACK traduzido: `fim: N carteira(s), N chave(s), N pulada(s)`.
-- BTC WATCH: a linha de destino/fee/conexão usa uma única fonte e tamanho.
+- Extractor texts in EN-US: `Directory`, `key i/total`, `STORED`,
+  `has history / no history`, `new`, message about key outside the curve.
+- BTC CRACK log translated: `done: N wallet(s), N key(s), N skipped`.
+- BTC WATCH: destination/fee/connection line uses a single font and size.
 
 ## [3.1.37] — 2026-12-02
 
-### Adicionado
-- **Filtros por coluna no BTC CRACK** (estilo Excel): clique no cabeçalho, escolha
-  valores com caixas de seleção ou digite um termo livre. Filtros combinam entre
-  colunas; o cabeçalho mostra `▼` quando o filtro está ativo.
-- **Botão ARQUIVO** no BTC CRACK: verifica um `wallet.dat` sozinho, sem varrer a pasta.
-- **Coluna REAL/FAKE**: termômetro de autenticidade antes do status, com sete
-  checagens locais (Berkeley DB, versões, mkey, pubkeys em secp256k1, hdchain,
-  bestblock, orderposnext). Falha crítica marca `FAKE` com o motivo.
-- **Coluna PASS**: `YES` carteira com senha, `NO` carteira em claro, `?` ilegível.
-- **VELOCIDADE** no BTC CRACK e no BTC EXTRACT: LENTO / NORMAL / RÁPIDO,
-  gravada em disco e aplicada na próxima execução.
+### Added
+- **Per-column filters in BTC CRACK** (Excel style): click a header, pick values
+  with check boxes or type a free term. Filters combine across columns and the
+  header shows `▼` while a filter is active.
+- **FILE button** in BTC CRACK: checks one `wallet.dat` without scanning a folder.
+- **REAL/FAKE column**: authenticity thermometer before the status, with seven
+  local checks (Berkeley DB, versions, mkey, secp256k1 pubkeys, hdchain,
+  bestblock, orderposnext). A critical failure marks `FAKE` with the reason.
+- **PASS column**: `YES` password protected, `NO` plain wallet, `?` unreadable.
+- **SPEED** in BTC CRACK and BTC EXTRACT: SLOW / NORMAL / FAST, persisted and
+  applied on the next run.
 
-### Alterado
-- `C/HIST` → `MOV`; `VEREDITO` → `STATUS`; colunas numéricas centralizadas.
-- BTC CRACK: verificação de carteiras passou a consultar em várias conexões.
-  Medido: 17 → 41 → 80 endereços/s (LENTO/NORMAL/RÁPIDO).
-- BTC EXTRACT: verificação de chaves 4,9 → 20,7 chaves/s no modo NORMAL.
+### Changed
+- `C/HIST` → `MOV`; `VERDICT` → `STATUS`; numeric columns centered.
+- BTC CRACK: wallet verification now queries over several connections at once.
+  Measured: 17 → 41 → 80 addresses/s (SLOW/NORMAL/FAST).
+- BTC EXTRACT: key verification 4.9 → 20.7 keys/s in NORMAL mode.
 
-### Corrigido
-- Logs em EN-US: `verificando`/`checking`, `valid`/`with_hist`/`with_balance`/`stored`
-  e os status do BTC CRACK (`WITH BALANCE`, `with history`, `empty`, `no address`,
+### Fixed
+- EN-US logs: `verificando`/`checking`, `valid`/`with_hist`/`with_balance`/`stored`
+  and BTC CRACK statuses (`WITH BALANCE`, `with history`, `empty`, `no address`,
   `no mkey`, `not BDB`, `read only`).
 
 ## [3.1.33] — 2026-12-01
 
-### Corrigido
-- **Chaves que já estavam em monitoramento não passavam pela verificação.**
-  Só as chaves adicionadas naquele momento eram conferidas; as que já estavam no
-  arquivo ficavam apenas sendo observadas. Agora, alguns segundos após abrir, o
-  app confere o arquivo uma vez por execução
+### Fixed
+- **Keys already under monitoring skipped verification.** Only keys added in that
+  moment were checked; the ones already in the file were merely watched. The app
+  now checks the file once per run, a few seconds after startup
   (`N chave(s) monitorada(s): conferindo uma vez`).
-- **Estado local de sincronização bloqueava reenvios.** Uma marca local antiga
-  fazia o app considerar o item como já enviado, mesmo quando o servidor não
-  tinha o registro. A marca deixou de ser consultada; o servidor deduplica por
-  conta própria e responde quantos registros gravou.
-- **`AttributeError` na abertura.** Um método novo foi declarado na classe
-  errada do arquivo de interface: compilava, passava no pyflakes e derrubava o
-  app em `__init__` (`'_tkinter.tkapp' object has no attribute ...`). O método
-  foi movido para a classe que o chama, conferido por AST.
+- **Local sync state blocked resends.** A stale local mark made the app treat an
+  item as already sent even when the server had no record. The mark is no longer
+  consulted; the server deduplicates on its own and reports how many records it
+  stored.
+- **`AttributeError` on startup.** A new method was declared in the wrong class
+  of the UI file: it compiled, passed pyflakes, and crashed the app in
+  `__init__` (`'_tkinter.tkapp' object has no attribute ...`). The method was
+  moved to the class that calls it and verified through the AST.
 
-### Ferramentas
-- **Checklist, item 12 (interface abre)**: passou a ler o `stderr` do executável
-  e reprovar qualquer `Traceback`, além de reprovar processo que termina
-  sozinho. Antes ele contava janelas do sistema, então uma janela de outro
-  programa dava `ok` com o app travando na inicialização.
-- **Publicação**: `gh release create` com tag existente não substitui o arquivo
-  publicado. A release é apagada e recriada, garantindo que o binário no ar seja
-  o mesmo do checklist.
+### Tooling
+- **Checklist, item 12 (UI opens)**: now reads the executable's `stderr` and
+  fails on any `Traceback`, and also fails when the process exits by itself.
+  It used to count system windows, so a window from another program returned
+  `ok` while the app crashed during startup.
+- **Publishing**: `gh release create` on an existing tag does not replace the
+  published asset. The release is deleted and recreated, ensuring the binary in
+  the wild is the one that passed the checklist.
 
 ## [3.1.26] — 2026-12-01
 
-### Adicionado
-- **Botão VARRE** na barra do BTC WATCH: abre a varredura de faixa dentro do
-  mesmo executável (modo `--varre`), sem arquivo extra e sem exe separado.
-- Motor de varredura e tela entram no **blob cifrado** como qualquer módulo.
+### Added
+- **SCAN button** in the BTC WATCH bar: opens the range scanner inside the same
+  executable (`--varre` mode), no extra file and no separate exe.
+- Scanner engine and screen go into the **encrypted blob** like any module.
 
-### Corrigido
-- **BTC EXTRACT truncava a política**: a janela tinha 840 px e o conteúdo pedia
-  859, cortando "com histórico". Agora dimensiona pelo conteúdo (875x732).
-- **Política em rádio** no lugar do `OptionMenu` (fonte/altura próprias do Tk):
-  `Segoe UI 9`, fundo `#161b22`, texto `#c9d1d9`, rótulos em minúsculas.
-- Varredura grava `hits_varredura.txt` e `estado_varredura.json` **ao lado do
-  exe** — antes iriam para a pasta temporária do bundle e sumiam ao fechar.
+### Fixed
+- **BTC EXTRACT clipped its policy control**: the window was 840 px while the
+  content needed 859, cutting "com histórico". It now sizes to content (875x732).
+- **Policy as radio buttons** instead of the `OptionMenu` (Tk's own font/height):
+  `Segoe UI 9`, background `#161b22`, text `#c9d1d9`, lowercase labels.
+- The scanner writes `hits_varredura.txt` and `estado_varredura.json` **next to
+  the exe** — before they landed in the bundle temp folder and vanished on close.
 
-### Adicionado (verificação)
-- **Checklist visual** (`forks/verificar_visual.py`): abre cada janela e confere
-  elemento por elemento (visível, dentro da área, cor na paleta) + PNG de cada.
+### Added (verification)
+- **Visual checklist** (`forks/verificar_visual.py`): opens each window and
+  checks element by element (visible, inside the area, palette colour) + PNG.
 
 ## [3.1.25] — 2026-12-01
 
-### Corrigido
-- **BTC EXTRACT truncava a política**: a janela tinha 840 px e o conteúdo pedia
-  859, cortando o rótulo "com histórico". Agora a janela nasce com o tamanho do
-  conteúdo (875x732) e mínimo coerente.
-- **Política em rádio**: era um `OptionMenu` (fonte e altura próprias do Tk, fora
-  do padrão). Passou a três rádio no mesmo estilo do BTC WATCH — `Segoe UI 9`,
-  fundo `#161b22`, texto `#c9d1d9`, rótulos em minúsculas.
+### Fixed
+- **BTC EXTRACT was clipping the policy control**: the window was 840 px wide
+  while the content needed 859, cutting the "com histórico" label. It now sizes
+  to its content (875x732) with a matching minimum.
+- **Policy as radio buttons**: it was an `OptionMenu` (Tk's own font and height,
+  off-standard). Now three radios in the BTC WATCH style — `Segoe UI 9`,
+  background `#161b22`, text `#c9d1d9`, lowercase labels.
 
-### Adicionado
-- **Checklist visual** (`forks/verificar_visual.py`): abre cada janela de verdade
-  e confere **elemento por elemento** — visível, dentro da área, cor na paleta —
-  além de gravar PNG de cada uma. Hoje: 5 janelas, 24 ok, 0 falha.
+### Added
+- **Visual checklist** (`forks/verificar_visual.py`): opens every window for
+  real and checks **element by element** — visible, inside the area, palette
+  colour — saving a PNG of each. Today: 5 windows, 24 ok, 0 failures.
 
 ## [3.1.24] — 2026-12-01
 
-### Adicionado
-- **VERIFICAR CHAVE** no BTC EXTRACT: cola-se um WIF, hex de 64 caracteres ou
-  endereço e sai o **dossiê completo** — hex, WIF comprimido e não comprimido,
-  os três endereços (P2PKH comprimido, P2PKH não comprimido e P2SH-segwit), com
-  saldo, número de transações e data da última. Consulta pela cadeia Electrum
-  (pool rotativo, 25 req/s) e grava o dossiê em `dossie.txt` na pasta de saída.
-- Reprocessa chave de dump sem varrer nada: é a verificação pontual que faltava
-  para o caso "essa chave tem dinheiro?".
+### Added
+- **CHECK KEY** in BTC EXTRACT: paste a WIF, 64-char hex or address and get the
+  **full dossier** — hex, compressed and uncompressed WIF, all three addresses
+  (P2PKH compressed, P2PKH uncompressed and P2SH-segwit) with balance,
+  transaction count and last activity. Queries the Electrum chain (rotating
+  pool, 25 req/s) and writes the dossier to `dossie.txt` in the output folder.
+- Re-checks a dumped key without scanning anything: the spot verification that
+  was missing for "does this key hold money?".
 
 ## [3.1.23] — 2026-11-30
 
-### Corrigido
-- **Janela SOBRE refeita**: os três botões agora são idênticos (mesmo fundo,
-  mesma cor de texto, mesma largura) e em **caixa alta**. O rodapé é reservado
-  antes do conteúdo, então nada fica encostado na borda, e a janela passou a
-  dimensionar pelo próprio conteúdo.
-- **Nenhuma caixa branca do sistema** em nenhuma das três ferramentas: os
-  avisos que usavam `messagebox` (extrator e monitor) abrem no modal escuro; a
-  confirmação de troca de rede ganhou diálogo próprio no tema.
-- **Nenhum diálogo prende o app**: removido o `grab_set` dos dois diálogos que
-  ainda o usavam (conflito de arquivo e confirmação de rede).
-- Cor `#d8a32a` (fora da paleta) trocada pela cor de aviso padrão.
+### Fixed
+- **ABOUT window rebuilt**: the three buttons are now identical (same
+  background, text colour and width) and **uppercase**. The footer is reserved
+  before the content, so nothing sits against the edge, and the window now sizes
+  itself to its content.
+- **No white system boxes** in any of the three tools: notices that used
+  `messagebox` (extractor and monitor) now open in the dark modal; the network
+  switch confirmation got its own themed dialog.
+- **No dialog locks the app**: removed `grab_set` from the two dialogs still
+  using it (file conflict and network confirmation).
+- Colour `#d8a32a` (off-palette) replaced by the standard warning colour.
 
-### Adicionado
-- **Checklist de aparência** no verificador de entrega (item 13): caixa branca
-  do sistema, widget sem `bg`/`fg`, cor fora da paleta e diálogo que prende o
-  foco. Hoje: 21 ok, 0 falha.
+### Added
+- **Appearance checklist** in the delivery verifier (item 13): white system box,
+  widget without `bg`/`fg`, off-palette colour and focus-locking dialog. Today:
+  21 ok, 0 failures.
 
 ## [3.1.22] — 2026-11-30
 
-### Adicionado
-- **Janela NOTAS DA VERSÃO** na primeira abertura, com a lista simples do que
-  mudou. Ao fechar, o app grava `changelog: true` no config e não abre mais.
-- **Botão ABRIR TICKET** na janela SOBRE, levando a
-  `github.com/blackunixteam/BTC-Tool/issues/new/choose`. Rótulo e texto nos dois
-  idiomas (PT-BR / EN-US) conforme a seleção.
+### Added
+- **RELEASE NOTES window** on first launch, with a plain list of what changed. On
+  close the app writes `changelog: true` to the config and never opens it again.
+- **OPEN TICKET button** in the ABOUT window, pointing to
+  `github.com/blackunixteam/BTC-Tool/issues/new/choose`. Label and text in both
+  languages (PT-BR / EN-US) according to the selection.
 
-### Alterado
-- Filtros de admissão ajustados para o comportamento atual da verificação.
 
 ## [3.1.20] — 2026-11-30
 
-### Corrigido
-- **Chave com saldo entra sempre no BTC WATCH.** O filtro de admissão agora decide
-  apenas o histórico; qualquer chave com saldo é aceita, qualquer que seja a
-  política escolhida, e o log informa quantas entraram e o total em sats.
-- **Removida a opção “com saldo”** do teste de admissão: ela existia para filtrar
-  o que já entra sem filtro.
-- **Alinhamento do `fee`** no BTC WATCH: valor com largura fixa e alinhado à
-  direita, então `auto` e `12.5` não deslocam mais o rótulo.
-- **Menu de política do BTC EXTRACT**: a largura passou a ser medida pelo maior
-  rótulo — “com histórico” não é mais truncado.
+### Fixed
+- **A key with balance always enters BTC WATCH.** The admission filter now only
+  decides about history; any key holding balance is accepted regardless of the
+  chosen policy, and the log reports how many entered and the sats total.
+- **Removed the “com saldo” / with-balance option** from the admission test: it
+  existed to filter what already enters without a filter.
+- **`fee` alignment** in BTC WATCH: fixed-width, right-aligned value, so `auto`
+  and `12.5` no longer shift the label.
+- **BTC EXTRACT policy menu**: width is now measured from the longest label —
+  “com histórico” is no longer truncated.
 
 ## [3.1.19] — 2026-11-30
 
-### Alterado
-- Título do aviso na **mesma cor de título das demais janelas** (`#f0b72f`),
-  tanto em português quanto em inglês.
+### Changed
+- Notice title now uses the **same title colour as the other windows** (`#f0b72f`),
+  in both Portuguese and English.
 
 ## [3.1.18] — 2026-11-30
 
-### Corrigido
-- **Nenhuma caixa branca do Windows no BTC CRACK.** Os erros de validação
-  (chat ausente, pasta inexistente) e o plano B do help do Telegram usavam o
-  `messagebox` nativo, que é claro e ignora o tema. Agora todos abrem no mesmo
-  modal escuro.
-- Se o modal em si falhar, a rede de segurança também é uma janela escura com
-  barra de título no tema — não mais uma caixa branca do sistema.
+### Fixed
+- **No more white Windows boxes in BTC CRACK.** Validation errors (missing chat,
+  missing folder) and the Telegram help fallback used the native `messagebox`,
+  which is light and ignores the theme. All of them now open in the same dark
+  modal.
+- If the modal itself fails, the safety net is a dark window with a themed title
+  bar instead of a white system box.
 
 ## [3.1.17] — 2026-11-30
 
-### Corrigido
-- **Barra de título branca no aviso**: o `DwmSetWindowAttribute` era aplicado
-  antes da janela ficar visível e o Windows ignorava. Agora a janela é
-  deiconificada, o atributo é aplicado e repetido 300 ms depois; se o DWM
-  recusar, tenta de novo em 200 ms.
-- `transient()` estava **escondendo o aviso** (estado `withdrawn`): a janela é
-  reexibida no fim da montagem.
+### Fixed
+- **White title bar on the notice window**: `DwmSetWindowAttribute` was applied
+  before the window became visible and Windows ignored it. The window is now
+  deiconified, the attribute applied and repeated 300 ms later; if DWM refuses,
+  it retries after 200 ms.
+- `transient()` was **hiding the notice** (state `withdrawn`): the window is
+  reshown at the end of setup.
 
 ## [3.1.16] — 2026-11-30
 
-### Alterado
-- A janela de aviso agora **nasce com o tamanho do próprio conteúdo** — cabe os
-  passos inteiros do help e o botão FECHAR, sem barra de rolagem.
-- A rolagem só aparece quando o conteúdo passa da altura da tela (último recurso).
+### Changed
+- The notice window now **sizes itself to its content** — the whole help text and
+  the CLOSE button fit, with no scrollbar.
+- Scrolling only appears when the content is taller than the screen (last resort).
 
 ## [3.1.15] — 2026-11-30
 
-### Corrigido
-- **Janela de ajuda (?) do Telegram piscava e sumia**, e depois o BTC CRACK ficava
-  travado, só resolvendo finalizar pelo gerenciador de tarefas. Duas causas:
-  o modal era maior que a tela e a barra de botões era desenhada por último,
-  ficando fora da área visível; e o `grab_set` prendia o foco num diálogo sem
-  botão de fechar acessível.
-- O modal agora tem **área rolável** e a barra de botões é reservada no rodapé
-  antes do conteúdo, então FECHAR / CLOSE sempre aparece. `Esc` também fecha.
-- Removido o `grab_set`: o app não fica mais preso atrás do aviso.
-- Falha do modal passou a gravar o traceback no log, em vez de sumir calada.
+### Fixed
+- **The Telegram help (?) window flashed and vanished**, and BTC CRACK then hung
+  until it was killed from Task Manager. Two causes: the modal was taller than
+  the screen while the button bar was drawn last, ending up outside the visible
+  area; and `grab_set` locked focus into a dialog with no reachable close button.
+- The modal now has a **scrollable area** and the button bar is reserved at the
+  bottom before the content, so FECHAR / CLOSE is always visible. `Esc` closes it
+  too.
+- Removed `grab_set`: the app no longer gets stuck behind the notice.
+- Modal failures now write the traceback to the log instead of vanishing silently.
 
 ## [3.1.14] — 2026-11-30
 
-### Adicionado
-- **Botão QUEBRAR SENHA** no BTC CRACK. Antes a triagem identificava a carteira
-  cifrada e parava por aí; agora ela guarda o hash no formato do **hashcat modo
-  11300** e o botão envia esse hash ao hashcat com a wordlist escolhida, com
-  `--status` no log. Sem hashcat na máquina, o app mostra o comando exato.
-- Os hashes ficam em `loot\hashes_wallet.txt` e o `hashcat.pot` na mesma pasta.
+### Added
+- **CRACK PASSWORD button** in BTC CRACK. The triage used to identify an
+  encrypted wallet and stop there; it now keeps the hash in **hashcat mode 11300**
+  format and the button feeds it to hashcat with the chosen wordlist, with
+  `--status` in the log. Without hashcat installed the app prints the exact
+  command.
+- Hashes are written to `loot\hashes_wallet.txt`, with `hashcat.pot` alongside.
 
-### Corrigido
-- **Ícone da janela**: o `iconphoto` era aplicado antes da janela ser mapeada e
-  o Windows trocava pelo ícone padrão no primeiro paint. Agora é reaplicado
-  350 ms depois.
-- Checklist de entrega passou a validar a **cor do ícone do exe** (laranja do
-  logo), não apenas a existência do recurso — era o furo que deixou passar um
-  ícone errado.
+### Fixed
+- **Window icon**: `iconphoto` was applied before the window was mapped and
+  Windows replaced it with the default icon on first paint. It is now reapplied
+  350 ms later.
+- The delivery checklist now validates the **exe icon colour** (logo orange)
+  instead of only the existence of the resource — the gap that let a wrong icon
+  through.
 
 ## [3.1.13] — 2026-11-30
 
-### Alterado
-- **Sessão do Telegram mora ao lado do executável.** O app não depende mais de
-  uma pasta fixa (`D:\Tools\tg-files`): basta o arquivo `sessao.session`
-  dentro da pasta do `BTC-Watch.exe`. O campo aceita caminho absoluto, nome
-  simples (`sessao.session`) — que resolve contra a pasta do exe — ou fica
-  vazio para usar o padrão da pasta do executável.
-- **Arquivo `.env` também é lido da pasta do executável** para preencher API ID
-  e API HASH automaticamente.
-- Texto de ajuda (botão **?**) atualizado: explica que a sessão é a prova de
-  login, que deve ser copiada para a pasta do exe e que o campo aceita caminho
-  absoluto ou só o nome do arquivo.
+### Changed
+- **The Telegram session now lives next to the executable.** The app no longer
+  depends on a fixed folder (`D:\Tools\tg-files`): the `sessao.session` file
+  inside the `BTC-Watch.exe` folder is enough. The field accepts an absolute
+  path, a bare file name (resolved against the exe folder) or stays empty to use
+  that default.
+- **The `.env` file is also read from the executable folder** to prefill API ID
+  and API HASH.
+- The help text (**?** button) now explains that the session proves the login,
+  that it must be copied next to the exe and that the field accepts an absolute
+  path or just the file name.
 
-### Corrigido
-- Caminho relativo digitado no campo era resolvido contra a **pasta de
-  trabalho**, que muda conforme o atalho usado para abrir o programa. Agora
-  resolve sempre contra a pasta do executável.
+### Fixed
+- A relative path typed in the field was resolved against the **working
+  directory**, which changes depending on the shortcut used to launch the app.
+  It now always resolves against the executable folder.
 
 ## [3.1.12] — 2026-11-30
 
-### Alterado
-- **Telegram mais simples**: o campo de tópico ficou recolhido atrás do link
-  **+ fórum** — canal comum baixa tudo sem preencher nada além do chat. Antes,
-  quem digitava o nome da aba “Files” ali recebia erro e não baixava nada.
-- **Campo EXT** ao lado do destino: `dat` por padrão (só o que a triagem usa),
-  aceita lista (`dat,txt`) e vazio baixa tudo. Reduz um canal de 51 arquivos /
-  6,43 GB para 2 arquivos quando o interesse é `.dat`.
-- API ID e API HASH vêm **preenchidos do `.env` do tg-files** quando o config
-  está vazio; a sessão é apontada automaticamente para `sessao.session`.
-- Botão **?** ao lado das credenciais explica passo a passo onde pegar
-  `api_id`/`api_hash` (my.telegram.org) e o que é o arquivo de sessão.
+### Changed
+- **Simpler Telegram**: the topic field is now collapsed behind the **+ fórum**
+  link — a regular channel downloads everything with only the chat filled in.
+  Previously, typing the "Files" tab name there produced an error and nothing
+  was downloaded.
+- **EXT field** next to the destination: `dat` by default (only what the triage
+  uses), accepts a list (`dat,txt`) and empty means everything. It turns a
+  channel with 51 files / 6.43 GB into 2 files when only `.dat` matters.
+- API ID and API HASH are **prefilled from the tg-files `.env`** when the config
+  is empty; the session points to `sessao.session` automatically.
+- A **?** button next to the credentials explains, step by step, where to get
+  `api_id`/`api_hash` (my.telegram.org) and what the session file is.
 
-### Corrigido
-- **Duas execuções ao mesmo tempo** travavam a sessão (`database is locked`) e a
-  janela não dizia nada. Agora a segunda é recusada com aviso claro.
-- Erros do Telegram traduzidos: `ChannelPrivateError` e `FloodWait` viram
-  “o Telegram recusou a busca agora, aguarde 1 a 2 minutos”.
-- **Modal de aviso dentro do app** retornava sem esperar ser fechado
-  (faltava `wait_window`), então a janela de ajuda sumia por trás.
+### Fixed
+- **Two simultaneous runs** locked the session (`database is locked`) with no
+  message. The second run is now refused with a clear warning.
+- Telegram errors translated: `ChannelPrivateError` and `FloodWait` become
+  "Telegram refused the search right now, wait 1–2 minutes".
+- **In-app notice modal** returned without waiting to be closed (missing
+  `wait_window`), so the help window vanished behind the main one.
 
 ## [3.1.11] — 2026-11-29
 
-### Alterado
-- A janela de renovação ficou separada por idioma: um bloco **como renovar
-  (português)** e outro **how to renew (english)**, cada um com seus passos —
-  antes o texto misturava os dois na mesma linha.
-- A caixa do aviso mostra o que aconteceu e quando: *"sua licença venceu em
-  dd-mm-aaaa / seu acesso foi bloqueado"*.
-- A chave aparece inteira no aviso, junto do vencimento em `dd-mm-aaaa`.
+### Changed
+- The renewal window is now split by language: one **como renovar (português)**
+  block and one **how to renew (english)** block, each with its own steps —
+  previously both languages were mixed in the same line.
+- The notice box states what happened and when: *"your license expired on
+  dd-mm-yyyy / your access has been blocked"*.
+- The full key is shown in the notice, together with the expiry date.
 
-### Adicionado
-- O botão **RENOVAR NO TELEGRAM** leva a chave no link
-  (`t.me/...?start=CHAVE`): o bot vincula a licença ao Telegram do cliente e já
-  abre o menu com ela selecionada — sem digitar nada.
-- Botão **COPIAR CHAVE / COPY KEY** para quem usa o Telegram Web.
-- Orientação no próprio aviso: no Telegram Web, enviar `/start` com a chave.
+### Added
+- The **RENEW ON TELEGRAM** button carries the key in the link
+  (`t.me/...?start=KEY`): the bot links the license to the customer's Telegram
+  and opens the menu with it already selected — no typing needed.
+- **COPIAR CHAVE / COPY KEY** button for Telegram Web users.
+- Instructions in the notice itself: on Telegram Web, send `/start` with the key.
 
 ## [3.1.10] — 2026-11-29
 
-### Corrigido
-- **A versão enviada ao servidor vinha do `config.json`.** Sem esse arquivo o app
-  se declarava `1.0.0`, o servidor o tratava como cliente antigo e respondia com
-  texto puro em vez do modal — resultado: aviso sem estilo, sem ícone e, em
-  alguns casos, processo sem janela. Agora a versão vem da constante do próprio
-  executável.
-- **Avisos em janela única**: versão desatualizada, licença vencida, revogada,
-  chave inválida e limite de máquinas usam o mesmo modal escuro, com o ícone do
-  aplicativo e a chave mascarada.
-- **A janela mede o próprio conteúdo**, em vez de altura fixa — a lista de
-  planos aparecia cortada.
-- Fechamento correto do processo depois do aviso.
+### Fixed
+- **The version sent to the server came from `config.json`.** Without that file
+  the app reported `1.0.0`, the server treated it as an old client and replied
+  with plain text instead of the modal — resulting in an unstyled notice, no
+  icon and, in some cases, a running process with no window. The version now
+  comes from the executable's own constant.
+- **All notices share one window**: outdated version, expired, revoked, invalid
+  key and machine limit use the same dark modal, with the app icon and the
+  masked key.
+- **The window measures its own content** instead of a fixed height — the plan
+  list used to be cut off.
+- The process now exits properly after the notice.
 
-### Adicionado
-- **Janela de renovação** com passo a passo, tabela de planos
-  (7 / 30 / 365 dias e vitalício) e botão **RENOVAR NO TELEGRAM** que abre o
-  bot de vendas.
+### Added
+- **Renewal window** with step-by-step instructions, a plan table
+  (7 / 30 / 365 days and lifetime) and a **RENEW ON TELEGRAM** button that opens
+  the sales bot.
 
 ## [3.1.5] — 2026-11-29
 
-### Adicionado
-- Aviso de **versão desatualizada** em **janela modal bilíngue**, com a versão
-  instalada, a versão mínima exigida e botão que abre a página de download.
-- Clientes anteriores a esta versão recebem a mesma mensagem como texto na
-  validação, então o aviso aparece legível mesmo sem o modal.
-- **Menu de idioma** (`PT-BR` / `EN-US`) na tela principal. A escolha é gravada no
-  perfil da rede ativa e vale para BTC WATCH, BTC EXTRACT e BTC CRACK, que passam
-  a abrir já traduzidos.
-- **Seletor de rede** `REDE: MAINNET` / `REDE: TESTNET`. Cada rede tem arquivo de
-  configuração próprio (`config_mainnet.json`, `config_testnet.json`) e arquivos de
-  chaves separados; trocar de rede não mistura nem perde destino configurado.
-- **Troca do endereço de destino pelo app**, com validação da rede ativa: endereço
-  malformado ou de outra rede é recusado antes de salvar.
-- **Verificação de rede da chave na importação**: WIF de testnet é recusado em
-  mainnet e WIF de mainnet é recusado em testnet, com o motivo no relatório.
-- **Teste de admissão "sem filtro — chave limpa"**: aceita chave válida sem
-  consultar histórico nem saldo.
-- **Diagnóstico de carteira** no BTC CRACK (botão DIAGNOSTICAR) e no BTC EXTRACT:
-  classifica `wallet.dat` em real, suspeita ou falsa, comparando pubkey e privkey
-  registro por registro e contando válidos e inválidos.
-- **Status de conexão coerente**: sem chave carregada o indicador fica neutro, em
-  vez de exibir erro.
+### Added
+- **Outdated version** warning in a **bilingual modal window**, showing the
+  installed version, the required minimum and a button that opens the download
+  page.
+- Clients older than this version receive the same message as text during
+  validation, so the warning is readable even without the modal.
+- **Language menu** (`PT-BR` / `EN-US`) on the main screen. The choice is stored in
+  the active network profile and applies to BTC WATCH, BTC EXTRACT and BTC CRACK,
+  which now open already translated.
+- **Network selector** `NETWORK: MAINNET` / `NETWORK: TESTNET`. Each network has its
+  own configuration file (`config_mainnet.json`, `config_testnet.json`) and separate
+  key files; switching networks neither mixes them nor loses the configured
+  destination.
+- **Destination address change inside the app**, validated against the active
+  network: a malformed address or one from another network is refused before saving.
+- **Key network check on import**: a testnet WIF is refused on mainnet and a mainnet
+  WIF is refused on testnet, with the reason in the report.
+- **Admission test "no filter — clean key"**: accepts a valid key without querying
+  history or balance.
+- **Wallet diagnostics** in BTC CRACK (DIAGNOSE button) and BTC EXTRACT: classifies a
+  `wallet.dat` as real, suspicious or fake by comparing pubkey and privkey record by
+  record and counting valid and invalid entries.
+- **Consistent connection status**: with no key loaded the indicator stays neutral
+  instead of showing an error.
 
-### Corrigido
-- Contadores, legendas de admissão, colunas e botões do extrator e do crack
-  permaneciam em português no modo inglês; acentos escapados escapavam da tradução.
-- Extrator e crack não encontravam a configuração ao rodar como executável e
-  ficavam sempre em português.
-- Janela de fechar e janela SOBRE não eram traduzidas.
-- Rótulo de fase ficava preso em "zero chaves" depois de carregar chaves.
-- Chaves aceitas eram gravadas no arquivo da rede errada quando a rede ativa era
-  testnet, deixando o contador em zero.
-- Busca de servidores mainnet era disparada em modo testnet.
+### Fixed
+- Counters, admission legends, extractor and crack columns and buttons remained in
+  Portuguese in English mode; escaped accents bypassed translation.
+- Extractor and crack could not find the configuration when running as an executable
+  and stayed in Portuguese.
+- Close window and ABOUT window were not translated.
+- Phase label stayed stuck at "zero keys" after loading keys.
+- Accepted keys were written to the wrong network file when the active network was
+  testnet, leaving the counter at zero.
+- Mainnet server discovery was triggered in testnet mode.
 
-### Mudado
-- Todos os rótulos de admissão passaram a minúsculas nos dois idiomas.
-- Fonte do contador de atividade unificada; largura do seletor de exportação
-  aumentada para não truncar "com histórico".
+### Changed
+- All admission labels lowercased in both languages.
+- Activity counter font unified; export selector width increased so "with history"
+  is not truncated.
 
 ## [2.4.3] — 2026-11-29
 
-### Adicionado
-- **Aba SOBRE** com versão, situação da licença e endereço de doação (botão copiar).
-- **Pergunta ao fechar**: a janela oferece `MINIMIZAR` (o monitoramento continua na
-  bandeja) ou `FECHAR` (o monitoramento para). O aviso em vermelho aparece apenas
-  quando há chave carregada.
-- **Recarga imediata de chaves** ao adicionar, sem esperar ciclo de verificação.
-- **Contador de fase vivo**, atualizado a cada segundo.
-- **Painel de licenças** com identificação da máquina por licença e edição das
-  ferramentas liberadas.
+### Added
+- **ABOUT tab** with version, license status and donation address (copy button).
+- **Close prompt**: `MINIMIZE` (monitoring continues in the tray) or `CLOSE`
+  (monitoring stops). The red warning appears only when a key is loaded.
+- **Immediate key reload** when adding keys, without waiting for a check cycle.
+- **Live phase counter**, refreshed every second.
+- **License panel** with machine identification per license and editing of the
+  released tools.
 
-### Corrigido
-- Janela **+ CARREGAR CHAVES** abria com barra de título clara.
-- Checkbox **com histórico** do extrator ficava truncado na linha do seletor.
-- Chaves adicionadas não apareciam imediatamente na lista de endereços monitorados.
+### Fixed
+- **+ LOAD KEYS** window opened with a light title bar.
+- **with history** checkbox in the extractor was truncated on the selector line.
+- Added keys did not show up immediately in the monitored address list.
 
-### Mudado
-- Versão removida do título das janelas; a informação passou para a aba SOBRE.
+### Changed
+- Version removed from window titles; the information moved to the ABOUT tab.
 
 ## [2.0.0] — 2026-11-29
 
-### Mudado
-- **Um executável, três modos**: BTC WATCH (padrão), BTC EXTRACT e BTC CRACK,
-  pelos botões da tela principal ou pelos parâmetros `--extract` e `--crack`.
-- Licenciamento **independente por ferramenta**: cada modo valida sua própria
-  liberação no servidor.
-- Validação de licença no início, nas ações e por verificação periódica;
-  revogação encerra o aplicativo aberto.
+### Changed
+- **One executable, three modes**: BTC WATCH (default), BTC EXTRACT and BTC CRACK,
+  through the main screen buttons or the `--extract` and `--crack` parameters.
+- **Independent licensing per tool**: each mode validates its own release on the
+  server.
+- License validation at startup, on actions and periodically; revocation closes the
+  open application.
