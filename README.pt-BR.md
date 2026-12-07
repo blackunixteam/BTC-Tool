@@ -1,4 +1,4 @@
-# BTC TOOLS 3.2.76
+# BTC TOOLS 3.2.77
 
 ```
 BTC-Watch.exe  ·  Windows 10/11 x64  ·  sem instalação  ·  sem dependências
@@ -38,7 +38,7 @@ Um aplicativo desktop que reúne quatro ferramentas em um só binário:
 
 ---
 
-## O que mudou na 3.2.76
+## O que mudou na 3.2.77
 
 | antes | agora |
 |---|---|
