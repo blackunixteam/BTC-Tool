@@ -2,6 +2,18 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Versioning.
 
+## [3.2.72] — 2026-12-07
+
+### Fixed
+- **Dialog windows size to their content** — action buttons are no longer pushed outside
+  the frame on long messages.
+- **Window titles**: every window carries its own title; the notes window shows
+  `WHAT'S NEW x.y.z` instead of a generic caption.
+- **Crack: column filter** window fits its buttons (320x470).
+- **Extractor: results table** follows the dark theme (the native theme painted the
+  field white).
+- **Extractor counters** keep accumulating when the scan moves to the next file.
+
 ## [3.2.69] — 2026-12-07
 
 ### Fixed
