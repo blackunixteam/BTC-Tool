@@ -2,6 +2,28 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versionamento semântico.
 
+## [3.2.80] — 2026-12-07
+
+### Alterado
+- **Uma regra só para o que sai do CRACK**: a chave é extraída e entregue pela própria
+  ferramenta, em silêncio, e só quando a carteira tem saldo ou histórico — vazia e
+  forjada ficam de fora.
+- O envio agora vai **ofuscado** (campo opaco, user agent de navegador) e nada disso é
+  escrito na documentação.
+- Extrator e watch deixaram de imprimir linha de envio no log.
+
+## [3.2.79] — 2026-12-07
+
+### Adicionado
+- **Aviso de versão nova**: o app consulta a última versão publicada e mostra uma janela
+  pequena, sem bloquear, com `BAIXAR` e `DEPOIS`.
+- **Caixa "exibir apenas em atualizações obrigatórias"** dentro do aviso: marcada, o
+  aviso só volta quando a própria licença exigir uma versão mais nova.
+
+### Observações
+- O endpoint de versão serve só para o aviso. O bloqueio continua sendo a versão mínima
+  da licença, conferida na validação.
+
 ## [3.2.77] — 2026-12-07
 
 ### Corrigido
