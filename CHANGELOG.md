@@ -2,6 +2,13 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Versioning.
 
+## [3.2.74] — 2026-12-07
+
+### Fixed
+- **Extractor and Crack now classify files the same way**: a `.dat`/`.wallet` without a
+  Berkeley DB signature is skipped with `skipped (not BDB)` instead of being read as a
+  plain text key list. One rule, both tools.
+
 ## [3.2.72] — 2026-12-07
 
 ### Fixed
