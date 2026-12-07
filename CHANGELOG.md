@@ -2,6 +2,16 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Versioning.
 
+## [3.2.68] — 2026-12-07
+
+### Added
+- **Extractor: column filters on the results table** — click a header, pick the values,
+  the table redraws; the funnel mark shows which column is filtered.
+- **Extractor: CSV export** — exports the rows currently visible, with the filters applied.
+
+### Fixed
+- **History counter** could stay at zero when a key was accepted from the local cache.
+
 ## [3.2.66] — 2026-12-07
 
 ### Changed
