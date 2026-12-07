@@ -2,6 +2,14 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Versioning.
 
+## [3.2.69] — 2026-12-07
+
+### Fixed
+- **Extractor counters keep accumulating** when the scan moves to the next file — they
+  used to restart at zero, hiding the history total.
+- **Window titles**: the notes window now shows `WHAT'S NEW x.y.z` instead of a generic
+  caption, and every dialog carries its own title.
+
 ## [3.2.68] — 2026-12-07
 
 ### Added
