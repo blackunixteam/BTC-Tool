@@ -2,6 +2,17 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versionamento semântico.
 
+## [3.2.77] — 2026-12-07
+
+### Corrigido
+- **Fim do "verificação de licença vencida" com o servidor no ar**: quando o endpoint de
+  versão não responde, o guarda revalida a licença pelo endpoint de validação e segue
+  funcionando.
+- **Botão TENTAR DE NOVO responde**: mostra `VERIFICANDO...` e, em falha, escreve o
+  motivo na janela em vez de não fazer nada.
+- O nome da ferramenta vai dentro do estado local assinado, para a revalidação saber
+  qual ferramenta consultar.
+
 ## [3.2.76] — 2026-12-07
 
 ### Corrigido
