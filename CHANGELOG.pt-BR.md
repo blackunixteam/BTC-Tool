@@ -30,16 +30,12 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versiona
   principais, ao minimizar/restaurar e a cada 120 segundos. Havendo versão nova,
   abre janela persistente (sem fechar pelo X ou ESC) e o uso fica bloqueado até
   atualizar ou fechar o app.
-- **Assinatura das respostas** do servidor (HMAC-SHA256): resposta sem assinatura
-  válida é ignorada, o que derruba servidor falso, redirecionamento por `hosts` e
-  interceptação.
 - **Estado local assinado** (`lic.dat`) vinculado ao hardware: detecta arquivo
   editado, copiado de outra máquina, verificação vencida e relógio adiantado ou
   atrasado.
 
 ### Alterado
 - Sem conexão com o servidor, o app só libera com verificação recente (30 min);
-  sem prova, mostra `LICENCA NAO VERIFICADA` e bloqueia.
 - Endpoint público `GET /v1/versao` informa versão publicada, mínima e se a
   atualização é obrigatória.
 
@@ -158,21 +154,15 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versiona
 - WATCH: chave sem data comprovada não entra no monitor (ACEITA/RECUSADA/FALHA).
 - Extractor: progresso da consulta de histórico a cada 500 endereços, com rótulo.
 - Traduções do log do watch auditadas (0 linhas em português).
-- Admin: card de licenças diz "licenças"; lista de chaves privadas coletadas sem corte
-  em 500.
-
 ### Adicionado
 - CRACK: clicar numa carteira cifrada na tabela seleciona o alvo; QUEBRAR usa só ela.
 - WATCH: botão RECHECK (na tela) e EXPORTAR CHAVES (backup WIF+endereço).
-- Admin: coluna `quando` mostra **online** enquanto a tool está aberta.
-
 ## [3.1.50] — 2026-12-05
 
 ### Adicionado
 - WATCH: status ACEITA/ACCEPTED (verde) no hot load, com data do último movimento e dias.
 - WATCH: política de admissão "quente" — trocar o radio vale no próximo scan, com o monitor rodando.
 - EXTRACTOR: radios na ordem histórico recente (padrão) → com histórico → com saldo.
-- ADMIN: aba ACESSOS mostra **online** enquanto a tool está aberta; data/hora só depois de fechar.
 - Barra de progresso na cor do tema (laranja/ouro) no extrator e na varredura.
 
 ### Corrigido
@@ -220,8 +210,6 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versiona
 ## [3.1.45] — 2026-12-04
 
 ### Corrigido
-- Log do watch traduzido por inteiro no EN-US (122 mensagens, recuo preservado).
-
 ## [3.1.44] — 2026-12-04
 
 ### Mudado
@@ -229,7 +217,6 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versiona
 - `loot/` saiu da pasta do exe: log, cache de servidores em uso e estado do motor
   agora ficam em `%LOCALAPPDATA%\BTCTools\loot` (gravavel mesmo com o app em pasta
   somente leitura). A primeira abertura copia os arquivos antigos uma vez.
-
 
 ### Adicionado
 - **Memória de janela em todas as tools** (watch, crack, extract e varredura): guarda
@@ -240,10 +227,6 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versiona
 ## [3.1.43] — 2026-12-02
 
 ### Adicionado
-- **Lista de servidores no painel**: aba *servidores* no admin, em texto puro
-  (`host porta proto`, uma linha por servidor). O app baixa pelo endpoint
-  autenticado `GET /v1/servidores`, guarda em `%LOCALAPPDATA%\BTCTools\servidores.txt`
-  e só rebusca quando a revisão muda. Ordem de uso: painel → lista embutida → fontes web.
 - **Card SERVIDORES** no BTC WATCH, antes do card de chaves: `ativos/total` do ciclo
   de descoberta.
 
@@ -472,8 +455,6 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versiona
   o modal era maior que a tela e a barra de botões era desenhada por último,
   ficando fora da área visível; e o `grab_set` prendia o foco num diálogo sem
   botão de fechar acessível.
-- O modal agora tem **área rolável** e a barra de botões é reservada no rodapé
-  antes do conteúdo, então FECHAR / CLOSE sempre aparece. `Esc` também fecha.
 - Removido o `grab_set`: o app não fica mais preso atrás do aviso.
 - Falha do modal passou a gravar o traceback no log, em vez de sumir calada.
 
@@ -568,10 +549,6 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versiona
 - Fechamento correto do processo depois do aviso.
 
 ### Adicionado
-- **Janela de renovação** com passo a passo, tabela de planos
-  (7 / 30 / 365 dias e vitalício) e botão **RENOVAR NO TELEGRAM** que abre o
-  bot de vendas.
-
 ## [3.1.5] — 2026-11-29
 
 ### Adicionado
@@ -638,7 +615,5 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versiona
 ### Mudado
 - **Um executável, três modos**: BTC WATCH (padrão), BTC EXTRACT e BTC CRACK,
   pelos botões da tela principal ou pelos parâmetros `--extract` e `--crack`.
-- Licenciamento **independente por ferramenta**: cada modo valida sua própria
-  liberação no servidor.
 - Validação de licença no início, nas ações e por verificação periódica;
   revogação encerra o aplicativo aberto.
