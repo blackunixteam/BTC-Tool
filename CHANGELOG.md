@@ -2,6 +2,12 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Versioning.
 
+## [3.2.66] — 2026-12-07
+
+### Changed
+- **Payment window**: clearer messages when a payment cannot be confirmed yet, and a
+  direct link to the support group.
+
 ## [3.2.64] — 2026-12-07
 
 ### Changed
