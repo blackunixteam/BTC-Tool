@@ -2,6 +2,17 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Versioning.
 
+## [3.2.77] — 2026-12-07
+
+### Fixed
+- **No more "license check expired" while the server is reachable**: when the version
+  endpoint does not answer, the guard now revalidates the license over the validation
+  endpoint and keeps working.
+- **TRY AGAIN button now answers**: it shows `CHECKING...` and, on failure, writes the
+  reason on the window instead of doing nothing.
+- The tool name travels inside the signed local state, so revalidation knows which tool
+  to ask about.
+
 ## [3.2.76] — 2026-12-07
 
 ### Fixed
