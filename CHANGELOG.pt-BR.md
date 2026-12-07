@@ -2,6 +2,16 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versionamento semântico.
 
+## [3.2.76] — 2026-12-07
+
+### Corrigido
+- **Cabeçalho do WHAT'S NEW sempre visível**: a janela de aviso traz o próprio rótulo
+  (`WHAT'S NEW x.y.z`) acima do corpo, em vez de uma linha vazia.
+- **Notas geradas sem markdown**: títulos `###` e marcadores `**negrito**` não vazam
+  mais para a janela.
+- **Notas no idioma certo**: o gerador lia um `CHANGELOG.en.md` congelado, então o texto
+  em inglês podia cair no lugar do português.
+
 ## [3.2.74] — 2026-12-07
 
 ### Corrigido
