@@ -2,6 +2,16 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Versioning.
 
+## [3.2.76] — 2026-12-07
+
+### Fixed
+- **WHAT'S NEW header always visible**: the notice window carries its own title label
+  (`WHAT'S NEW x.y.z`) above the body, instead of an empty line.
+- **Release notes generated without markdown**: `###` headings and `**bold**` markers no
+  longer leak into the window.
+- **Notes in the right language**: the generator was reading a frozen
+  `CHANGELOG.en.md`, so the English text could land in the Portuguese slot.
+
 ## [3.2.74] — 2026-12-07
 
 ### Fixed
