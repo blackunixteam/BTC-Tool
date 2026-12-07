@@ -2,6 +2,19 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versionamento semântico.
 
+## [3.2.72] — 2026-12-07
+
+### Corrigido
+- **Janelas de diálogo dimensionam pelo conteúdo** — os botões de ação não ficam mais
+  fora da moldura em mensagens longas.
+- **Títulos**: cada janela tem o seu; a de notas mostra `WHAT'S NEW x.y.z` em vez de um
+  título genérico.
+- **Crack: filtro de coluna** cabe os botões (320x470).
+- **Extrator: tabela de resultados** segue o tema escuro (o tema nativo pintava o campo
+  de branco).
+- **Contadores do extrator** seguem acumulando quando a varredura passa para o próximo
+  arquivo.
+
 ## [3.2.69] — 2026-12-07
 
 ### Corrigido
