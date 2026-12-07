@@ -1,6 +1,4 @@
-# BTC TOOLS 3.2.60
-
-**Bitcoin key monitor, extractor and triage — in a single licensed executable.**
+# BTC TOOLS 3.2.63
 
 ```
 BTC-Watch.exe  ·  Windows 10/11 x64  ·  no installation  ·  no dependencies
@@ -27,9 +25,6 @@ Valid for BTC WATCH, BTC EXTRACT, BTC CRACK and BTC SCAN. Each code works on **1
 | 09 | `XVZJ-F2SR-ZUBY-GM9S` | 2027-01-04 |
 | 10 | `KZS3-JYDH-UGJ4-S9FW` | 2027-01-04 |
 
-Paste the code on the tool's license screen. The key locks to the first machine that activates it.
-
-
 ## What it is
 
 A desktop application bundling four tools into a single binary:
@@ -43,7 +38,7 @@ A desktop application bundling four tools into a single binary:
 
 ---
 
-## New in 3.2.0
+## New in 3.2.63
 
 | before | now |
 |---|---|
@@ -75,17 +70,6 @@ Download `BTC-Watch.exe`, place it in a folder of your own (e.g. `C:\\BTC\\`) an
 
 > Windows may show "Windows protected your PC" because the executable has no commercial certificate — click **More info** → **Run anyway**. The SHA-256 is published with the release for verification.
 
-### 2. Activate the license
-
-Paste the key you received, in the format:
-
-```
-XXXX-XXXX-XXXX-XXXX
-```
-
-The license is bound to your computer and is **single**: the same key opens every tool
-(`btc-watch`, `btc-crack`, `btc-extract`, `btc-scan` and `btc-scrapper`).
-
 ### 3. Files it creates
 
 ```
@@ -116,7 +100,6 @@ ACTIVITY                                0 found / 0 sent
 | button | function |
 |---|---|
 | **PAUSE / RESUME** | stops monitoring temporarily (keeps loaded addresses) |
-| **RELOAD** | re-reads the key file and revalidates the license |
 | **LOOT** | opens `%LOCALAPPDATA%\BTCTools\loot` with the sweep history |
 | **DISCOVER** | tests and ranks available Electrum servers |
 | **EN-US ▾** | language menu: `PT-BR` or `EN-US` |
@@ -126,7 +109,6 @@ ACTIVITY                                0 found / 0 sent
 | **CRACK** | opens BTC CRACK |
 | **VARRE** | opens the range scan |
 | **SCRAPPER** | opens BTC SCRAPPER (Telegram channel file download) |
-| **ABOUT** | version, license and donation address |
 
 ### Key status
 
@@ -268,7 +250,6 @@ Click **change** next to the address to see the full address and replace it. Val
 
 - The sweep history records address, value and txid — never key material.
 - Communication with the Bitcoin network uses the same public identifiers any wallet queries for a balance.
-- License validation sends the license key, the machine identifier and the application version.
 - There is no tracking of browsing, system history or personal files.
 
 ---
@@ -289,29 +270,19 @@ Always compare the SHA-256 published in `SHA256SUMS`.
 
 **My antivirus flagged the file.** Compare the SHA-256 with the published one; if it matches, it is our binary and the heuristic is the one described above.
 
-**Can I use it on another machine?** Each license covers a limited number of machines; switching consumes an activation.
-
-**Does it work offline?** Monitoring depends on Electrum servers; the license is also validated online.
-
 **My key was rejected.** The reason is in `chaves_filtradas.txt` — the most common are WIF from another network and invalid hex.
-
-**Does it send my files to any server?** No. It queries the Bitcoin network and validates the license.
 
 ---
 
-## Version
+## Community
 
-| | |
-|---|---|
-| version | **3.2.0** |
-| platform | Windows 10/11 x64 |
-| usage license | commercial, per machine |
+Telegram group — support, release notes and activation help:
+
+https://t.me/+TTasGPDjS4FhZDMx
 
 ---
 
 ## Support and donation
-
-Questions, activation problems or license resend: reply on the channel where you received the key.
 
 ```
 bc1qv65v7vvh7yef2ku7fnt04y0v6ektuk4rqtn2qf
@@ -319,4 +290,3 @@ bc1qv65v7vvh7yef2ku7fnt04y0v6ektuk4rqtn2qf
 
 ---
 
-*BTC Tools · licensed personal and commercial use · unauthorized redistribution prohibited.*
