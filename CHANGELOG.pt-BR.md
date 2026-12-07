@@ -2,6 +2,30 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versionamento semântico.
 
+## [3.2.63] — 2026-12-07
+
+### Adicionado
+- **Pagamento por cartão (Stripe)**: quatro planos — 7 dias, 30 dias, 1 ano e vitalício.
+- **Filtro da coluna BTC por condição**: `>`, `>=`, `=`, `<=`, `<` e faixa.
+- **Seletor de idioma na primeira execução**, inglês (en-US) pré-selecionado.
+
+### Corrigido
+- **Ação de confirmação centralizada abaixo dos botões de plano** (quebrava a grade
+  de duas colunas) e sem preços nos botões.
+- **Janela de notas cabe na tela**: o teto de altura acompanha o monitor.
+- **Janela do crack saía branca**: o tema nativo do Windows ignora a cor do campo;
+  passou para o tema `clam` com estilo próprio. Idem barras de rolagem, campos
+  somente leitura e check buttons.
+- **PARAR não fazia nada no CHECK**: agora encerra as conexões em uso e para o trabalho;
+  no extractor o PARAR fecha os pools e devolve a interface.
+- **Botão PARAR desabilitado durante o CHECK**: um widget duplicado mantinha o visível
+  desabilitado.
+- **Véu de janela desabilitada**: um bloqueio usava `attributes("-disabled")`, que deixa
+  a janela pálida no Windows.
+- **Janela de resumo travava a ferramenta**: a passagem de agrupamento rodava na thread
+  da interface.
+- **wallet.dat lido sem `bitcoin-wallet.exe`**: leitor nativo do Berkeley DB.
+
 ## [3.2.35] — 2026-12-06
 
 ### Corrigido
