@@ -3,6 +3,15 @@
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Versioning.
 
 
+## [3.2.83] — 2026-12-07
+
+### Fixed
+- **ADD KEYS window** opens complete: the admission test, the days field and the
+  `VERIFY AND ADD` button were missing because of a crash during construction.
+- The window sizes to its content and is centred, instead of a fixed geometry.
+- The window is now covered by the delivery checklist (title, size, theme, dark title
+  bar and main button).
+
 ## [3.2.81] — 2026-12-07
 
 ### Added
