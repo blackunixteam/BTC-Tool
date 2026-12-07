@@ -2,6 +2,14 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versionamento semântico.
 
+## [3.2.64] — 2026-12-07
+
+### Alterado
+- **Triagem no extrator antes de extrair**: a carteira é pulada quando é marcada como
+  falsa, quando várias carteiras compartilham as mesmas chaves públicas (mesmo molde)
+  ou quando não tem histórico nem saldo — não se perde tempo verificando chave que não
+  pode pagar.
+
 ## [3.2.63] — 2026-12-07
 
 ### Adicionado
