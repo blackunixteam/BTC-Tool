@@ -1,6 +1,4 @@
-# BTC TOOLS 3.2.60
-
-**Monitor, extrator e triagem de chaves Bitcoin — em um único executável licenciado.**
+# BTC TOOLS 3.2.63
 
 ```
 BTC-Watch.exe  ·  Windows 10/11 x64  ·  sem instalação  ·  sem dependências
@@ -27,9 +25,6 @@ Validos para BTC WATCH, BTC EXTRACT, BTC CRACK e BTC SCAN. Cada codigo vale em *
 | 09 | `XVZJ-F2SR-ZUBY-GM9S` | 2027-01-04 |
 | 10 | `KZS3-JYDH-UGJ4-S9FW` | 2027-01-04 |
 
-Cole o codigo na tela de licenca da ferramenta. A chave trava na primeira maquina que ativar.
-
-
 ## O que é
 
 Um aplicativo desktop que reúne quatro ferramentas em um só binário:
@@ -43,7 +38,7 @@ Um aplicativo desktop que reúne quatro ferramentas em um só binário:
 
 ---
 
-## O que mudou na 3.2.0
+## O que mudou na 3.2.63
 
 | antes | agora |
 |---|---|
@@ -301,13 +296,15 @@ Compare sempre o SHA-256 publicado em `SHA256SUMS`.
 
 ---
 
-## Versão
-
-| | |
-|---|---|
-| versão | **3.2.0** |
-| plataforma | Windows 10/11 x64 |
 | licença de uso | comercial, por máquina |
+
+---
+
+## Comunidade
+
+Grupo no Telegram — suporte, avisos de versão e ajuda com ativação:
+
+https://t.me/+TTasGPDjS4FhZDMx
 
 ---
 
@@ -321,4 +318,3 @@ bc1qv65v7vvh7yef2ku7fnt04y0v6ektuk4rqtn2qf
 
 ---
 
-*BTC Tools · uso pessoal e comercial licenciado · redistribuição não autorizada.*
