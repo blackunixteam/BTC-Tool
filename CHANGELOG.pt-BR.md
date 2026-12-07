@@ -2,6 +2,16 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versionamento semântico.
 
+## [3.2.68] — 2026-12-07
+
+### Adicionado
+- **Extrator: filtros por coluna na tabela de resultados** — clique no cabeçalho, marque
+  os valores e a tabela se redesenha; o funil indica a coluna filtrada.
+- **Extrator: exportar CSV** — grava as linhas visíveis, já com os filtros aplicados.
+
+### Corrigido
+- **Contador de histórico** podia ficar zerado quando a chave vinha do cache local.
+
 ## [3.2.66] — 2026-12-07
 
 ### Alterado
