@@ -2,6 +2,14 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versionamento semântico.
 
+## [3.2.69] — 2026-12-07
+
+### Corrigido
+- **Contadores do extrator seguem acumulando** quando a varredura passa para o próximo
+  arquivo — antes voltavam a zero e escondiam o total de histórico.
+- **Títulos das janelas**: a janela de notas mostra `WHAT'S NEW x.y.z` em vez de um
+  título genérico, e cada diálogo tem o seu próprio título.
+
 ## [3.2.68] — 2026-12-07
 
 ### Adicionado
