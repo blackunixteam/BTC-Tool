@@ -3,6 +3,14 @@
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Versioning.
 
 
+## [3.2.81] — 2026-12-07
+
+### Added
+- **Notice when a new version is published**, with `DOWNLOAD` and `LATER` — the app keeps
+  working while it is open.
+- **"Show only for mandatory updates" option** inside the notice: once ticked, it comes
+  back only when the version is really required.
+
 ## [3.2.79] — 2026-12-07
 
 ### Added
