@@ -3,6 +3,14 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versionamento semântico.
 
 
+## [3.2.81] — 2026-12-07
+
+### Adicionado
+- **Aviso quando sai versão nova**, com `BAIXAR` e `DEPOIS` — o app continua funcionando
+  enquanto a janela está aberta.
+- **Opção "exibir apenas em atualizações obrigatórias"** no aviso: marcada, ele só volta
+  quando a versão for realmente exigida.
+
 ## [3.2.79] — 2026-12-07
 
 ### Adicionado
