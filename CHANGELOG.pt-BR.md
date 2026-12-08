@@ -7,6 +7,21 @@ Ferramentas locais de monitoramento e extracao de chaves Bitcoin.
 - **PATCH** - correcao
 
 
+## [3.3.18] — 2026-12-08
+
+### Alterado
+- **O título das janelas leva o nome da suíte**: `BTC-Tools - Watch`,
+  `BTC-Tools - Extractor`, `BTC-Tools - Crack`, `BTC-Tools - Puzzle`,
+  `BTC-Tools - Scrapper`. O ícone da bandeja passa a se chamar **BTC-Tools**, sem repetir
+  o nome da ferramenta.
+- O menu da bandeja lista cada ferramenta aberta pelo título completo da janela e volta a
+  reconhecer as janelas quando elas são restauradas.
+
+### Corrigido
+- **A janela "ver senha" é medida pelo conteúdo** (460x127) e centralizada; os botões
+  COPIAR e FECHAR não ficam mais fora da janela.
+- Removida a linha "minimizado na bandeja (duplo-clique no ícone restaura)" do log.
+
 ## [3.3.15] — 2026-12-08
 
 ### Corrigido
