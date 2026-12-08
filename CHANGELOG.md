@@ -3,6 +3,21 @@
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Versioning.
 
 
+## [3.3.18] — 2026-12-08
+
+### Changed
+- **Window titles carry the suite name**: `BTC-Tools - Watch`, `BTC-Tools - Extractor`,
+  `BTC-Tools - Crack`, `BTC-Tools - Puzzle`, `BTC-Tools - Scrapper`. The tray icon itself
+  is named **BTC-Tools** instead of repeating the tool name.
+- The tray menu lists each open tool by its full window title and recognises windows
+  again when they are restored.
+
+### Fixed
+- **The "view password" dialog is sized to its content** (460x127) and centered, so the
+  COPY and CLOSE buttons no longer fall outside the window.
+- Removed the "minimized to tray (double-click the icon to restore)" line from the log —
+  the icon is single-click now.
+
 ## [3.3.15] — 2026-12-08
 
 ### Fixed
