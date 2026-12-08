@@ -7,6 +7,14 @@ Ferramentas locais de monitoramento e extracao de chaves Bitcoin.
 - **PATCH** - correcao
 
 
+## [3.3.20] — 2026-12-08
+
+### Corrigido
+- **O ícone da bandeja ficava invisível**: o handle entregue ao shell era vazio porque o
+  `icon.ico` nunca ia dentro do executável e o fallback não devolvia ícone. Agora o ícone
+  é carregado da pasta do exe, do bundle ou do fonte, o fallback usa o recurso real do
+  Windows e o `icon.ico` passou a ser embutido no build.
+
 ## [3.3.19] — 2026-12-08
 
 ### Corrigido
