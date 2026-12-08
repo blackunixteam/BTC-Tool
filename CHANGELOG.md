@@ -3,6 +3,18 @@
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Versioning.
 
 
+## [3.3.12] — 2026-12-08
+
+### Fixed
+- **A key with history always has a date.** When no server returned the block header, the
+  date is taken from the transaction itself (`transaction.get` returns the block time),
+  so a key with movement is never left without a proven date.
+- **"No proven date" no longer means a refusal.** A key that has history but whose date
+  could not be read stays monitored and is re-evaluated on the next round, instead of
+  being moved to the rejected list.
+- The block header is now requested from every server on the list, one at a time, the
+  same way as the history query.
+
 ## [3.3.11] — 2026-12-08
 
 ### Changed
