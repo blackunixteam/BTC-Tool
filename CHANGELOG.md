@@ -3,6 +3,65 @@
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Versioning.
 
 
+## [3.3.10] — 2026-12-08
+
+### Added
+- **Tray icon in every tool**, with one menu for the whole suite: each running tool
+  gets its own **Show / Minimize / Close** entries, and the menu lists only the tools
+  that are actually open. Tool names are capitalized and the items follow the app
+  language.
+- **"Minimize to tray" checkbox** in all five windows, placed next to "Always on top",
+  in the same position as in BTC WATCH.
+- **BTC SCAN is now BTC PUZZLE**, with the same tray treatment as the other tools.
+
+### Changed
+- **Extractor lists scroll and follow the output by default**: the result table and the
+  file list keep auto-scroll on, it turns off only while you scroll and comes back when
+  you reach the end.
+- **Keys with history or balance are shown in green** in the extractor result table.
+- **History policy counts movement of any date**; the `recent` policy keeps the
+  one-year window.
+- Worker count and requests-per-worker are chosen in the window, so the speed does not
+  depend on a hidden setting.
+
+### Fixed
+- **Extractor froze on large `.txt` files** after printing the line count: the batch
+  list was rebuilt for every batch (quadratic cost). Files with 130k keys now run at
+  the speed of the servers.
+- **Minimizing a tool from the tray made it vanish from the menu** and there was no way
+  to bring it back; hidden windows of a live process are now listed again.
+- **Show no longer resizes or moves the window** — position and size are preserved.
+- **Add Keys dialog opened with a light title bar**; it now follows the dark theme.
+- Tray dialog and menu items no longer stay in Portuguese when the app runs in English.
+
+## [3.2.87] — 2026-12-07
+
+### Fixed
+- **Extractor reads far more keys per second**: the key loop ran one key at a time and
+  every worker shared a single 20 req/s bucket, so the worker setting had no effect.
+  It now runs a thread pool (one connection per worker), with the rate taken from each
+  worker's own limit.
+- **One round trip per key**: the address lookups of a key are single request in a single
+  request instead of three or four in series, and the block timestamp is only fetched
+  when the admission policy needs a date.
+
+### Changed
+- The server list falls back to the embedded list instead of a single hard-coded host,
+  so each worker talks to a different server.
+
+## [3.2.86] — 2026-12-07
+
+### Added
+- **Extractor parallelism controls** in place of the speed button: a free workers field,
+  a *safe ceiling* dropdown computed from the machine (cores and free memory) and a
+  *req/s per worker* dropdown in steps of 5 (5 to 40, default 20).
+- The window shows the product live — `100 x 20 = 2.000 req/s` — and warns when the
+  number goes above what the machine or the servers can take.
+
+### Changed
+- Each worker talks to a **different Electrum server**, and the app halves that worker's
+  rate on the first refusal, recovering slowly afterwards.
+
 ## [3.2.83] — 2026-12-07
 
 ### Fixed
@@ -126,23 +185,6 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Ver
 - **Summary window froze the tool**: the wallet-cluster pass ran on the UI thread.
 - **wallet.dat read without `bitcoin-wallet.exe`**: native Berkeley DB reader.
 
-## [3.2.60] — 2026-12-07
-
-### Added
-- **BTC column filter by condition**: `>`, `>=`, `=`, `<=`, `<` and a range.
-- **Language selector on first run**, English (en-US) preselected.
-- **Wallet.dat read without `bitcoin-wallet.exe`**: native Berkeley DB reader
-  (`mkey`), works on machines with no Bitcoin Core installed.
-
-### Fixed
-- **Crack window came out white**: the native Windows Treeview theme paints the
-  field white and ignores `fieldbackground`; switched to the `clam` theme with an
-  own style. Same for scrollbars, read-only entries and check buttons.
-- **STOP did nothing on CHECK**: it now closes the Electrum pool in use and kills
-  the hashcat process; the extractor STOP closes the checker pools and returns the UI.
-- **STOP button was disabled during CHECK**: a duplicated widget kept the visible one
-  disabled; single button, enabled while work is running.
-- **Summary window froze the tool**: the wallet-cluster pass ran on the UI thread.
 ## [3.2.35] — 2026-12-06
 
 ### Fixed
