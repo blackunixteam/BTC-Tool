@@ -7,6 +7,17 @@ Ferramentas locais de monitoramento e extracao de chaves Bitcoin.
 - **PATCH** - correcao
 
 
+## [3.3.15] — 2026-12-08
+
+### Corrigido
+- **Os rótulos do menu do tray seguem o idioma e o padrão**: `Show`, `Minimize`, `Close`,
+  `Exit tray` — só a primeira letra maiúscula, sem tudo em caixa alta ou tudo minúsculo.
+- **O checkbox "minimizar no tray" fica ao lado do "sempre no topo" em todas as tools.**
+  Na janela do puzzle ele era empacotado no lado oposto da barra e aparecia a centenas de
+  pixels de distância; agora segue o mesmo lado do controle de sempre no topo.
+- As mensagens novas do filtro ("consultas respondidas", "chaves mantidas em
+  monitoramento") passam a ser traduzidas em inglês, sem misturar os dois idiomas no log.
+
 ## [3.3.12] — 2026-12-08
 
 ### Corrigido
