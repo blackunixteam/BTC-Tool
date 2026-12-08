@@ -7,6 +7,15 @@ Ferramentas locais de monitoramento e extracao de chaves Bitcoin.
 - **PATCH** - correcao
 
 
+## [3.3.21] — 2026-12-08
+
+### Corrigido
+- **Ícone escondido pelo Windows 11.** O shell adicionava o ícone, mas o Windows guarda
+  todo ícone novo no menu de setinha até ele ser promovido. Cada build em outra pasta conta
+  como aplicativo novo, então o ícone nunca aparecia. Agora a ferramenta marca a própria
+  entrada como visível antes de adicionar o ícone, e ele sempre entra na área de
+  notificação visível.
+
 ## [3.3.20] — 2026-12-08
 
 ### Corrigido
