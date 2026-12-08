@@ -3,6 +3,17 @@
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Versioning.
 
 
+## [3.3.15] — 2026-12-08
+
+### Fixed
+- **Tray menu labels follow the language and the house style**: `Show`, `Minimize`,
+  `Close`, `Exit tray` — first letter only, no all-caps or all-lowercase entries.
+- **The "minimize to tray" checkbox sits next to "always on top" in every tool.** In the
+  puzzle window the box was packed on the opposite side of the bar and appeared hundreds
+  of pixels away; it now follows the same side as the always-on-top control.
+- New filter messages ("queries answered", "keys kept under monitoring") are translated
+  in English as well, instead of the mixed output that appeared in the log.
+
 ## [3.3.12] — 2026-12-08
 
 ### Fixed
