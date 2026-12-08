@@ -3,6 +3,22 @@
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Versioning.
 
 
+## [3.3.19] — 2026-12-08
+
+### Fixed
+- **One tray icon for the whole suite.** Minimizing a second tool no longer leaves two
+  icons behind, and the tooltip is always `BTC-Tools` (the watch used to create its own
+  icon titled `BTC WATCH`).
+- **Close in the tray menu actually closes the tool, skipping the minimize/close dialog**,
+  as requested: the menu sends a command straight to the tool instead of a plain window
+  close.
+- **Scrapper**: the close button of the window shows the minimize/close dialog again, the
+  extra `X` next to the tray checkbox is gone, and the window icon no longer falls back to
+  the default Tk feather.
+- **RECHECK reads the source actually in use** (the filtered list) instead of the whole
+  pool, which reported `0 keys valid -> 0 addresses` while keys were on screen.
+- The extractor label about workers is translated: `5 workers, no rate limit`.
+
 ## [3.3.18] — 2026-12-08
 
 ### Changed
