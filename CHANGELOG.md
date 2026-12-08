@@ -3,6 +3,15 @@
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Versioning.
 
 
+## [3.3.21] — 2026-12-08
+
+### Fixed
+- **Tray icon hidden by Windows 11.** The shell was adding the icon, but Windows keeps
+  every new tray icon inside the "hidden icons" flyout unless it is promoted. Each build in
+  a different folder counts as a new application, so the icon never showed up. The tool now
+  marks its own entry as visible before adding the icon, so it always lands in the visible
+  notification area.
+
 ## [3.3.20] — 2026-12-08
 
 ### Fixed
