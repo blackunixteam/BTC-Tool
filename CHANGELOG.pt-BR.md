@@ -7,6 +7,18 @@ Ferramentas locais de monitoramento e extracao de chaves Bitcoin.
 - **PATCH** - correcao
 
 
+## [3.3.12] — 2026-12-08
+
+### Corrigido
+- **Chave com histórico sempre tem data.** Quando nenhum servidor entregou o header do
+  bloco, a data vem da própria transação (`transaction.get` devolve o blocktime), então
+  chave com movimento não fica mais sem data comprovada.
+- **"Sem data comprovada" não é recusa.** Chave que tem histórico mas cuja data não pôde
+  ser lida continua monitorada e volta na rodada seguinte, em vez de ir para a lista de
+  recusadas.
+- O header do bloco passa a ser pedido a todos os servidores da lista, um a um, igual à
+  consulta de histórico.
+
 ## [3.3.11] — 2026-12-08
 
 ### Alterado
