@@ -7,6 +7,22 @@ Ferramentas locais de monitoramento e extracao de chaves Bitcoin.
 - **PATCH** - correcao
 
 
+## [3.3.19] — 2026-12-08
+
+### Corrigido
+- **Um único ícone na bandeja para a suíte inteira.** Minimizar uma segunda ferramenta não
+  deixa mais dois ícones, e o tooltip é sempre `BTC-Tools` (o watch criava ícone próprio
+  com o texto `BTC WATCH`).
+- **O Fechar do menu da bandeja fecha a ferramenta de verdade, sem o diálogo
+  minimizar/fechar**, como pedido: o menu manda um comando direto para a ferramenta em vez
+  de um fechamento de janela comum.
+- **Scrapper**: o X da janela volta a mostrar o diálogo minimizar/fechar, o `✕` extra ao
+  lado do checkbox da bandeja foi removido e o ícone da janela não cai mais na pena padrão
+  do Tk.
+- **RECHECK lê a fonte em uso** (a lista filtrada) em vez do pool completo, que reportava
+  `0 chaves validas -> 0 enderecos` com chaves na tela.
+- O rótulo do extrator sobre workers passou a ser traduzido: `5 workers, no rate limit`.
+
 ## [3.3.18] — 2026-12-08
 
 ### Alterado
