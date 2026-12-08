@@ -3,6 +3,22 @@
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Versioning.
 
 
+## [3.3.11] — 2026-12-08
+
+### Changed
+- **A query that fails is no longer an answer.** Every address that the first pass could
+  not read is asked again, server by server, down the whole server list, until one of
+  them replies. Only then is the query considered failed — and even then it is not a
+  verdict about the key.
+
+### Fixed
+- **Keys were being dropped from the filtered file when the query timed out**, even
+  though they had already been verified in earlier runs. A key that no server answered
+  for now stays monitored, is kept out of the rejected list, and is re-evaluated on the
+  next round.
+- Addresses that got no reply at all inside a batch were left out of the result and
+  never retried; they are now treated as failures and go through the same retry.
+
 ## [3.3.10] — 2026-12-08
 
 ### Added
