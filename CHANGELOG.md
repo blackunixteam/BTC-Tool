@@ -3,6 +3,15 @@
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Versioning.
 
 
+## [3.3.20] — 2026-12-08
+
+### Fixed
+- **The tray icon was invisible**: the icon handle passed to the shell was empty because
+  `icon.ico` never shipped inside the executable, and the fallback returned no icon. The
+  icon is now loaded from the executable folder, from the bundle, or from the source
+  folder, the fallback uses the real Windows resource, and `icon.ico` is embedded in the
+  build.
+
 ## [3.3.19] — 2026-12-08
 
 ### Fixed
