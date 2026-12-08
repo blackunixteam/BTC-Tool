@@ -7,6 +7,22 @@ Ferramentas locais de monitoramento e extracao de chaves Bitcoin.
 - **PATCH** - correcao
 
 
+## [3.3.11] — 2026-12-08
+
+### Alterado
+- **Consulta que falha não é resposta.** Todo endereço que a primeira passada não leu é
+  perguntado de novo, servidor por servidor, na lista inteira, até um deles responder.
+  Só então a consulta é dada como falha — e mesmo assim isso não é veredito sobre a
+  chave.
+
+### Corrigido
+- **Chaves estavam saindo do arquivo filtrado quando a consulta dava timeout**, mesmo já
+  tendo sido verificadas em execuções anteriores. Chave que nenhum servidor respondeu
+  agora continua monitorada, fica fora da lista de recusadas e é reavaliada na rodada
+  seguinte.
+- Endereço que não recebeu resposta nenhuma dentro do lote ficava de fora do resultado e
+  nunca era retentado; agora conta como falha e passa pelo mesmo retry.
+
 ## [3.3.10] — 2026-12-08
 
 ### Adicionado
