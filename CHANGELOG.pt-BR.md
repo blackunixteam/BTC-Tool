@@ -7,6 +7,20 @@ Ferramentas locais de monitoramento e extracao de chaves Bitcoin.
 - **PATCH** - correcao
 
 
+## [3.3.26] — 2026-12-09
+
+### Corrigido
+- **O ícone da bandeja aparece assim que o app inicia**, em todas as ferramentas, e não
+  apenas ao minimizar.
+- **O ícone é criado dentro do processo da ferramenta.** Antes ele era hospedado por um
+  processo auxiliar que travava a pasta temporária de extração, o que gerava
+  `Failed to remove temporary directory` ao sair e podia deixar um dono de ícone órfão.
+  Só uma ferramenta fica com o ícone por vez, e outra aberta reassume sozinha se a dona
+  fechar.
+- **O menu do botão direito no ícone voltou a funcionar** (uma troca de versão do ícone de
+  notificação mudava a mensagem de callback e suprimia o popup).
+- O ícone da bandeja sempre entra na área de notificação visível.
+
 ## [3.3.21] — 2026-12-08
 
 ### Corrigido
