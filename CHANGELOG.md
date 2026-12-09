@@ -3,6 +3,21 @@
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Versioning.
 
 
+## [3.3.27] — 2026-12-09
+
+### Fixed
+- **Every verification line carries the date**: `key prefix…suffix - address -> ACCEPTED
+  (last move 2026-11-09 (29d))`. When Electrum returns no block header, the date is taken
+  from the transaction itself and, as a last resort, from an independent explorer API.
+- **A key is never rejected without proof**: rejection needs five different Electrum servers
+  reporting no movement together, plus a second opinion from an independent source. One
+  server saying there is movement keeps the key.
+- **Verification starts as soon as the keys are loaded**, instead of waiting for the server
+  discovery cycle (which could take minutes and made it look like nothing was happening).
+- **Key count is right**: the close message counted addresses, not keys (20 keys showed as 79).
+- Five server confirmations now run in parallel, so a questionable key takes seconds instead
+  of half a minute.
+
 ## [3.3.26] — 2026-12-09
 
 ### Fixed
