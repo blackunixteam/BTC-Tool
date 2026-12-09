@@ -3,6 +3,16 @@
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Versioning.
 
 
+## [3.3.29] — 2026-12-09
+
+### Fixed
+- **Verification no longer looks stuck**: the batch has a hard time cap, so one silent server can
+  no longer hold the whole check. Keys are decided in parallel and each line is printed the
+  moment that key is decided (first lines in ~3 s instead of everything at the end).
+- **Full file check dropped from minutes to under 30 s.** Server confirmations use a short
+  timeout and independent-source lookups are cached.
+- **Tray**: the loose `Show` item works again and brings up the main tool (Watch).
+
 ## [3.3.28] — 2026-12-09
 
 ### Fixed
