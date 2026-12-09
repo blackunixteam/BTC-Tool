@@ -252,3 +252,19 @@ and never private keys.
 | **hashcat 11300** | hashcat mode that cracks `wallet.dat` passwords (Bitcoin/Litecoin Core). |
 | **P2PKH / P2SH-P2WPKH / P2WPKH** | the three address formats: `1…`, `3…` and `bc1q…`. |
 | **hwid** | hardware fingerprint used to bind the licence to the machine. |
+
+
+## Tray and key filter
+
+- **One icon for the whole suite**, named `BTC-Tools`. It shows up as soon as any tool opens
+  and always stays in the visible notification area.
+- **Right-click** opens the menu with the tools that are open: `Show`, `Minimize` and `Exit`.
+  `Exit` closes the tool right away, without the minimize/close dialog.
+- **Minimize to tray** only decides what the X does; it does not control the icon.
+- **Recency filter**: every key is listed as `prefix…suffix - address` and the verdict always
+  carries the date: `ACCEPTED (last move 2026-11-09 (29d))`.
+- **No key is rejected without proof**: rejection requires five independent Electrum servers
+  reporting no movement plus a second opinion from an independent source. One server seeing
+  movement keeps the key monitored.
+- A key with history whose date the servers do not return is **not rejected**: it stays
+  monitored and the date is fetched from the transaction itself.
