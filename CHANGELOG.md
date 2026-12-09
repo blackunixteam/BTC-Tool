@@ -3,6 +3,20 @@
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Versioning.
 
 
+## [3.3.26] — 2026-12-09
+
+### Fixed
+- **Tray icon appears as soon as the app starts**, for every tool, instead of only when
+  minimizing.
+- **Tray icon is created inside the tool process.** The icon was previously hosted by a
+  helper process that kept the temporary extraction folder locked, which produced
+  `Failed to remove temporary directory` on exit and could leave a stale icon owner behind.
+  Only one tool holds the icon at a time, and another open tool takes it back automatically
+  if the owner closes.
+- **Right-click menu on the icon works again** (a notification-icon version switch was
+  changing the callback message and suppressing the popup).
+- Tray icon is always placed in the visible notification area.
+
 ## [3.3.21] — 2026-12-08
 
 ### Fixed
