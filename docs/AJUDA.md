@@ -265,3 +265,19 @@ públicos, que veem endereços e nunca chaves privadas.
 | **hashcat 11300** | modo do hashcat que quebra senha de `wallet.dat` (Bitcoin/Litecoin Core). |
 | **P2PKH / P2SH-P2WPKH / P2WPKH** | os três formatos de endereço: `1…`, `3…` e `bc1q…`. |
 | **hwid** | impressão digital do hardware usada para prender a licença à máquina. |
+
+
+## Bandeja (tray) e filtro de chaves
+
+- **Um ícone para a suíte inteira**, com o nome `BTC-Tools`. Ele aparece assim que qualquer
+  ferramenta abre e fica sempre na área de notificação visível.
+- **Clique direito** abre o menu com as ferramentas abertas: `Exibir`, `Minimizar` e `Fechar`.
+  O `Fechar` encerra a ferramenta direto, sem passar pelo diálogo de minimizar/fechar.
+- **Minimizar no tray** decide apenas o que o X faz; não interfere no ícone.
+- **Filtro de recência**: cada chave aparece como `prefixo…sufixo - endereço` e o veredito
+  sempre traz a data: `ACEITA (último movimento em 2026-11-09 (29d))`.
+- **Nenhuma chave é recusada sem prova**: a recusa exige cinco servidores Electrum
+  independentes sem movimento e uma segunda opinião de fonte independente. Basta um servidor
+  apontar movimento para a chave continuar monitorada.
+- Chave com histórico e data não retornada pelos servidores **não é recusada**: continua
+  monitorada e a data é buscada na própria transação.
