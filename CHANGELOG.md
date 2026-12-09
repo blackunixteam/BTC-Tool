@@ -3,6 +3,15 @@
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Versioning.
 
 
+## [3.3.28] — 2026-12-09
+
+### Fixed
+- **The independent source no longer blocks a rejection by itself**: a key is kept only when
+  that source sees movement **inside the window** (or cannot give a date). An old transaction
+  no longer prevents the key from being rejected as stale.
+- A key outside the window is now rejected with its date in the log, e.g.
+  `REJECTED (last move 2023-03-07 (1372d) (>365d))`, after the five-server confirmation.
+
 ## [3.3.27] — 2026-12-09
 
 ### Fixed
