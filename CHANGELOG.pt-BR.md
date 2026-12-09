@@ -7,6 +7,16 @@ Ferramentas locais de monitoramento e extracao de chaves Bitcoin.
 - **PATCH** - correcao
 
 
+## [3.3.28] — 2026-12-09
+
+### Corrigido
+- **A fonte independente não bloqueia mais a recusa sozinha**: a chave só é mantida quando
+  essa fonte vê movimento **dentro da janela** (ou quando ela não consegue dar a data). Uma
+  transação antiga não impede mais a chave de ser recusada como fora do período.
+- Chave fora da janela agora é recusada com a data no log, por exemplo
+  `RECUSADA (último movimento em 2023-03-07 (1372d) (>365d))`, depois da confirmação nos
+  cinco servidores.
+
 ## [3.3.27] — 2026-12-09
 
 ### Corrigido
