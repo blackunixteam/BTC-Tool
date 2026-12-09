@@ -7,6 +7,22 @@ Ferramentas locais de monitoramento e extracao de chaves Bitcoin.
 - **PATCH** - correcao
 
 
+## [3.3.27] — 2026-12-09
+
+### Corrigido
+- **Toda linha de verificação traz a data**: `prefixo…sufixo da chave - endereço -> ACEITA
+  (último movimento em 2026-11-09 (29d))`. Quando o Electrum não devolve o header do bloco,
+  a data vem da própria transação e, em último caso, de uma API de exploração independente.
+- **Nenhuma chave é recusada sem prova**: a recusa exige cinco servidores Electrum diferentes
+  dizendo que não há movimento, mais uma segunda opinião de fonte independente. Basta um
+  servidor dizer que há movimento para a chave ficar.
+- **A verificação começa junto com o carregamento das chaves**, em vez de esperar o ciclo de
+  descoberta de servidores (que podia levar minutos e dava a impressão de nada acontecendo).
+- **Contagem de chaves correta**: o aviso de fechamento contava endereços, não chaves (20
+  chaves apareciam como 79).
+- A confirmação nos cinco servidores roda em paralelo: chave duvidosa leva segundos, não
+  meio minuto.
+
 ## [3.3.26] — 2026-12-09
 
 ### Corrigido
