@@ -7,6 +7,16 @@ Ferramentas locais de monitoramento e extracao de chaves Bitcoin.
 - **PATCH** - correcao
 
 
+## [3.3.29] — 2026-12-09
+
+### Corrigido
+- **A verificação não parece mais travada**: o lote tem teto de tempo, então um servidor mudo
+  não segura a checagem inteira. As chaves são decididas em paralelo e cada linha sai no
+  momento em que a chave é decidida (primeiras em ~3 s, em vez de tudo no fim).
+- **Arquivo inteiro caiu de minutos para menos de 30 s.** A confirmação nos servidores usa
+  timeout curto e as consultas à fonte independente ficam em cache.
+- **Tray**: o item solto `EXIBIR` voltou a funcionar e abre a tool principal (Watch).
+
 ## [3.3.28] — 2026-12-09
 
 ### Corrigido
