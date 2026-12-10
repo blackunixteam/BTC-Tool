@@ -3,6 +3,27 @@
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Versioning.
 
 
+## [3.3.30] — 2026-12-10
+
+### Changed — one filter flow, no more "query failed" verdicts
+- **Every key follows the same path: transaction lookup → server query (next server on
+  failure) → 365-day filter.** A key is only approved or rejected when its last transaction
+  is known; until then it is **PENDING** and keeps being queried (60 s rounds) — it is never
+  counted as approved or rejected.
+- **No "query failed" / "not confirmed" labels** anywhere: the date decides
+  (`ACCEPTED (last move 2026-10-21 (49d))` / `REJECTED (last move 2019-12-07 (2559d) (>365d))`).
+- **Line per key on load too**: the admission gate printed the five-server confirmation without
+  printing the key — now each key has its own ACCEPTED/REJECTED/PENDING line.
+- **Live card**: VERIFICADAS / ACEITAS / RECUSADAS / PENDENTES update on every verdict, and a
+  rejected key leaves the list immediately.
+- **Large volumes**: batch cap scales with the number of addresses, six retry rounds plus a
+  persistent pass that rotates through servers until the transaction is found.
+- **Faster start**: subscribe uses up to 12 connections (one per logical core, capped) with a
+  250 ms stagger.
+- **Extractor → watch is direct**: new keys are delivered to the running app (window message)
+  instead of being left in a file; the app writes the queue and the approved list itself.
+- **Tray**: the loose `Show` item opens the main tool again.
+
 ## [3.3.29] — 2026-12-09
 
 ### Fixed
