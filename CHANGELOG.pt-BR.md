@@ -7,6 +7,27 @@ Ferramentas locais de monitoramento e extracao de chaves Bitcoin.
 - **PATCH** - correcao
 
 
+## [3.3.30] — 2026-12-10
+
+### Alterado — um fluxo único de filtro, sem veredito de "consulta falhou"
+- **Toda chave segue o mesmo caminho: consulta da transação → consulta dos servidores (falhou,
+  vai para o próximo) → filtro de 365 dias.** A chave só é aprovada ou recusada quando a última
+  transação é conhecida; até lá fica **PENDENTE** e continua sendo consultada (rodadas de 60 s) —
+  nunca conta como aprovada nem recusada.
+- **Não existem mais** os rótulos "falha na consulta" e "recusa não confirmada": a data decide
+  (`ACEITA (último movimento em 2026-10-21 (49d))` / `RECUSADA (… 2019-12-07 (2559d) (>365d))`).
+- **Linha por chave também na carga**: o portão de admissão confirmava nos cinco servidores e não
+  imprimia a chave — agora cada chave tem a sua linha ACEITA/RECUSADA/PENDENTE.
+- **Card ao vivo**: VERIFICADAS / ACEITAS / RECUSADAS / PENDENTES a cada veredito, e a chave
+  recusada sai da lista na hora.
+- **Volume grande**: o teto do lote cresce com o número de endereços, com seis rodadas de
+  retentativa e uma passagem persistente girando pelos servidores até achar a transação.
+- **Arranque mais rápido**: subscribe com até 12 conexões (uma por núcleo lógico, com teto) e
+  intervalo de 250 ms.
+- **Extractor → watch direto**: as chaves novas vão para o app aberto por mensagem de janela, em
+  vez de ficarem em arquivo; o próprio app grava a fila e a lista aprovada.
+- **Tray**: o item solto `EXIBIR` volta a abrir a tool principal.
+
 ## [3.3.29] — 2026-12-09
 
 ### Corrigido
