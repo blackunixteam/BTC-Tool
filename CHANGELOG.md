@@ -3,6 +3,27 @@
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Versioning.
 
 
+## [3.3.31] — 2026-12-10
+
+### Fixed — a key stored in two forms is judged by all of its addresses
+- **Compressed and uncompressed forms of the same key are now both derived.** They are different
+  addresses: the tool used to keep only the compressed form, so a key could be `ACCEPTED` on one
+  address and `REJECTED (no history)` on the other. Deduplication is now by script hash.
+- **Hot load completes what is missing**: a key already monitored but with missing addresses is
+  no longer skipped.
+- **The rejected-key memo is cleared whenever a key is sent again** (extractor, IPC handoff or
+  file import), so a wrong rejection no longer follows the key forever.
+
+### Changed — honest counts on import
+- `stored in the main tool: N new, M already stored` and
+  `stored in the monitor: N new, M already stored - total T key(s)`; duplicates are removed by
+  private key before delivery, so the log no longer counts lines as if they were keys.
+- Date source is labelled `via Blockchain` (date source label).
+
+### i18n
+- Missing en-US strings in the extractor and in the watch (valid keys, addresses, movements,
+  admission test, recent history) now translate.
+
 ## [3.3.30] — 2026-12-10
 
 ### Changed — one filter flow, no more "query failed" verdicts
