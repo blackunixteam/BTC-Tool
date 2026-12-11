@@ -7,6 +7,26 @@ Ferramentas locais de monitoramento e extracao de chaves Bitcoin.
 - **PATCH** - correcao
 
 
+## [3.3.31] — 2026-12-10
+
+### Corrigido — chave gravada em duas formas é julgada por todos os endereços
+- **As formas comprimida e não comprimida da mesma chave agora são as duas derivadas.** São
+  endereços diferentes: a ferramenta guardava só a comprimida, então a chave podia sair `ACEITA`
+  num endereço e `RECUSADA (sem historico)` no outro. O dedupe passou a ser por script hash.
+- **Hot load completa o que falta**: chave já monitorada com endereços ausentes não é mais pulada.
+- **A memo de recusadas é limpa sempre que a chave é reenviada** (extractor, entrega direta ou
+  importação de arquivo), então uma recusa errada não persegue a chave para sempre.
+
+### Alterado — contagem honesta na importação
+- `gravadas na tool principal: N nova(s), M ja gravada(s)` e
+  `gravadas no monitor: N nova(s), M ja gravada(s) - total T chave(s)`; as duplicatas são
+  removidas por chave privada antes da entrega, então o log não conta mais linhas como chaves.
+- A origem da data aparece como `via Blockchain`.
+
+### i18n
+- Textos en-US que faltavam no extractor e no watch (chaves válidas, endereços, movimentações,
+  teste de admissão, histórico recente) agora traduzem.
+
 ## [3.3.30] — 2026-12-10
 
 ### Alterado — um fluxo único de filtro, sem veredito de "consulta falhou"
