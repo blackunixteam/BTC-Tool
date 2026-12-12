@@ -3,6 +3,32 @@
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Versioning.
 
 
+## [3.4.0] — 2026-12-12
+
+### Added — BTC-Test, a bench tool inside the suite
+- **New tool `BTC-Test`** (window `BTC-Tools - Test`, mode `--test`, own tray entry),
+  opened from the **TEST** button in the Watch tools row.
+- **Converter** — one input, every format: hex, WIF (both forms), addresses
+  (P2PKH / P2WPKH / P2SH-P2WPKH / P2TR), pubkeys, hash160, `scriptPubKey`,
+  scripthash, xprv/xpub paths and BIP-39 seed. Works offline.
+- **Lookup** — address or WIF: transactions, balance, first and last movement, days,
+  status. A WIF is shown in **both forms**, with the declared one marked `(declared)`.
+- **Batch** — paste a list or load a file, query in parallel, per-row status, CSV export
+  with optional private keys (off by default).
+- **Transaction** — txid decoding: confirmations, date, fee, vsize and every input/output
+  with address and value.
+- **Tools** — sat/BTC, double SHA-256, script to asm, address to scripthash.
+- Read-only by design: it never touches the monitor files and never writes keys to disk.
+
+### Documentation
+- `docs/TEST.en.md` and `docs/TEST.pt-BR.md`: full reference of every tab, column and rule.
+- `README.md` / `README.pt-BR.md`: six tools listed, version updated.
+
+### Testing
+- `_testes_test.py` runs in the build checklist: type detection, known vectors from
+  `priv = 1`, WIF round trip, script/scripthash, conversions and (optional) live queries.
+- Window, icon, tray entry and palette verified by the delivery checklist.
+
 ## [3.3.32] — 2026-12-12
 
 ### Fixed — a key is judged by the address form it declares
