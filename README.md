@@ -1,43 +1,43 @@
 # BTC Tools
 
 Local tools for Bitcoin key monitoring and extraction, running over the Electrum protocol.
+**One executable, six tools, one tray icon.**
 
-| Tool | File | What it does |
+| Tool | Window title | What it does |
 |---|---|---|
-| **BTC WATCH** | `btc-watch/BTC-Watch.exe` | monitors keys in real time and forwards incoming funds to the configured destination |
-| **BTC EXTRACT** | `btc-extract/BTC-Extract.exe` | scans `.txt`, `.dat` and whole directories, filters keys by history and hands them to the monitor |
-| **BTC CRACK** | `btc-crack/BTC-Crack.exe` | triages Bitcoin Core `wallet.dat` files: mkey/PBKDF2, hashcat 11300, trust verdict |
-| **BTC PUZZLE** | `btc-puzzle/` | sweep of key ranges |
+| **Watch** | `BTC-Tools - Watch` | monitors keys in real time and forwards incoming funds to the configured destination |
+| **Extractor** | `BTC-Tools - Extractor` | scans `.txt`, `.dat` and whole directories, filters keys by history or balance and hands them to the monitor |
+| **Crack** | `BTC-Tools - Crack` | triages Bitcoin Core `wallet.dat` files: mkey/PBKDF2, hashcat 11300, trust verdict |
+| **Puzzle** | `BTC-Tools - Puzzle` | sweep of key ranges |
+| **Scrapper** | `BTC-Tools - Scrapper` | downloads files from Telegram channels and groups |
+| **Test** | `BTC-Tools - Test` | bench: key/address conversions, balance and history lookup, batches, transaction decoding — see [docs/TEST.en.md](docs/TEST.en.md) |
 
-All tools share one tray icon with Show / Minimize / Close for each open tool.
-
-Current version: see [CHANGELOG.md](CHANGELOG.md) and the [releases page](https://github.com/blackunixteam/BTC-Tool/releases/latest).
+Current version: **3.4.0** — see [CHANGELOG.md](CHANGELOG.md) and the
+[releases page](https://github.com/blackunixteam/BTC-Tool/releases/latest).
 
 Portuguese version: [README.pt-BR.md](README.pt-BR.md)
 
 ## Running
 
-Each executable lives **next to its own data**:
+Everything lives in **one folder**, next to the executable:
 
 ```
-btc-watch/
-    BTC-Watch.exe      <- the program
-    secp_engine.dll    <- native engine (optional, ~1.6x faster)
-    icon.ico
-    config.json        <- destination, keys file, filters
-    chaves_movimentadas.txt
-    loot/runtime.log
+BTC-Watch.exe            <- the program (opens all five tools)
+secp_engine.dll          <- native engine (optional, ~1.6x faster)
+icon.ico
+config.json              <- destination, keys file, filters
+chaves_movimentadas.txt
+servers.json             <- cached server list
+loot/runtime.log
 ```
 
 Moving the `.exe` alone to another folder breaks the configuration: every path
 is resolved relative to the executable.
 
-```bash
-btc-watch/BTC-Watch.exe
-btc-extract/BTC-Extract.exe
-```
+The tools share a single tray icon named **BTC-Tools**; its menu lists only the
+tools that are open, each with *Show / Minimize / Close*.
 
-## Configuration (`btc-watch/config.json`)
+## Configuration (`config.json`)
 
 | Field | Meaning |
 |---|---|
@@ -48,54 +48,30 @@ btc-extract/BTC-Extract.exe
 | `ban_after_fails` | failures before dropping a server for the session |
 
 **The admission filter is mandatory.** A key with no history inside the window
-never reaches the monitor.
+never reaches the monitor. A query that fails is retried across the whole server
+list before any verdict is taken, and a key with history always resolves to a date.
 
 ## Language
 
 The interface starts in **English (en-US)**; Portuguese (pt-BR) is available
 from the language selector on the first run and in the watch window.
 
-## Build
-
-```bash
-bash build-exe.sh                       # packages the executables
-powershell -File sign/sign-exe.ps1      # code signing
-```
-
-Requirements and details: [docs/BUILD.md](docs/BUILD.md).
-
-## Native engine
-
-`secp-engine` (C, in `../secp-engine`) derives public keys and addresses.
-`secp_native.py` loads the DLL through ctypes; without it everything still
-works in pure Python. The startup log says which one is in use:
-
-```
-[ok] engine: C secp-engine 0.2.0 (E:\...\secp_engine.dll)
-```
-
 ## Documentation
 
 | Document | Content |
 |---|---|
-| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | how the tools talk to each other |
-| [docs/BUILD.md](docs/BUILD.md) | packaging and signing |
-| [docs/RELEASE.md](docs/RELEASE.md) | version process |
-| [docs/SECURITY.md](docs/SECURITY.md) | private key handling |
+| [docs/HELP.en.md](docs/HELP.en.md) | screen-by-screen guide |
+| [docs/WORDLIST.md](docs/WORDLIST.md) | wordlist and key formats |
 
 ## Operational notice
 
 Key files carry material that controls funds. They are listed in `.gitignore`
 and must never be committed, uploaded or pasted into a conversation.
-See [docs/SECURITY.md](docs/SECURITY.md).
 
 ---
 
 ## Community
 
-Telegram group — support, release notes and activation help:
+Telegram group — support and release notes:
 
 https://t.me/+TTasGPDjS4FhZDMx
-
----
-
