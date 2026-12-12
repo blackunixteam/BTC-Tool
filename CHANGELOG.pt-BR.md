@@ -7,6 +7,32 @@ Ferramentas locais de monitoramento e extracao de chaves Bitcoin.
 - **PATCH** - correcao
 
 
+## [3.4.0] — 2026-12-12
+
+### Adicionado — BTC-Test, bancada de testes dentro da suíte
+- **Nova ferramenta `BTC-Test`** (janela `BTC-Tools - Test`, modo `--test`, entrada própria
+  na bandeja), aberta pelo botão **TEST** na faixa de tools do Watch.
+- **Converter** — uma entrada, todos os formatos: hex, WIF (nas duas formas), endereços
+  (P2PKH / P2WPKH / P2SH-P2WPKH / P2TR), pubkeys, hash160, `scriptPubKey`, scripthash,
+  caminhos xprv/xpub e seed BIP-39. Funciona offline.
+- **Lookup** — endereço ou WIF: transações, saldo, primeira e última movimentação, dias,
+  status. A WIF aparece nas **duas formas**, com a declarada marcada `(declared)`.
+- **Batch** — cola lista ou carrega arquivo, consulta em paralelo, status por linha,
+  export CSV com chave privada opcional (desligada por padrão).
+- **Transaction** — decodifica txid: confirmações, data, taxa, vsize e cada entrada/saída
+  com endereço e valor.
+- **Tools** — sat/BTC, double SHA-256, script para asm, endereço para scripthash.
+- Somente leitura por desenho: não mexe nos arquivos do monitor e não grava chave em disco.
+
+### Documentação
+- `docs/TEST.en.md` e `docs/TEST.pt-BR.md`: referência completa de cada aba, coluna e regra.
+- `README.md` / `README.pt-BR.md`: seis ferramentas listadas, versão atualizada.
+
+### Testes
+- `_testes_test.py` roda no checklist do build: detecção de tipo, vetores de `priv = 1`,
+  ida e volta de WIF, script/scripthash, conversões e (opcional) consulta na rede.
+- Janela, ícone, entrada na bandeja e paleta verificados pelo checklist de entrega.
+
 ## [3.3.32] — 2026-12-12
 
 ### Corrigido — a chave é julgada pela forma de endereço que ela declara
