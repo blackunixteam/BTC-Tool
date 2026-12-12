@@ -3,6 +3,27 @@
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Versioning.
 
 
+## [3.3.32] — 2026-12-12
+
+### Fixed — a key is judged by the address form it declares
+- **The verdict now uses only the addresses of the form the WIF declares.** A key stored as `5…`
+  (uncompressed) derived a compressed-key SegWit address whose recent movement was being counted
+  as the key's own last move — the log showed a date the wallet never shows (`ACCEPTED 2026-12-06`
+  for a key whose own address last moved in 2022). Same rule applied to Watch, Extractor and Crack.
+- **Log label shows the real form of the key.** The label was always built from the compressed WIF,
+  so a key stored uncompressed was printed with a WIF that does not exist in the file.
+- Crack no longer discards a hit whose movement sits on the form its pubkey declares.
+
+### Fixed — interface
+- The file list panel of the Extractor now follows the log to the end (the scroll position was
+  measured after inserting, so it never scrolled).
+- The activation/licence window uses the 256 px icon (it was a 64 px image being scaled up).
+
+### Tests
+- New key checklist on real keys (`_testes_chaves.py`): 10+ keys with known history, both forms,
+  recent/old/no-history, checked offline and against the chain; wired into the build checklist.
+- New checks: declared-form verdict in all three tools, log label form, window icon, log auto-scroll.
+
 ## [3.3.31] — 2026-12-10
 
 ### Fixed — a key stored in two forms is judged by all of its addresses
