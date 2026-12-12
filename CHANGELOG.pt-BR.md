@@ -7,6 +7,27 @@ Ferramentas locais de monitoramento e extracao de chaves Bitcoin.
 - **PATCH** - correcao
 
 
+## [3.3.32] — 2026-12-12
+
+### Corrigido — a chave é julgada pela forma de endereço que ela declara
+- **O veredito passou a usar só os endereços da forma que a WIF declara.** Chave gravada como `5…`
+  (não comprimida) derivava um endereço segwit da chave comprimida e a movimentação recente dele
+  era contada como a da chave — o log mostrava data que nenhuma carteira mostra (`ACEITA 2026-12-06`
+  para chave cujo próprio endereço parou em 2022). Mesma regra no Watch, no Extractor e no Crack.
+- **O rótulo do log mostra a forma real da chave** (antes saía sempre com a WIF comprimida, que
+  não existe no arquivo quando a chave é não comprimida).
+- O Crack não descarta mais um acerto cujo movimento está na forma declarada pelo pubkey.
+
+### Corrigido — interface
+- A janela de arquivos do Extractor acompanha o log até o fim.
+- A janela de ativação usa o ícone de 256 px (era uma imagem de 64 px ampliada).
+
+### Testes
+- Checklist de chaves reais (`_testes_chaves.py`): 10+ chaves com histórico conhecido, nas duas
+  formas, recentes/antigas/sem histórico, conferidas offline e na rede; entrou no checklist do build.
+- Novas checagens: veredito pela forma declarada nas três tools, forma do rótulo, ícone das janelas,
+  rolagem automática do log.
+
 ## [3.3.31] — 2026-12-10
 
 ### Corrigido — chave gravada em duas formas é julgada por todos os endereços
