@@ -1,90 +1,77 @@
-# btc-tools
+# BTC Tools
 
-Duas ferramentas locais, em janela flutuante, sobre o protocolo Electrum.
+Ferramentas locais de monitoramento e extracao de chaves Bitcoin pelo protocolo Electrum.
+**Um executavel, seis ferramentas, um icone de bandeja.**
 
-| Ferramenta | Arquivo | Funcao |
+| Ferramenta | Título da janela | O que faz |
 |---|---|---|
-| **BTC WATCH** | `btc-watch/BTC-Watch.exe` | monitora chaves em tempo real e envia o que entrar para o destino configurado |
-| **BTC EXTRACT** | `btc-extract/BTC-Extract.exe` | varre `.txt`, `.dat` e diretorios, filtra chaves por historico e entrega ao monitor |
+| **Watch** | `BTC-Tools - Watch` | monitora chaves em tempo real e envia o que entra para o destino configurado |
+| **Extractor** | `BTC-Tools - Extractor` | varre `.txt`, `.dat` e diretorios, filtra chaves por historico ou saldo e entrega ao monitor |
+| **Crack** | `BTC-Tools - Crack` | triagem de `wallet.dat` do Bitcoin Core: mkey/PBKDF2, hashcat 11300, veredito de confianca |
+| **Puzzle** | `BTC-Tools - Puzzle` | varredura de faixas de chaves |
+| **Scrapper** | `BTC-Tools - Scrapper` | baixa arquivos de canais e grupos do Telegram |
+| **Test** | `BTC-Tools - Test` | bancada: conversão de chaves e endereços, consulta de saldo e histórico, lote, decodificação de transação — veja [docs/TEST.pt-BR.md](docs/TEST.pt-BR.md) |
 
-Versao atual: **1.0.0** (ver [CHANGELOG.md](CHANGELOG.md)).
+Versao atual: **3.4.0** — veja [CHANGELOG.pt-BR.md](CHANGELOG.pt-BR.md) e a
+[pagina de releases](https://github.com/blackunixteam/BTC-Tool/releases/latest).
 
-## Como rodar
+English version: [README.md](README.md)
 
-Cada executavel mora **ao lado dos seus dados**:
+## Execucao
+
+Tudo vive em **uma pasta**, ao lado do executavel:
 
 ```
-btc-watch/
-    BTC-Watch.exe      <- o programa
-    secp_engine.dll    <- motor nativo (opcional, mas 1,6x mais rapido)
-    icon.ico
-    config.json        <- destino, arquivo de chaves, filtros
-    chaves_movimentadas.txt
-    loot/runtime.log
+BTC-Watch.exe            <- o programa (abre as cinco ferramentas)
+secp_engine.dll          <- motor nativo (opcional, ~1,6x mais rapido)
+icon.ico
+config.json              <- destino, arquivo de chaves, filtros
+chaves_movimentadas.txt
+servers.json             <- cache da lista de servidores
+loot/runtime.log
 ```
 
-Mover o `.exe` sozinho para outra pasta quebra a configuracao: ele resolve
-tudo a partir de onde esta.
+Mover o `.exe` sozinho para outra pasta quebra a configuracao: todo caminho e'
+resolvido relativo ao executavel.
 
-```bash
-btc-watch/BTC-Watch.exe
-btc-extract/BTC-Extract.exe
-```
+As ferramentas compartilham **um unico icone de bandeja, "BTC-Tools"**; o menu lista
+apenas as ferramentas abertas, cada uma com *Exibir / Minimizar / Fechar*.
 
-## Configuracao (`btc-watch/config.json`)
+## Configuracao (`config.json`)
 
 | Campo | Significado |
 |---|---|
-| `destination` | endereco que recebe o valor |
+| `destination` | endereco que recebe os fundos |
 | `keys_file` | arquivo com as chaves (WIF ou hex) |
 | `filter_recent_days` | janela de recencia do filtro de admissao |
-| `subscribe_connections` | conexoes simultaneas ao Electrum (6 e o valor seguro) |
+| `subscribe_connections` | conexoes Electrum simultaneas (6 e' o valor seguro) |
 | `ban_after_fails` | falhas antes de descartar um servidor na sessao |
 
-**O filtro de admissao e obrigatorio.** Chave sem historico dentro da janela
-nao entra no monitor.
+**O filtro de admissao e' obrigatorio.** Chave sem historico dentro da janela nao
+chega ao monitor. Consulta que falha e' refeita na lista inteira de servidores antes de
+qualquer veredito, e chave com historico sempre resolve a data.
 
-## Build
+## Idioma
 
-```bash
-bash build-exe.sh        # empacota os dois .exe
-powershell -File sign/sign-exe.ps1    # assina
-```
-
-Requisitos e detalhes em [docs/BUILD.md](docs/BUILD.md).
-
-## Motor nativo
-
-`secp-engine` (C, em `../secp-engine`) gera chave publica e endereco.
-`secp_native.py` carrega a DLL por ctypes; sem ela, tudo continua
-funcionando em Python puro. O log de arranque diz qual esta em uso:
-
-```
-[ok] motor: C secp-engine 0.2.0 (E:\...\secp_engine.dll)
-```
+A interface inicia em **ingles (en-US)**; portugues (pt-BR) fica no seletor de idioma
+da primeira execucao e na janela do watch.
 
 ## Documentacao
 
 | Documento | Conteudo |
 |---|---|
-| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | como as duas ferramentas conversam |
-| [docs/BUILD.md](docs/BUILD.md) | empacotamento e assinatura |
-| [docs/RELEASE.md](docs/RELEASE.md) | processo de versao |
-| [docs/SECURITY.md](docs/SECURITY.md) | manuseio de chave privada |
+| [docs/AJUDA.md](docs/AJUDA.md) | guia tela por tela |
+| [docs/WORDLIST.md](docs/WORDLIST.md) | wordlist e formatos de chave |
 
 ## Aviso operacional
 
-Os arquivos de chave contem material que da controle de fundos. Eles estao
-no `.gitignore` e nunca devem ser versionados, enviados ou colados em
-conversa. Ver [docs/SECURITY.md](docs/SECURITY.md).
+Arquivos de chaves carregam material que controla fundos. Estao no `.gitignore` e nunca
+devem ser commitados, enviados ou colados em conversa.
 
 ---
 
 ## Comunidade
 
-Grupo no Telegram — suporte, avisos de versão e ajuda com ativação:
+Grupo no Telegram — suporte e notas de versao:
 
 https://t.me/+TTasGPDjS4FhZDMx
-
----
-
