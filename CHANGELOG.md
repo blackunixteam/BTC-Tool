@@ -3,7 +3,7 @@
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Versioning.
 
 
-## [3.6.0] — 2026-12-13
+## [3.5.1] — 2026-12-13
 
 ### Fixed
 - **"Download now" opened the release page instead of downloading.** The update notice
