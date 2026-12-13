@@ -7,7 +7,7 @@ Ferramentas locais de monitoramento e extracao de chaves Bitcoin.
 - **PATCH** - correcao
 
 
-## [3.6.0] — 2026-12-13
+## [3.5.1] — 2026-12-13
 
 ### Corrigido
 - **"Baixar agora" abria a pagina do release em vez de baixar.** O aviso de versao era
