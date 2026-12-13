@@ -7,6 +7,14 @@ Ferramentas locais de monitoramento e extracao de chaves Bitcoin.
 - **PATCH** - correcao
 
 
+## [3.6.0] — 2026-12-13
+
+### Corrigido
+- **"Baixar agora" abria a pagina do release em vez de baixar.** O aviso de versao era
+  montado a partir de um resumo de dois campos (versao + pagina) e perdia os campos do
+  manifesto, entao o downloader interno nao tinha o que baixar e caia no navegador. Agora
+  o aviso carrega o manifesto inteiro: URL do asset, tamanho e SHA-256.
+
 ## [3.5.0] — 2026-12-13
 
 ### Adicionado — atualizacao dentro do app
