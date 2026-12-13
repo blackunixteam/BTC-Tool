@@ -7,6 +7,27 @@ Ferramentas locais de monitoramento e extracao de chaves Bitcoin.
 - **PATCH** - correcao
 
 
+## [3.5.0] — 2026-12-13
+
+### Adicionado — atualizacao dentro do app
+- **O aviso de nova versao baixa a versao nova sozinho.** `Baixar agora` baixa o asset da
+  release com barra de progresso; ao terminar o botao vira `Reiniciar e atualizar`, que
+  troca o executavel no lugar e reabre o app.
+- **Atualizacao obrigatoria**: versao abaixo da minima exigida, ou prazo vencido, abre
+  janela bloqueante sem botao de fechar — download e reinicio acontecem ali.
+- **Verificacao antes de executar**: o manifesto e' assinado (Ed25519, chave publica
+  dentro do app), o hash do arquivo e' conferido contra ele e o certificado de assinatura
+  precisa bater com o publisher fixado. Qualquer divergencia aborta e apaga o download.
+- **Rollback**: o executavel anterior fica como `.old-<versao>` e volta se o novo nao
+  confirmar a inicializacao em 25 s.
+- O download vai por WinHTTP para uma pasta estavel, entao o arquivo nao carrega a marca
+  de "baixado da internet" que aciona o SmartScreen.
+
+### Alterado
+- Certificado de assinatura reemitido como `CN=BTCTool` (antes era nome pessoal); o app
+  aceita o publisher novo e o anterior durante a transicao.
+- O comportamento antigo — abrir o navegador no `Baixar` — nao existe mais.
+
 ## [3.4.0] — 2026-12-12
 
 ### Adicionado — BTC-Test, bancada de testes dentro da suíte
