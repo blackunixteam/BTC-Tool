@@ -3,6 +3,27 @@
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Versioning.
 
 
+## [3.5.0] — 2026-12-13
+
+### Added — in-app update
+- **The update notice downloads the new version itself.** `Download now` streams the
+  release asset with a progress bar; when it finishes the button becomes
+  `Restart and update`, which swaps the executable in place and relaunches it.
+- **Mandatory updates**: a version below the required minimum, or past the deadline,
+  shows a blocking window with no close button — download and restart happen there.
+- **Verification before execution**: the manifest is signed (Ed25519, public key inside
+  the app), the file hash is checked against it, and the code-signing certificate must
+  match the pinned publisher. Any mismatch aborts and deletes the download.
+- **Rollback**: the previous executable is kept as `.old-<version>` and restored if the
+  new one does not confirm startup within 25 s.
+- Downloads go through WinHTTP into a stable folder, so the file never carries the
+  "downloaded from the internet" mark that triggers SmartScreen.
+
+### Changed
+- Code-signing certificate reissued as `CN=BTCTool` (was a personal name); the app pins
+  both the new and the previous publisher during the transition.
+- The old behaviour — opening the browser on `Download` — is gone.
+
 ## [3.4.0] — 2026-12-12
 
 ### Added — BTC-Test, a bench tool inside the suite
