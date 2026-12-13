@@ -3,6 +3,14 @@
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Versioning.
 
 
+## [3.6.0] — 2026-12-13
+
+### Fixed
+- **"Download now" opened the release page instead of downloading.** The update notice
+  was built from a two-field summary (version + page URL) and lost the manifest fields,
+  so the in-app downloader had nothing to stream and fell back to the browser. The notice
+  now carries the whole manifest: asset URL, size and SHA-256.
+
 ## [3.5.0] — 2026-12-13
 
 ### Added — in-app update
