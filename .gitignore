@@ -1,15 +1,56 @@
-# no builds or secrets in git
-*.exe
-*.bin
-*.zip
-secrets/
-backups/
+# =====================================================================
+# NUNCA versionar: material de chave privada
+# =====================================================================
+# historico de sessao: pesado e nunca vai ao GitHub
+historico/
 
-# segredos: nunca subir
-*.session
-*.session-journal
-sessao.session
-.env
-.env.*
+chaves*.txt
+*chaves*
+*keys*.txt
+*.wif
+*.hex
+loot/
+dados/
+out/
+relatorios/
+
+# certificado com chave privada (o .cer publico pode ir, o .pfx nao)
+sign/*.pfx
+*.p12
+
+# =====================================================================
+# artefatos de build (reproduziveis por build-exe.sh)
+# =====================================================================
+.packenv/
+build/
+dist/
+backups/
+*.exe
+*.dll
+*.zip
+*.bundle
+
+# =====================================================================
+# estado de execucao
+# =====================================================================
 config.json
+servers_ok.json
+servers_bad.json
+servers_in_use.json
+chaves_rejeitadas.json
 *.log
+*.pyc
+__pycache__/
+
+# sistema
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# repositorio aninhado: secp-engine tem git proprio
+secp-engine/
+
+# artefatos de teste visual
+shot*.png
+snapshot.json

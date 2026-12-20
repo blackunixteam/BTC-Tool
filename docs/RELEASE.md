@@ -1,15 +1,47 @@
-# Version policy
+# Processo de release
 
-- The version number changes **only when a release is published** on GitHub.
-- After publishing `3.3.26`, every build that is not published is still `3.3.27`, and so on.
-- `forks/.versao_publicada` holds the last published version; the build script always uses
-  `published + 1 patch`.
-- Local builds are never published with the same number as an existing release.
+## Versionamento
 
-## Release checklist
+`VERSION` na raiz e a fonte unica. O `CHANGELOG.md` registra a mudanca e a
+tag do git marca o ponto.
 
-1. Build with the full checklist (delivery, suite, windows, corpus, tray, visual).
-2. Sign `BTC-Watch.exe` (SHA-256 in `SHA256SUMS`).
-3. Update `VERSION`, `CHANGELOG.md`, `CHANGELOG.pt-BR.md`, `SHA256SUMS`.
-4. Publish the release and remove the previous one so only the current version stays available.
-5. Record the published version so the next build increments from it.
+| Bump | Quando |
+|---|---|
+| **patch** | correcao que nao muda configuracao nem formato de saida |
+| **minor** | funcionalidade nova, config atual continua valendo |
+| **major** | muda formato de `config.json`, de saida ou de comportamento |
+
+## Passo a passo
+
+```bash
+# 1. testes e portoes
+cd ../secp-engine && bash scripts/quality.sh && cd ..
+
+# 2. rebuild + assinatura
+bash build-exe.sh
+powershell -File sign/sign-exe.ps1
+
+# 3. subir versao
+echo "1.0.1" > VERSION          # ou editar o CHANGELOG a mao
+
+# 4. registrar no CHANGELOG
+#    (secao nova no topo, com data e o que mudou)
+
+# 5. commit e tag
+git add -A
+git commit -m "release: v1.0.1"
+git tag -a v1.0.1 -m "btc-tools v1.0.1 - <resumo>"
+
+# 6. backup
+bash scripts/backup.sh
+```
+
+## Checklist
+
+- [ ] os dois `.exe` foram reconstruidos
+- [ ] `Get-AuthenticodeSignature` devolve `Valid` nos dois
+- [ ] as duas janelas abrem e mostram o motor em uso no log
+- [ ] `VERSION` e a secao do `CHANGELOG` batem
+- [ ] tag anotada criada
+- [ ] `scripts/backup.sh` rodou e o bundle passou na verificacao
+- [ ] nenhum arquivo de chave entrou no commit (`git status` limpo)
