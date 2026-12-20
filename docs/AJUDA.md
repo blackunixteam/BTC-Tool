@@ -8,7 +8,7 @@ Versão em inglês: [HELP.en.md](HELP.en.md)
 
 ---
 
-## 1. Barra superior (comum às cinco telas)
+## 1. Barra superior (comum às seis telas)
 
 | Label | O que é |
 |---|---|
@@ -205,7 +205,21 @@ Janela separada (botão **SCRAPPER** no watch). Toda a parte de Telegram saiu do
 
 ---
 
-## 7. Licença
+## 7. BTC TEST — bancada e consultas
+
+Cinco abas, todas de leitura, exceto quando você aperta o botão de ação.
+
+| Aba | O que faz |
+|---|---|
+| `CONVERSOR` | chave privada (WIF ou hex) para todas as formas de endereço: p2pkh comprimida e não comprimida, p2sh-p2wpkh, p2wpkh, p2tr |
+| `CONSULTA` | saldo e histórico de um endereço ou de uma chave, direto da rede |
+| `LOTE` | muitas chaves de uma vez, com o mesmo filtro de admissão do extrator |
+| `TRANSAÇÃO` | decodifica uma transação bruta: entradas, saídas, valores |
+| `FERRAMENTAS` | utilitários que não pertencem a uma tela |
+
+Consulta que falha aparece como consulta com erro, nunca como resultado vazio.
+
+## 8. Licença
 
 | Texto | Significado |
 |---|---|
@@ -220,7 +234,7 @@ Janela separada (botão **SCRAPPER** no watch). Toda a parte de Telegram saiu do
 
 ---
 
-## 8. Dúvidas que aparecem sempre
+## 9. Dúvidas que aparecem sempre
 
 **Mostrou “com histórico” e 0 BTC. Ganhei algo?**
 Não. “Com histórico” quer dizer que os endereços **já tiveram** saldo e foram
@@ -251,7 +265,7 @@ públicos, que veem endereços e nunca chaves privadas.
 
 ---
 
-## 9. Glossário rápido
+## 10. Glossário rápido
 
 | Termo | O que é |
 |---|---|

@@ -8,7 +8,7 @@ Portuguese version: [AJUDA.md](AJUDA.md)
 
 ---
 
-## 1. Top bar (shared by all five screens)
+## 1. Top bar (shared by all six screens)
 
 | Label | Meaning |
 |---|---|
@@ -196,7 +196,21 @@ Separate window (**SCRAPPER** button in the watch). The whole Telegram part left
 
 ---
 
-## 7. Licence
+## 7. BTC TEST — bench and lookups
+
+Five tabs, all read-only unless you press the action button.
+
+| Tab | What it does |
+|---|---|
+| `CONVERTER` | private key (WIF or hex) to every address form: p2pkh compressed and uncompressed, p2sh-p2wpkh, p2wpkh, p2tr |
+| `LOOKUP` | balance and history for an address or a key, straight from the network |
+| `BATCH` | many keys at once, with the same admission filter used by the extractor |
+| `TRANSACTION` | decodes a raw transaction: inputs, outputs, values |
+| `TOOLS` | the small utilities that do not belong to a screen |
+
+A failed query is reported as a failed query, never as an empty result.
+
+## 8. Licence
 
 | Text | Meaning |
 |---|---|
@@ -211,7 +225,7 @@ Separate window (**SCRAPPER** button in the watch). The whole Telegram part left
 
 ---
 
-## 8. Recurring questions
+## 9. Recurring questions
 
 **It says “com historico” and 0 BTC. Did I get anything?**
 No. “With history” means the addresses **had** balance and were emptied at some
@@ -238,7 +252,7 @@ and never private keys.
 
 ---
 
-## 9. Quick glossary
+## 10. Quick glossary
 
 | Term | Meaning |
 |---|---|
