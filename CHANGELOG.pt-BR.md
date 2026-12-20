@@ -7,6 +7,36 @@ Ferramentas locais de monitoramento e extracao de chaves Bitcoin.
 - **PATCH** - correcao
 
 
+## [3.5.12] — 2026-12-19
+
+### Alterado
+- Status do extrator segue o idioma da interface (18 mensagens passaram pela
+  camada de traducao, fonte em ingles e traducao pt-BR).
+
+### Corrigido
+- Consulta a servidor que nao completa aparece como consulta com erro, em vez
+  de ser contada como historico vazio, no Watch, Extractor, Crack e Puzzle.
+  Quando todas falham, o status diz que o resultado nao significa vazio.
+
+## [3.5.11] — 2026-12-19
+
+### Corrigido
+- Importacao de chaves deduplica pela chave privada, nao pelo WIF: a mesma
+  chave em comprimida e nao comprimida nao conta duas vezes.
+- Chave sem historico comprovado e recusada pelo filtro, em vez de entrar em
+  silencio.
+- Arquivo de chaves monitoradas gravado sem repeticao dentro do lote.
+- Card de chaves monitoradas atualiza no hot load.
+
+## [3.5.10] — 2026-12-18
+
+### Alterado
+- Janela de atualizacao: botao DOWNLOAD compacto com barra de progresso na cor
+  do tema.
+
+### Corrigido
+- Download reinicia arquivo parcial maior que o esperado e so anexa em HTTP 206.
+
 ## [3.5.1] — 2026-12-13
 
 ### Corrigido

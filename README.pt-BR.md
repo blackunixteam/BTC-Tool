@@ -12,7 +12,7 @@ Ferramentas locais de monitoramento e extracao de chaves Bitcoin pelo protocolo 
 | **Scrapper** | `BTC-Tools - Scrapper` | baixa arquivos de canais e grupos do Telegram |
 | **Test** | `BTC-Tools - Test` | bancada: conversão de chaves e endereços, consulta de saldo e histórico, lote, decodificação de transação — veja [docs/TEST.pt-BR.md](docs/TEST.pt-BR.md) |
 
-Versao atual: **3.4.0** — veja [CHANGELOG.pt-BR.md](CHANGELOG.pt-BR.md) e a
+Versao atual: **3.5.12** — veja [CHANGELOG.pt-BR.md](CHANGELOG.pt-BR.md) e a
 [pagina de releases](https://github.com/blackunixteam/BTC-Tool/releases/latest).
 
 English version: [README.md](README.md)

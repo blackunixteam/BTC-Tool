@@ -3,6 +3,38 @@
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Versioning.
 
 
+## [3.5.12] — 2026-12-19
+
+### Changed
+- Extractor status follows the interface language (18 messages moved to the
+  translation layer, English source, pt-BR translation).
+
+### Fixed
+- A server query that does not complete is reported as a failed query instead
+  of being counted as an empty history, in Watch, Extractor, Crack and Puzzle.
+  When every query fails the status says the result does not mean empty.
+
+## [3.5.11] — 2026-12-19
+
+### Fixed
+- Key import de-duplicates by private key, not by WIF: the same key in
+  compressed and uncompressed form no longer counts twice.
+- A key without proven history is rejected by the admission filter instead of
+  being kept silently.
+- Monitored-keys file is written without repetition inside the batch.
+- Monitored-keys card updates on hot load (the counter was left at the old
+  value when the engine reloaded the file).
+
+## [3.5.10] — 2026-12-18
+
+### Changed
+- Update window: compact DOWNLOAD button with a progress bar in the theme
+  colour.
+
+### Fixed
+- Download restarts a partial file that is larger than expected and only
+  appends on HTTP 206.
+
 ## [3.5.1] — 2026-12-13
 
 ### Fixed
