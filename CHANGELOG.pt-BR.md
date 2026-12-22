@@ -7,6 +7,18 @@ Ferramentas locais de monitoramento e extracao de chaves Bitcoin.
 - **PATCH** - correcao
 
 
+## [3.5.13] — 2026-12-19
+
+### Corrigido
+- Crash no arranque com o Windows: o exe --windowed nao tem stderr, e a
+  verificacao de licenca que falha escrevia nele, gerando AttributeError antes
+  de qualquer janela abrir. O aviso agora cai em `licenca.log` ao lado do exe,
+  o erro da bandeja ficou protegido e o loader aponta stdout/stderr ausentes
+  para o dispositivo nulo.
+- Contador de chaves gravadas: o repasse por tray contava toda chave enviada
+  como nova; agora conta nova x ja gravada antes de enviar.
+- Arquivo de chaves monitoradas deduplicado (113 linhas para 30 chaves).
+
 ## [3.5.12] — 2026-12-19
 
 ### Alterado

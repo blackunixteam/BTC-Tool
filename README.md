@@ -12,7 +12,7 @@ Local tools for Bitcoin key monitoring and extraction, running over the Electrum
 | **Scrapper** | `BTC-Tools - Scrapper` | downloads files from Telegram channels and groups |
 | **Test** | `BTC-Tools - Test` | bench: key/address conversions, balance and history lookup, batches, transaction decoding — see [docs/TEST.en.md](docs/TEST.en.md) |
 
-Current version: **3.5.12** — see [CHANGELOG.md](CHANGELOG.md) and the
+Current version: **3.5.13** — see [CHANGELOG.md](CHANGELOG.md) and the
 [releases page](https://github.com/blackunixteam/BTC-Tool/releases/latest).
 
 Portuguese version: [README.pt-BR.md](README.pt-BR.md)

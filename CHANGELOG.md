@@ -3,6 +3,18 @@
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Semantic Versioning.
 
 
+## [3.5.13] — 2026-12-19
+
+### Fixed
+- Autostart crash: the windowed executable has no stderr, and a failed licence
+  check wrote to it, raising AttributeError before any window opened. The
+  notice now falls back to `licenca.log` next to the executable, the tray
+  error path is guarded, and the loader points missing stdout/stderr to the
+  null device.
+- Stored-key counter: the tray hand-off reported every sent key as new; it now
+  counts new against already-stored before sending.
+- Monitored-keys file is de-duplicated (113 lines for 30 keys cleaned up).
+
 ## [3.5.12] — 2026-12-19
 
 ### Changed
